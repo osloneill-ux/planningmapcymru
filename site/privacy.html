@@ -1,22 +1,18 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy notice – Wales planning tracker</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#1c2b33;background:#f6f8f9}
-header{display:flex;gap:12px;align-items:center;padding:10px 14px;background:#12343b;color:#fff}
-header a{color:#fff}header p{font-size:17px;margin:0;flex:1;font-weight:700}
-header button{background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;cursor:pointer;font:inherit;font-size:14px}
-main{max-width:760px;margin:0 auto;padding:16px 16px 40px}h1{font-size:26px;line-height:1.2}h2{font-size:19px;margin:24px 0 6px}
-ul{padding-left:22px}li{margin:4px 0}.muted{color:#4a5a63;font-size:14px}
-button:focus-visible,a:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
-</style></head><body>
-<header><p><a href="./" id="back">Wales planning tracker</a></p><button id="lang" type="button">Cymraeg</button></header>
-<main>
+<meta name="theme-color" content="#22303a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="mark" href="./" id="back-wrap"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><rect x="12" y="10" width="2.5" height="18" rx="1" fill="#9fb0ba"/><rect x="2" y="1" width="22" height="15" rx="2" fill="#ffd43b"/><rect x="6" y="5" width="14" height="2" rx="1" fill="#1d1a05"/><rect x="6" y="9" width="9" height="2" rx="1" fill="#1d1a05"/></svg><span id="back">Wales planning tracker</span></a><nav><button id="lang" class="lang" type="button">Cymraeg</button></nav></header>
+<main class="page" id="main">
 <div lang="en">
 <h1>Privacy notice</h1>
-<p>The Wales planning tracker is a free, non-commercial website run by its owner, Oliver. This notice explains what personal information the site handles and why.</p>
+<p class="lede">The Wales planning tracker is a free, non-commercial website run by its owner, Oliver. This notice explains what personal information the site handles and why.</p>
 <h2>The map</h2>
-<p>The map shows public planning information from PlanIt, which gathers it from council planning registers. We do not store the names of applicants, agents or council officers. We do not use cookies or tracking on the map.</p>
+<p>The map shows public planning information from PlanIt, which gathers it from council planning registers. We do not store the names of applicants, agents or council officers. We do not use cookies or tracking on the map. The map tiles come from OpenFreeMap and the fonts from Google Fonts, so those services see your internet address when the page loads.</p>
 <h2>The letter writer</h2>
 <ul>
 <li><b>Signing in.</b> To use the letter writer you sign in with Google. Google tells us your email address and a Google account number. We keep these, with the date you first and last used the letter writer and how many letters you've drafted. We use them to stop misuse (there is a daily limit per person) and to know how many people use the tool.</li>
@@ -35,9 +31,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #e0a100;outline-offset:2p
 </div>
 <div lang="cy" hidden>
 <h1>Hysbysiad preifatrwydd</h1>
-<p>Gwefan am ddim, anfasnachol yw Traciwr cynllunio Cymru, a redir gan ei pherchennog, Oliver. Mae'r hysbysiad hwn yn esbonio pa wybodaeth bersonol y mae'r wefan yn ei thrin a pham.</p>
+<p class="lede">Gwefan am ddim, anfasnachol yw Traciwr cynllunio Cymru, a redir gan ei pherchennog, Oliver. Mae'r hysbysiad hwn yn esbonio pa wybodaeth bersonol y mae'r wefan yn ei thrin a pham.</p>
 <h2>Y map</h2>
-<p>Mae'r map yn dangos gwybodaeth gynllunio gyhoeddus gan PlanIt, sy'n ei chasglu o gofrestrau cynllunio cynghorau. Nid ydym yn cadw enwau ymgeiswyr, asiantau na swyddogion cynghorau. Nid ydym yn defnyddio cwcis nac olrhain ar y map.</p>
+<p>Mae'r map yn dangos gwybodaeth gynllunio gyhoeddus gan PlanIt, sy'n ei chasglu o gofrestrau cynllunio cynghorau. Nid ydym yn cadw enwau ymgeiswyr, asiantau na swyddogion cynghorau. Nid ydym yn defnyddio cwcis nac olrhain ar y map. Daw teils y map gan OpenFreeMap a'r ffontiau gan Google Fonts, felly mae'r gwasanaethau hynny'n gweld eich cyfeiriad rhyngrwyd pan fydd y dudalen yn llwytho.</p>
 <h2>Yr ysgrifennwr llythyrau</h2>
 <ul>
 <li><b>Mewngofnodi.</b> I ddefnyddio'r ysgrifennwr llythyrau rydych yn mewngofnodi gyda Google. Mae Google yn rhoi eich cyfeiriad e-bost a rhif cyfrif Google i ni. Rydym yn cadw'r rhain, gyda'r dyddiad y gwnaethoch ddefnyddio'r ysgrifennwr llythyrau gyntaf a ddiwethaf a nifer y llythyrau rydych wedi'u drafftio. Rydym yn eu defnyddio i atal camddefnydd (mae terfyn dyddiol i bob person) ac i wybod faint o bobl sy'n defnyddio'r offeryn.</li>
@@ -62,7 +58,7 @@ const set=()=>{document.documentElement.lang=lang;
  for(const d of document.querySelectorAll("main>[lang]"))d.hidden=d.lang!==lang;
  document.getElementById("lang").textContent=lang==="en"?"Cymraeg":"English";
  document.getElementById("back").textContent=lang==="en"?"Wales planning tracker":"Traciwr cynllunio Cymru";
- document.getElementById("back").href="./?lang="+lang;
+ document.getElementById("back-wrap").href="./?lang="+lang;
  document.title=lang==="en"?"Privacy notice – Wales planning tracker":"Hysbysiad preifatrwydd – Traciwr cynllunio Cymru";};
 document.getElementById("lang").onclick=()=>{lang=lang==="en"?"cy":"en";set();};
 set();

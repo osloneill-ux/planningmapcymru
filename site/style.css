@@ -1,0 +1,72 @@
+/* Wales planning tracker: one design system for every page.
+   Idea: the planning site notice, the yellow sheet tied to a lamppost, is the one
+   bold element. Everything else is quiet slate on cool paper.
+   Colour: slate ink, cool paper, notice yellow, status colours (contrast-checked).
+   Type: Atkinson Hyperlegible Next (legible, has Welsh ŵ and ŷ), one family. */
+:root{
+  --ink:#22303a; --ink-2:#4b5a64; --paper:#f3f5f4; --surface:#fff; --line:#d6dcdf;
+  --slate:#22303a; --slate-2:#2f4250;
+  --notice:#ffd43b; --notice-ink:#1d1a05; --notice-edge:#e3b500;
+  --st-undecided:#2d5b8a; --st-permitted:#2e7a4d; --st-rejected:#b3261e; --st-withdrawn:#6f7b83; --st-other:#8a6a2f;
+  --focus:#ffd43b;
+  --r-s:6px; --r-m:10px;
+  --font:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;
+  --t-s:14px; --t-m:16px; --t-l:20px; --t-xl:clamp(28px,4vw,40px);
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:var(--t-m)/1.55 var(--font);color:var(--ink);background:var(--paper)}
+a{color:var(--slate-2);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 5px var(--slate)}
+.skip{position:absolute;left:8px;top:-60px;background:var(--notice);color:var(--notice-ink);padding:10px 14px;border-radius:var(--r-s);z-index:20;font-weight:700}
+.skip:focus{top:8px}
+
+/* Top bar */
+.bar{display:flex;align-items:center;gap:16px;min-height:56px;padding:0 16px;background:var(--slate);color:#fff}
+.bar .mark{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:.01em;flex:1}
+.bar .mark svg{flex:none}
+.bar nav{display:flex;align-items:center;gap:6px}
+.bar nav a,.bar nav button{color:#fff;font:inherit;font-size:var(--t-s);min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:var(--r-s);background:none;border:0;cursor:pointer;text-decoration:none}
+.bar nav a:hover,.bar nav button:hover{background:var(--slate-2)}
+.bar nav .lang{border:1px solid #ffffff80}
+
+/* Buttons: one pair */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r-s);font:inherit;font-weight:700;cursor:pointer;text-decoration:none;border:2px solid var(--slate);background:var(--slate);color:#fff;transition:transform .12s ease,background .12s ease}
+.btn:hover{background:var(--slate-2);border-color:var(--slate-2);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:var(--surface);color:var(--slate)}
+.btn.alt:hover{background:#e9eef0}
+.btn[disabled]{opacity:.55;cursor:wait;transform:none}
+
+/* Status tags and the notice tab */
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;line-height:1;padding:5px 8px;border-radius:999px;color:#fff;white-space:nowrap}
+.tag.notice{background:var(--notice);color:var(--notice-ink);border-radius:var(--r-s)}
+.st-Undecided{background:var(--st-undecided)}.st-Permitted{background:var(--st-permitted)}.st-Rejected{background:var(--st-rejected)}
+.st-Withdrawn{background:var(--st-withdrawn)}.st-Other{background:var(--st-other)}
+
+/* The site notice: the page's one bold element */
+.notice-card{background:var(--notice);color:var(--notice-ink);border-radius:var(--r-s);padding:16px 18px 14px;position:relative;box-shadow:0 1px 0 var(--notice-edge),0 6px 18px #22303a26}
+.notice-card::before,.notice-card::after{content:"";position:absolute;top:8px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--notice-edge)}
+.notice-card::before{left:8px}.notice-card::after{right:8px}
+.notice-card .kicker{font-size:13px;font-weight:700;margin:0 0 4px;padding:0 14px}
+.notice-card h2,.notice-card h3{font-size:var(--t-l);line-height:1.25;margin:0 0 8px;font-weight:800}
+.notice-card .where{margin:0 0 10px}
+.notice-card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-size:var(--t-s)}
+.notice-card dt{font-weight:700}.notice-card dd{margin:0}
+.notice-card .close{font-size:var(--t-m);font-weight:800}
+
+/* Reading pages */
+.page{max-width:720px;margin:0 auto;padding:24px 16px 56px}
+.page h1{font-size:var(--t-xl);line-height:1.12;margin:12px 0 12px;font-weight:800;text-wrap:balance}
+.page h2{font-size:var(--t-l);line-height:1.3;margin:32px 0 8px;font-weight:800}
+.page p,.page li{max-width:68ch}
+.page ul{padding-left:22px}.page li{margin:6px 0}
+.lede{font-size:18px;color:var(--ink-2)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:18px}
+.callout{background:#fff7d6;border-left:6px solid var(--notice);border-radius:var(--r-s);padding:12px 16px;font-size:var(--t-s)}
+.muted{color:var(--ink-2);font-size:var(--t-s)}
+.err{color:var(--st-rejected);font-weight:700}
+.foot{border-top:1px solid var(--line);margin-top:40px;padding-top:16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

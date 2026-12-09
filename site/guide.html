@@ -1,25 +1,23 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How to comment on a planning application in Wales</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#1c2b33;background:#f6f8f9}
-header{display:flex;gap:12px;align-items:center;padding:10px 14px;background:#12343b;color:#fff}
-header a{color:#fff}header p{font-size:17px;margin:0;flex:1;font-weight:700}
-header button{background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;cursor:pointer;font:inherit;font-size:14px}
-main{max-width:760px;margin:0 auto;padding:16px 16px 40px}
-h1{font-size:26px;line-height:1.2;margin:10px 0}h2{font-size:19px;margin:26px 0 6px}
-ul{padding-left:22px}li{margin:4px 0}.muted{color:#4a5a63;font-size:14px}
-.box{background:#fff;border:1px solid #d8dee2;border-radius:8px;padding:12px 16px}
-.note{background:#fff3cd;border-radius:6px;padding:10px 14px;font-size:14px}
-button:focus-visible,a:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
-[lang]:not(html)[hidden]{display:none}
-</style></head><body>
-<header><p><a href="./" id="back">Wales planning tracker</a></p><button id="lang" type="button">Cymraeg</button></header>
-<main>
+<meta name="theme-color" content="#22303a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="mark" href="./" id="back-wrap"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><rect x="12" y="10" width="2.5" height="18" rx="1" fill="#9fb0ba"/><rect x="2" y="1" width="22" height="15" rx="2" fill="#ffd43b"/><rect x="6" y="5" width="14" height="2" rx="1" fill="#1d1a05"/><rect x="6" y="9" width="9" height="2" rx="1" fill="#1d1a05"/></svg><span id="back">Wales planning tracker</span></a><nav><button id="lang" class="lang" type="button">Cymraeg</button></nav></header>
+<main class="page" id="main">
 
 <div lang="en">
 <h1>How to comment on a planning application in Wales</h1>
-<p>Anyone can comment on a planning application: you don't need to live next door or to have had a letter about it. You can object, support it, or make a neutral comment.</p>
+<p class="lede">Anyone can comment on a planning application: you don't need to live next door or to have had a letter about it. You can object, support it, or make a neutral comment.</p>
+<aside class="notice-card" aria-label="In short">
+<p class="kicker">In short</p>
+<dl><dt>Time</dt><dd>Usually 21 days from the site notice or neighbour letter</dd>
+<dt>What counts</dt><dd>Planning matters only, such as privacy, light, design, traffic, heritage, flooding</dd>
+<dt>Where</dt><dd>On the council's own website, by email or by post, with your name and address</dd></dl>
+</aside>
 
 <h2>1. When to comment</h2>
 <ul>
@@ -31,7 +29,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #e0a100;outline-offset:2p
 
 <h2>2. What the council can take into account</h2>
 <p>Councils decide applications against their local development plan and national planning policy (Planning Policy Wales), and they can only weigh <b>planning matters</b>, called "material considerations". The case officer decides what counts, so if you're unsure, include it. Common examples:</p>
-<div class="box"><ul>
+<div class="panel"><ul>
 <li>Overlooking, loss of privacy, loss of light or overshadowing</li>
 <li>Design, size, layout and appearance, and the effect on the character of the area</li>
 <li>Effect on a listed building, a conservation area or other heritage</li>
@@ -80,13 +78,19 @@ button:focus-visible,a:focus-visible{outline:3px solid #e0a100;outline-offset:2p
 <li>The council's planning officers, your community or town council, and your local councillor.</li>
 </ul>
 
-<p class="note">This is general information, not legal or professional advice. Procedures differ between councils and change over time, so check the council's own guidance for the application you're interested in.</p>
+<p class="callout" style="margin-top:32px">This is general information, not legal or professional advice. Procedures differ between councils and change over time, so check the council's own guidance for the application you're interested in.</p>
 <p class="muted">Sources: <a href="https://www.legislation.gov.uk/wsi/2012/801/article/12" target="_blank" rel="noopener">Development Management Procedure (Wales) Order 2012, art. 12</a> and <a href="https://www.legislation.gov.uk/wsi/2012/801/section/21" target="_blank" rel="noopener">art. 21</a>; <a href="https://www.planningportal.co.uk/wales/planning/having-your-say/planning-applications" target="_blank" rel="noopener">Planning Portal Wales</a>; <a href="https://www.gov.wales/appeal-planning-decision" target="_blank" rel="noopener">Welsh Government: appeals</a>; <a href="https://en.powys.gov.uk/article/21443/How-to-comment-on-a-planning-application" target="_blank" rel="noopener">Powys County Council</a>; <a href="https://planningaidwales.org.uk/" target="_blank" rel="noopener">Planning Aid Wales</a>.</p>
 </div>
 
 <div lang="cy" hidden>
 <h1>Sut i roi sylw ar gais cynllunio yng Nghymru</h1>
-<p>Gall unrhyw un roi sylw ar gais cynllunio: nid oes angen i chi fyw drws nesaf na bod wedi cael llythyr amdano. Gallwch wrthwynebu, ei gefnogi, neu roi sylw niwtral.</p>
+<p class="lede">Gall unrhyw un roi sylw ar gais cynllunio: nid oes angen i chi fyw drws nesaf na bod wedi cael llythyr amdano. Gallwch wrthwynebu, ei gefnogi, neu roi sylw niwtral.</p>
+<aside class="notice-card" aria-label="Yn gryno">
+<p class="kicker">Yn gryno</p>
+<dl><dt>Amser</dt><dd>Fel arfer 21 diwrnod o hysbysiad y safle neu lythyr y cymdogion</dd>
+<dt>Beth sy'n cyfrif</dt><dd>Materion cynllunio yn unig, fel preifatrwydd, golau, dyluniad, traffig, treftadaeth, llifogydd</dd>
+<dt>Ble</dt><dd>Ar wefan y cyngor ei hun, drwy e-bost neu'r post, gyda'ch enw a'ch cyfeiriad</dd></dl>
+</aside>
 
 <h2>1. Pryd i roi sylw</h2>
 <ul>
@@ -98,7 +102,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #e0a100;outline-offset:2p
 
 <h2>2. Beth y gall y cyngor ei ystyried</h2>
 <p>Mae cynghorau'n penderfynu ar geisiadau yn erbyn eu cynllun datblygu lleol a pholisi cynllunio cenedlaethol (Polisi Cynllunio Cymru), a dim ond <b>materion cynllunio</b>, sef "ystyriaethau perthnasol", y gallant eu pwyso a'u mesur. Y swyddog achos sy'n penderfynu beth sy'n cyfrif, felly os nad ydych yn siŵr, cynhwyswch ef. Enghreifftiau cyffredin:</p>
-<div class="box"><ul>
+<div class="panel"><ul>
 <li>Edrych drosodd, colli preifatrwydd, colli golau neu gysgodi</li>
 <li>Dyluniad, maint, cynllun a golwg, a'r effaith ar gymeriad yr ardal</li>
 <li>Effaith ar adeilad rhestredig, ardal gadwraeth neu dreftadaeth arall</li>
@@ -147,7 +151,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #e0a100;outline-offset:2p
 <li>Swyddogion cynllunio'r cyngor, eich cyngor cymuned neu dref, a'ch cynghorydd lleol.</li>
 </ul>
 
-<p class="note">Gwybodaeth gyffredinol yw hon, nid cyngor cyfreithiol na phroffesiynol. Mae gweithdrefnau'n wahanol rhwng cynghorau ac yn newid dros amser, felly gwiriwch ganllawiau'r cyngor ei hun ar gyfer y cais sydd o ddiddordeb i chi.</p>
+<p class="callout" style="margin-top:32px">Gwybodaeth gyffredinol yw hon, nid cyngor cyfreithiol na phroffesiynol. Mae gweithdrefnau'n wahanol rhwng cynghorau ac yn newid dros amser, felly gwiriwch ganllawiau'r cyngor ei hun ar gyfer y cais sydd o ddiddordeb i chi.</p>
 <p class="muted">Ffynonellau: <a href="https://www.legislation.gov.uk/wsi/2012/801/article/12" target="_blank" rel="noopener">Gorchymyn Gweithdrefn Rheoli Datblygu (Cymru) 2012, erth. 12</a> ac <a href="https://www.legislation.gov.uk/wsi/2012/801/section/21" target="_blank" rel="noopener">erth. 21</a>; <a href="https://www.planningportal.co.uk/wales/planning/having-your-say/planning-applications" target="_blank" rel="noopener">Porth Cynllunio Cymru</a>; <a href="https://www.gov.wales/appeal-planning-decision" target="_blank" rel="noopener">Llywodraeth Cymru: apeliadau</a>; <a href="https://en.powys.gov.uk/article/21443/How-to-comment-on-a-planning-application" target="_blank" rel="noopener">Cyngor Sir Powys</a>; <a href="https://planningaidwales.org.uk/" target="_blank" rel="noopener">Cymorth Cynllunio Cymru</a>.</p>
 </div>
 
@@ -159,7 +163,7 @@ const set=()=>{document.documentElement.lang=lang;
  for(const d of document.querySelectorAll("main>[lang]"))d.hidden=d.lang!==lang;
  document.getElementById("lang").textContent=lang==="en"?"Cymraeg":"English";
  document.getElementById("back").textContent=lang==="en"?"Wales planning tracker":"Traciwr cynllunio Cymru";
- document.getElementById("back").href="./?lang="+lang;
+ document.getElementById("back-wrap").href="./?lang="+lang;
  document.title=lang==="en"?"How to comment on a planning application in Wales":"Sut i roi sylw ar gais cynllunio yng Nghymru";};
 document.getElementById("lang").onclick=()=>{lang=lang==="en"?"cy":"en";set();};
 set();
