@@ -47,12 +47,15 @@ aside{width:400px;display:flex;flex-direction:column;background:var(--surface);b
 .notice-card .btn.alt{border-color:var(--notice-ink);color:var(--notice-ink);background:#fff8}
 .notice-card .tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
 @media(max-width:760px){
+ body{height:auto;min-height:100dvh}
  main{flex-direction:column}
- #map{flex:none;height:46vh}
- aside{width:100%;flex:1;border-right:0;border-top:1px solid var(--line);min-height:0}
+ #map{order:-1;flex:none;height:50vh;height:50svh}
+ aside{width:100%;border-right:0;border-top:1px solid var(--line)}
+ #list{overflow:visible;flex:none}
  .legend{display:none}
  .bar .mark span{font-size:16px}
 }
+.maplibregl-popup .notice-card h3{font-size:18px}
 </style></head><body>
 <a class="skip" href="#q" id="skip">Skip to search</a>
 <header class="bar">
