@@ -1,13 +1,29 @@
 // Cloudflare Worker settings for the Wales planning tracker.
-// The site is plain static files: no Worker script, no build step.
-// Only the site/ folder is published, so planning.db and the Python scripts
-// are never served.
+// site/ is published as static files. worker/index.js runs only for /api/* (the
+// comment-letter drafting route); everything else is served straight from site/.
+// planning.db and the Python scripts are outside site/, so they are never served.
 {
   "name": "planningmapcymru",
+  "main": "./worker/index.js",
   "compatibility_date": "2026-12-09",
   "assets": {
-    "directory": "./site"
+    "directory": "./site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
   },
+  // Workers AI, used to draft letters.
+  "ai": { "binding": "AI" },
+  // Keeps one number per day: how many letters have been drafted (for the daily cap).
+  "kv_namespaces": [
+    { "binding": "USAGE", "id": "6173bbf2a3f34e288c57c1ae45d70338" }
+  ],
+  // At most 3 drafts a minute from one internet address.
+  "ratelimits": [
+    { "name": "LIMITER", "namespace_id": "4101", "simple": { "limit": 3, "period": 60 } }
+  ],
+  // Maximum letters drafted per day (UTC). About 140 Neurons each, so 60 a day stays
+  // inside Workers AI's free 10,000 Neurons a day.
+  "vars": { "DAILY_CAP": "60" },
   // Free address: https://planningmapcymru.<your-subdomain>.workers.dev
   "workers_dev": true
 }

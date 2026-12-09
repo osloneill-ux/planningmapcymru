@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Write a comment – Wales planning tracker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#1c2b33;background:#f6f8f9}
+header{display:flex;gap:12px;align-items:center;padding:10px 14px;background:#12343b;color:#fff}
+header a{color:#fff}header h1{font-size:17px;margin:0;flex:1}
+header button{background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;cursor:pointer;font:inherit;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:16px}
+section{background:#fff;border:1px solid #d8dee2;border-radius:8px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 8px}p{margin:6px 0}.muted{color:#4a5a63;font-size:14px}
+.app h3{margin:0 0 4px;font-size:17px}
+fieldset{border:0;padding:0;margin:0 0 10px}legend{font-weight:600;margin-bottom:6px}
+label.opt{display:flex;gap:8px;align-items:flex-start;padding:6px 0}
+label.opt input{margin-top:4px;width:18px;height:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+textarea,input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid #9aa7ae;border-radius:6px}
+textarea{min-height:140px}#letter{min-height:420px;font-family:Georgia,serif}
+.btn{display:inline-block;background:#12343b;color:#fff;border:0;border-radius:6px;padding:10px 16px;font:inherit;cursor:pointer;text-decoration:none;margin:6px 8px 0 0}
+.btn.alt{background:#fff;color:#12343b;border:2px solid #12343b}
+.btn[disabled]{opacity:.5;cursor:wait}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+.note{background:#fff3cd;border-radius:6px;padding:10px;font-size:14px}
+.err{color:#b3261e;font-weight:600}
+[hidden]{display:none!important}
+</style></head><body>
+<header><h1><a href="./" id="back">Wales planning tracker</a></h1><button id="lang" type="button"></button></header>
+<main>
+<section class="app" id="appbox"></section>
+
+<section id="form">
+<h2 id="t_h_form"></h2>
+<p class="muted" id="t_intro"></p>
+<fieldset><legend id="t_stance"></legend><div id="stances"></div></fieldset>
+<fieldset><legend id="t_topics"></legend><p class="muted" id="t_topics_help"></p><div class="grid" id="topics"></div></fieldset>
+<label for="text"><b id="t_words"></b></label>
+<p class="muted" id="t_words_help"></p>
+<textarea id="text" maxlength="2000"></textarea>
+<fieldset style="margin-top:12px"><legend id="t_out_lang"></legend>
+<label class="opt"><input type="radio" name="olang" value="en"> English</label>
+<label class="opt"><input type="radio" name="olang" value="cy"> Cymraeg</label></fieldset>
+<p class="note" id="t_privacy"></p>
+<button class="btn" id="go" type="button"></button>
+<p id="status" role="status" aria-live="polite"></p>
+</section>
+
+<section id="result" hidden>
+<h2 id="t_h_result"></h2>
+<p class="note" id="t_check"></p>
+<div class="grid">
+<div><label for="yname" id="t_yname"></label><input type="text" id="yname" autocomplete="name"></div>
+<div><label for="yaddr" id="t_yaddr"></label><input type="text" id="yaddr" autocomplete="street-address"></div>
+</div>
+<p class="muted" id="t_local"></p>
+<label for="letter" class="muted" id="t_edit"></label>
+<textarea id="letter"></textarea>
+<button class="btn alt" id="copy" type="button"></button>
+<button class="btn alt" id="dl" type="button"></button>
+<a class="btn" id="council" target="_blank" rel="noopener"></a>
+<p class="muted" id="t_next"></p>
+</section>
+
+<p class="muted"><a href="guide.html" id="guide"></a></p>
+</main>
+<script src="data.js"></script>
+<script>
+{
+const T={en:{back:"Wales planning tracker",lang:"Cymraeg",notfound:"Application not found. It may have dropped off the map. Go back to the map and choose it again.",
+ ref:"Reference",recv:"Received",close:"Comments close",est:"(estimated – check with the council)",
+ h_form:"Write a comment on this application",intro:"Answer a few questions and a draft letter is written for you. You check it, change it as you like, and send it to the council yourself.",
+ stance:"What do you want to say?",object:"I object",support:"I support it",comment:"A neutral comment",
+ topics:"What is it about?",topics_help:"Tick the planning matters your comment covers. The council can only weigh planning matters.",
+ words:"In your own words",words_help:"Say how the proposal would affect you or the area, and why. Facts you know are more useful than strong words. At least a sentence or two.",
+ out_lang:"Language of the letter",privacy:"Your answers are sent to an AI service to draft the letter and are not stored. Don't type your name or address here: you add those afterwards, and they stay on your device.",
+ go:"Draft my letter",working:"Drafting your letter…",too_short:"Please write at least a sentence or two in your own words.",
+ slow_down:"Please wait a minute before drafting another letter.",daily_cap:"The letter writer has reached today's limit. Please try again tomorrow, or write your comment directly on the council's website.",
+ ai_unavailable:"The letter writer isn't available right now. Please try again shortly, or write directly to the council.",failed:"Something went wrong. Please try again.",
+ h_result:"Your draft letter",check:"Read it carefully. It was written by AI and may get things wrong. Make sure every statement is true and in your own words before you send it. Comments are usually published with your name.",
+ yname:"Your name",yaddr:"Your address",local:"Your name and address are added to the letter on this device only. They are not sent to us.",
+ edit:"You can edit the letter here:",copy:"Copy the letter",copied:"Copied",dl:"Download as a text file",council:"Open the council's page to send it",
+ next:"On the council's page, find the option to comment and paste your letter, or send it by email or post. Councils usually need your name and address for a comment to count.",
+ guide:"How to comment on a planning application in Wales",
+ topics_list:{overlooking:"Overlooking or loss of privacy",light:"Loss of light or overshadowing",design:"Design, scale or appearance",character:"Effect on the character of the area",heritage:"Effect on a listed building or conservation area",traffic:"Traffic, road safety or parking",noise:"Noise, smell or disturbance",trees:"Trees, landscape or wildlife",flooding:"Flooding or drainage",welsh:"Effect on the Welsh language or local community",policy:"Whether it follows the local development plan",benefits:"Benefits: homes, jobs, services or improvement"}},
+cy:{back:"Traciwr cynllunio Cymru",lang:"English",notfound:"Heb ganfod y cais. Efallai nad yw ar y map mwyach. Ewch yn ôl i'r map a'i ddewis eto.",
+ ref:"Cyfeirnod",recv:"Derbyniwyd",close:"Sylwadau'n cau",est:"(amcangyfrif – gwiriwch gyda'r cyngor)",
+ h_form:"Ysgrifennu sylw ar y cais hwn",intro:"Atebwch ychydig o gwestiynau a bydd llythyr drafft yn cael ei ysgrifennu i chi. Rydych chi'n ei wirio, yn ei newid fel y mynnwch, ac yn ei anfon at y cyngor eich hun.",
+ stance:"Beth ydych chi am ei ddweud?",object:"Rwy'n gwrthwynebu",support:"Rwy'n ei gefnogi",comment:"Sylw niwtral",
+ topics:"Am beth mae'n sôn?",topics_help:"Ticiwch y materion cynllunio y mae eich sylw'n eu cynnwys. Dim ond materion cynllunio y gall y cyngor eu hystyried.",
+ words:"Yn eich geiriau eich hun",words_help:"Dywedwch sut y byddai'r cynnig yn effeithio arnoch chi neu'r ardal, a pham. Mae ffeithiau rydych yn eu gwybod yn fwy defnyddiol na geiriau cryf. O leiaf brawddeg neu ddwy.",
+ out_lang:"Iaith y llythyr",privacy:"Anfonir eich atebion at wasanaeth AI i ddrafftio'r llythyr ac nid ydynt yn cael eu cadw. Peidiwch â theipio eich enw na'ch cyfeiriad yma: rydych yn eu hychwanegu wedyn, ac maen nhw'n aros ar eich dyfais.",
+ go:"Drafftio fy llythyr",working:"Yn drafftio eich llythyr…",too_short:"Ysgrifennwch o leiaf brawddeg neu ddwy yn eich geiriau eich hun.",
+ slow_down:"Arhoswch funud cyn drafftio llythyr arall.",daily_cap:"Mae'r ysgrifennwr llythyrau wedi cyrraedd terfyn heddiw. Rhowch gynnig arall arni yfory, neu ysgrifennwch eich sylw'n uniongyrchol ar wefan y cyngor.",
+ ai_unavailable:"Nid yw'r ysgrifennwr llythyrau ar gael ar hyn o bryd. Rhowch gynnig arall arni cyn bo hir, neu ysgrifennwch yn uniongyrchol at y cyngor.",failed:"Aeth rhywbeth o'i le. Rhowch gynnig arall arni.",
+ h_result:"Eich llythyr drafft",check:"Darllenwch ef yn ofalus. Cafodd ei ysgrifennu gan AI a gall gynnwys camgymeriadau. Gwnewch yn siŵr bod pob datganiad yn wir ac yn eich geiriau chi cyn ei anfon. Fel arfer caiff sylwadau eu cyhoeddi gyda'ch enw.",
+ yname:"Eich enw",yaddr:"Eich cyfeiriad",local:"Caiff eich enw a'ch cyfeiriad eu hychwanegu at y llythyr ar y ddyfais hon yn unig. Nid ydynt yn cael eu hanfon atom ni.",
+ edit:"Gallwch olygu'r llythyr yma:",copy:"Copïo'r llythyr",copied:"Wedi'i gopïo",dl:"Lawrlwytho fel ffeil testun",council:"Agor tudalen y cyngor i'w anfon",
+ next:"Ar dudalen y cyngor, chwiliwch am y dewis i roi sylw a gludwch eich llythyr, neu anfonwch ef drwy e-bost neu'r post. Fel arfer mae angen eich enw a'ch cyfeiriad ar gynghorau er mwyn i sylw gyfrif.",
+ guide:"Sut i roi sylw ar gais cynllunio yng Nghymru",
+ topics_list:{overlooking:"Edrych drosodd neu golli preifatrwydd",light:"Colli golau neu gysgodi",design:"Dyluniad, maint neu olwg",character:"Effaith ar gymeriad yr ardal",heritage:"Effaith ar adeilad rhestredig neu ardal gadwraeth",traffic:"Traffig, diogelwch ffyrdd neu barcio",noise:"Sŵn, arogl neu aflonyddwch",trees:"Coed, tirwedd neu fywyd gwyllt",flooding:"Llifogydd neu ddraenio",welsh:"Effaith ar yr iaith Gymraeg neu'r gymuned leol",policy:"A yw'n dilyn y cynllun datblygu lleol",benefits:"Manteision: cartrefi, swyddi, gwasanaethau neu welliant"}}};
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const qs=new URLSearchParams(location.search);
+let lang=qs.get("lang")==="cy"?"cy":"en";
+const f=((typeof DATA!=="undefined"&&DATA.features)||[]).find(x=>x.properties.name===qs.get("id"));
+const p=f&&f.properties;
+let stance="object",chosen=new Set();
+function today(){const d=new Date();return d.toLocaleDateString(lang==="cy"?"cy-GB":"en-GB",{day:"numeric",month:"long",year:"numeric"});}
+// Name and address are swapped into the letter on this device only. Each field remembers
+// what it last put in the letter, so the person's own edits to the letter are kept.
+const PH={yname:"[Your name]",yaddr:"[Your address]"},prev={...PH};
+function swap(id){const v=$(id).value.trim()||PH[id];$("letter").value=$("letter").value.split(prev[id]).join(v);prev[id]=v;}
+function render(){
+ const t=T[lang];document.documentElement.lang=lang;
+ $("back").textContent=t.back;$("back").href="./?lang="+lang;$("lang").textContent=t.lang;
+ $("guide").textContent=t.guide;$("guide").href="guide.html?lang="+lang;
+ if(!p){$("appbox").innerHTML=`<p class="err">${esc(t.notfound)}</p>`;$("form").hidden=true;return;}
+ $("appbox").innerHTML=`<h3>${esc(p.desc)}</h3><p>${esc(p.address||p.town)}</p><p class="muted">${esc(p.auth)} · ${t.ref} ${esc(p.ref)} · ${t.recv} ${esc(p.start)}</p>`
+  +(p.open?`<p><b>${t.close}: ${esc(p.close)}</b> ${p.close_estimated?t.est:""}</p>`:"");
+ for(const k of["h_form","intro","stance","topics","topics_help","words","words_help","out_lang","privacy","h_result","check","yname","yaddr","local","edit","next"])$("t_"+k).textContent=t[k];
+ $("go").textContent=t.go;$("copy").textContent=t.copy;$("dl").textContent=t.dl;$("council").textContent=t.council;
+ if(/^https?:\/\//i.test(p.url||""))$("council").href=p.url;else $("council").hidden=true;
+ $("stances").innerHTML=["object","support","comment"].map(s=>`<label class="opt"><input type="radio" name="stance" value="${s}"${s===stance?" checked":""}> ${t[s]}</label>`).join("");
+ $("topics").innerHTML=Object.entries(t.topics_list).map(([k,v])=>`<label class="opt"><input type="checkbox" value="${k}"${chosen.has(k)?" checked":""}> ${esc(v)}</label>`).join("");
+ if(!document.querySelector("input[name=olang]:checked"))document.querySelector(`input[name=olang][value=${lang}]`).checked=true;
+}
+$("lang").onclick=()=>{lang=lang==="en"?"cy":"en";render();};
+$("stances").onchange=e=>{stance=e.target.value;};
+$("topics").onchange=e=>{e.target.checked?chosen.add(e.target.value):chosen.delete(e.target.value);};
+$("go").onclick=async()=>{
+ const t=T[lang],text=$("text").value.trim();
+ if(text.length<20){$("status").innerHTML=`<span class="err">${esc(t.too_short)}</span>`;$("text").focus();return;}
+ $("go").disabled=true;$("status").textContent=t.working;
+ try{
+  const r=await fetch("/api/draft",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({
+   lang:document.querySelector("input[name=olang]:checked").value,stance,concerns:[...chosen],text,
+   app:{ref:p.ref,desc:p.desc,address:p.address||p.town,auth:p.auth}})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.letter){$("status").innerHTML=`<span class="err">${esc(t[j.error]||t.failed)}</span>`;return;}
+  prev.yname=PH.yname;prev.yaddr=PH.yaddr;
+  $("letter").value=j.letter.split("[Date]").join(today());swap("yname");swap("yaddr");$("result").hidden=false;$("status").textContent="";
+  $("result").scrollIntoView({behavior:"smooth"});$("t_h_result").setAttribute("tabindex","-1");$("t_h_result").focus();
+ }catch(_){$("status").innerHTML=`<span class="err">${esc(t.failed)}</span>`;}
+ finally{$("go").disabled=false;}
+};
+for(const id of["yname","yaddr"])$(id).onchange=()=>swap(id);   // when the field is finished, not on every keystroke
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("letter").value);$("copy").textContent=T[lang].copied;setTimeout(()=>$("copy").textContent=T[lang].copy,2000);}catch(_){$("letter").select();}};
+$("dl").onclick=()=>{const b=new Blob([$("letter").value],{type:"text/plain;charset=utf-8"}),a=document.createElement("a");
+ a.href=URL.createObjectURL(b);a.download="planning-comment-"+String(p.ref||"letter").replace(/[^A-Za-z0-9]+/g,"-")+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+render();
+}
+</script></body></html>

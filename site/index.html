@@ -6,7 +6,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,sans-serif;color:#1c2b33;display:flex;flex-direction:column;height:100vh}
 header{display:flex;gap:12px;align-items:center;padding:10px 14px;background:#12343b;color:#fff}
-header h1{font-size:17px;margin:0;flex:1}header button{background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;cursor:pointer}
+header h1{font-size:17px;margin:0;flex:1}header a{color:#fff;font-size:14px}header button{background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;cursor:pointer}
 .banner{background:#fff3cd;padding:4px 14px;font-size:13px}.banner:empty{display:none}
 main{flex:1;display:flex;min-height:0}
 aside{width:360px;display:flex;flex-direction:column;border-right:1px solid #d8dee2;background:#fff}
@@ -21,12 +21,12 @@ button:focus-visible,#q:focus-visible{outline:3px solid #e0a100;outline-offset:2
 .tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;color:#fff;margin-right:4px}
 .open{background:#fff;color:#12343b;border:2px solid #e0a100}
 #map{flex:1;position:relative}.pop h3{margin:0 0 4px;font-size:15px}.pop p{margin:2px 0}
-.pop a{display:inline-block;margin-top:6px;background:#12343b;color:#fff;padding:6px 10px;border-radius:4px;text-decoration:none}
+.pop a{display:inline-block;margin:6px 6px 0 0;background:#12343b;color:#fff;padding:6px 10px;border-radius:4px;text-decoration:none}.pop a.alt{background:#fff;color:#12343b;border:2px solid #12343b;padding:4px 8px}
 .legend{position:absolute;right:10px;bottom:30px;background:#fff;padding:8px 10px;border-radius:6px;font-size:12px;box-shadow:0 1px 4px #0003;z-index:1}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
 @media(max-width:700px){main{flex-direction:column-reverse}aside{width:100%;height:45%;border-right:0;border-top:1px solid #d8dee2}}
 </style></head><body>
-<header><h1 id="title"></h1><button id="lang"></button></header>
+<header><h1 id="title"></h1><a id="howto" href="guide.html"></a><button id="lang"></button></header>
 <div class="banner" id="banner"></div>
 <main><aside>
 <input id="q" type="search"><div class="chips" id="chips"></div><div id="pcmsg" role="status" aria-live="polite"></div><div id="count"></div><div id="fresh"></div><ul id="list"></ul>
@@ -37,13 +37,13 @@ const COL={Undecided:"#1f6feb",Permitted:"#1a7f37",Rejected:"#b3261e",Withdrawn:
 const STATES=Object.keys(COL);
 const T={en:{title:"Wales planning tracker",sample:"Showing invented sample data – not real applications.",q:"Postcode, place, description or reference",
   open:"Open for comment",all:"All",Undecided:"Undecided",Permitted:"Approved",Rejected:"Refused",Withdrawn:"Withdrawn",Other:"Other",n:"applications shown",
-  close:"Comments close",est:"(estimated – check with the council)",recv:"Received",view:"View on council website",lang:"Cymraeg",
+  close:"Comments close",est:"(estimated – check with the council)",recv:"Received",view:"View on council website",write:"Write a comment",howto:"How to comment",lang:"Cymraeg",
   fresh:"Data last updated",approx:"Pins are approximate: some locations come from the postcode, not the exact property.",noloc:"applications have no map location and are not shown",nopc:"Postcode not found"},
  cy:{title:"Traciwr cynllunio Cymru",sample:"Yn dangos data sampl ffug – nid ceisiadau go iawn.",q:"Cod post, lle, disgrifiad neu gyfeirnod",
   open:"Ar agor am sylwadau",all:"Pob un",Undecided:"Heb benderfynu",Permitted:"Cymeradwywyd",Rejected:"Gwrthodwyd",Withdrawn:"Tynnwyd yn ôl",Other:"Arall",n:"cais yn cael eu dangos",
-  close:"Sylwadau'n cau",est:"(amcangyfrif – gwiriwch gyda'r cyngor)",recv:"Derbyniwyd",view:"Gweld ar wefan y cyngor",lang:"English",
+  close:"Sylwadau'n cau",est:"(amcangyfrif – gwiriwch gyda'r cyngor)",recv:"Derbyniwyd",view:"Gweld ar wefan y cyngor",write:"Ysgrifennu sylw",howto:"Sut i roi sylw",lang:"English",
   fresh:"Diweddarwyd y data",approx:"Mae'r pinnau'n fras: daw rhai lleoliadau o'r cod post, nid o'r union eiddo.",noloc:"cais heb leoliad map ac nid ydynt yn cael eu dangos",nopc:"Heb ganfod y cod post"}};
-let lang="en",state="all",onlyOpen=false,text="",pcMarker=null;
+let lang=new URLSearchParams(location.search).get("lang")==="cy"?"cy":"en",state="all",onlyOpen=false,text="",pcMarker=null;
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/positron",center:[-3.9,52.5],zoom:7.3,
  attributionControl:{compact:true,customAttribution:'Planning data: <a href="https://www.planit.org.uk/" target="_blank" rel="noopener">PlanIt</a> from council registers · Postcodes: <a href="https://postcodes.io/" target="_blank" rel="noopener">Postcodes.io</a> (contains OS data © Crown copyright and database right; Royal Mail data © Royal Mail copyright and database right)'}});
@@ -54,11 +54,12 @@ function filtered(){const q=text.toLowerCase();return DATA.features.filter(f=>{c
 function tags(p){const t=T[lang];return `<span class="tag" style="background:${COL[p.state]}">${t[p.state]}</span>${p.open?`<span class="tag open">${t.open}</span>`:""}`;}
 function card(p){const t=T[lang];return `<div class="pop"><h3>${esc(p.desc)}</h3><p>${esc(p.address||p.town)}</p><p>${esc(p.auth)} · ${esc(p.ref)}</p>
  <p>${tags(p)}</p><p>${t.recv}: ${esc(p.start)}</p>${p.open?`<p><b>${t.close}: ${esc(p.close)}</b> ${p.close_estimated?t.est:""}</p>`:""}
- ${/^https?:\/\//i.test(p.url||"")?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${t.view}</a>`:""}</div>`;}
+ ${/^https?:\/\//i.test(p.url||"")?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${t.view}</a>`:""}
+ ${p.state==="Undecided"?`<a class="alt" href="comment.html?id=${encodeURIComponent(p.name)}&lang=${lang}">${t.write}</a>`:""}</div>`;}
 function show(f){const p=typeof f.properties.close_estimated==="string"?{...f.properties,close_estimated:f.properties.close_estimated==="true"}:f.properties;
  map.flyTo({center:f.geometry.coordinates,zoom:14});new maplibregl.Popup().setLngLat(f.geometry.coordinates).setHTML(card(p)).addTo(map);}
 function render(){const t=T[lang],fs=filtered();document.documentElement.lang=lang;
- $("title").textContent=t.title;$("banner").textContent=DATA.sample?t.sample:"";$("q").placeholder=t.q;$("q").setAttribute("aria-label",t.q);$("lang").textContent=t.lang;
+ $("title").textContent=t.title;$("banner").textContent=DATA.sample?t.sample:"";$("q").placeholder=t.q;$("q").setAttribute("aria-label",t.q);$("lang").textContent=t.lang;$("howto").textContent=t.howto;$("howto").href="guide.html?lang="+lang;
  $("chips").innerHTML=["all",...STATES].map(s=>`<button class="chip" data-s="${s}" aria-pressed="${state===s}">${t[s]}</button>`).join("")
    +`<button class="chip" data-o="1" aria-pressed="${onlyOpen}">${t.open}</button>`;
  $("count").textContent=fs.length+" "+t.n;
