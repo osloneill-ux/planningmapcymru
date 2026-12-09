@@ -1,8 +1,11 @@
 // Wales planning tracker: Cloudflare Worker.
 // Serves the static site from site/ and one API route, POST /api/draft, which asks
 // Workers AI to draft a comment letter on a planning application.
-// Nothing is stored except a per-day count of drafts (for the daily cap).
-// Personal names and addresses never reach this Worker: the page adds them locally.
+// Drafting needs Google sign-in (worker/auth.js). Stored in KV: a per-day count of drafts,
+// a per-person per-day count, and one small record per signed-in person (see auth.js).
+// Letter text is not stored. Names and addresses typed into the letter never reach this
+// Worker: the page adds them on the person's own device.
+import { handleAuth, currentUser, touchUser } from "./auth.js";
 
 const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const STANCES = { object: "an objection to", support: "support for", comment: "a neutral comment on" };
@@ -72,6 +75,9 @@ async function draft(request, env) {
   } catch {
     return json({ error: "bad_request" }, 400);
   }
+  const user = await currentUser(request, env);
+  if (!user) return json({ error: "signin" }, 401);
+
   if (!body || !body.app || !clean(body.app.desc, 10) || clean(body.text, 2000).length < 20) {
     return json({ error: "too_short" }, 400);
   }
@@ -86,12 +92,16 @@ async function draft(request, env) {
   const key = "drafts:" + new Date().toISOString().slice(0, 10);
   const used = parseInt((env.USAGE && (await env.USAGE.get(key))) || "0", 10);
   if (used >= cap) return json({ error: "daily_cap" }, 429);
+  const ucap = parseInt(env.USER_DAILY_CAP || "5", 10);
+  const ukey = "u:" + user.sub + ":" + new Date().toISOString().slice(0, 10);
+  const uused = parseInt((env.USAGE && (await env.USAGE.get(ukey))) || "0", 10);
+  if (uused >= ucap) return json({ error: "user_cap" }, 429);
 
-  const { system, user } = buildPrompt(body);
+  const { system, user: prompt } = buildPrompt(body);
   let letter;
   try {
     const out = await env.AI.run(MODEL, {
-      messages: [{ role: "system", content: system }, { role: "user", content: user }],
+      messages: [{ role: "system", content: system }, { role: "user", content: prompt }],
       max_tokens: 700,
       temperature: 0.3,
     });
@@ -101,13 +111,18 @@ async function draft(request, env) {
   }
   if (!letter) return json({ error: "ai_unavailable" }, 503);
 
-  if (env.USAGE) await env.USAGE.put(key, String(used + 1), { expirationTtl: 60 * 60 * 48 });
+  if (env.USAGE) {
+    await env.USAGE.put(key, String(used + 1), { expirationTtl: 60 * 60 * 48 });
+    await env.USAGE.put(ukey, String(uused + 1), { expirationTtl: 60 * 60 * 48 });
+    await touchUser(env, user, 1);
+  }
   return json({ letter });
 }
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/auth/")) return handleAuth(request, env);
     if (url.pathname === "/api/draft") {
       if (request.method !== "POST") return json({ error: "method" }, 405);
       return draft(request, env);

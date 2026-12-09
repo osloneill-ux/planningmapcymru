@@ -28,7 +28,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <main>
 <section class="app" id="appbox"></section>
 
-<section id="form">
+<section id="gate" hidden>
+<h2 id="t_h_gate"></h2>
+<p id="t_gate"></p>
+<a class="btn" id="signin"></a>
+<p class="muted"><a id="privacy1"></a></p>
+</section>
+<p class="muted" id="who" hidden></p>
+
+<section id="form" hidden>
 <h2 id="t_h_form"></h2>
 <p class="muted" id="t_intro"></p>
 <fieldset><legend id="t_stance"></legend><div id="stances"></div></fieldset>
@@ -60,7 +68,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <p class="muted" id="t_next"></p>
 </section>
 
-<p class="muted"><a href="guide.html" id="guide"></a></p>
+<p class="muted"><a href="guide.html" id="guide"></a> · <a id="privacy2"></a></p>
 </main>
 <script src="data.js"></script>
 <script>
@@ -79,7 +87,11 @@ const T={en:{back:"Wales planning tracker",lang:"Cymraeg",notfound:"Application 
  yname:"Your name",yaddr:"Your address",local:"Your name and address are added to the letter on this device only. They are not sent to us.",
  edit:"You can edit the letter here:",copy:"Copy the letter",copied:"Copied",dl:"Download as a text file",council:"Open the council's page to send it",
  next:"On the council's page, find the option to comment and paste your letter, or send it by email or post. Councils usually need your name and address for a comment to count.",
- guide:"How to comment on a planning application in Wales",
+ guide:"How to comment on a planning application in Wales",privacy:"Privacy notice",
+ h_gate:"Sign in to write a comment",gate:"To keep the letter writer free and stop misuse, please sign in with a Google account first. We keep your email address and how many letters you've drafted, nothing else. Records are deleted after 12 months without use.",
+ signin:"Sign in with Google",signed:"Signed in as",signout:"Sign out",failed_signin:"Sign-in didn't work. Please try again.",
+ notready:"The letter writer is being set up and isn't available yet. You can still comment directly on the council's website.",
+ signin_err:"Please sign in again.",user_cap:"You've reached today's limit of letters. Please try again tomorrow.",
  topics_list:{overlooking:"Overlooking or loss of privacy",light:"Loss of light or overshadowing",design:"Design, scale or appearance",character:"Effect on the character of the area",heritage:"Effect on a listed building or conservation area",traffic:"Traffic, road safety or parking",noise:"Noise, smell or disturbance",trees:"Trees, landscape or wildlife",flooding:"Flooding or drainage",welsh:"Effect on the Welsh language or local community",policy:"Whether it follows the local development plan",benefits:"Benefits: homes, jobs, services or improvement"}},
 cy:{back:"Traciwr cynllunio Cymru",lang:"English",notfound:"Heb ganfod y cais. Efallai nad yw ar y map mwyach. Ewch yn ôl i'r map a'i ddewis eto.",
  ref:"Cyfeirnod",recv:"Derbyniwyd",close:"Sylwadau'n cau",est:"(amcangyfrif – gwiriwch gyda'r cyngor)",
@@ -95,14 +107,18 @@ cy:{back:"Traciwr cynllunio Cymru",lang:"English",notfound:"Heb ganfod y cais. E
  yname:"Eich enw",yaddr:"Eich cyfeiriad",local:"Caiff eich enw a'ch cyfeiriad eu hychwanegu at y llythyr ar y ddyfais hon yn unig. Nid ydynt yn cael eu hanfon atom ni.",
  edit:"Gallwch olygu'r llythyr yma:",copy:"Copïo'r llythyr",copied:"Wedi'i gopïo",dl:"Lawrlwytho fel ffeil testun",council:"Agor tudalen y cyngor i'w anfon",
  next:"Ar dudalen y cyngor, chwiliwch am y dewis i roi sylw a gludwch eich llythyr, neu anfonwch ef drwy e-bost neu'r post. Fel arfer mae angen eich enw a'ch cyfeiriad ar gynghorau er mwyn i sylw gyfrif.",
- guide:"Sut i roi sylw ar gais cynllunio yng Nghymru",
+ guide:"Sut i roi sylw ar gais cynllunio yng Nghymru",privacy:"Hysbysiad preifatrwydd",
+ h_gate:"Mewngofnodwch i ysgrifennu sylw",gate:"Er mwyn cadw'r ysgrifennwr llythyrau am ddim ac atal camddefnydd, mewngofnodwch gyda chyfrif Google yn gyntaf. Rydym yn cadw eich cyfeiriad e-bost a nifer y llythyrau rydych wedi'u drafftio, a dim byd arall. Caiff cofnodion eu dileu ar ôl 12 mis heb eu defnyddio.",
+ signin:"Mewngofnodi gyda Google",signed:"Wedi mewngofnodi fel",signout:"Allgofnodi",failed_signin:"Ni weithiodd y mewngofnodi. Rhowch gynnig arall arni.",
+ notready:"Mae'r ysgrifennwr llythyrau'n cael ei sefydlu ac nid yw ar gael eto. Gallwch roi sylw'n uniongyrchol ar wefan y cyngor o hyd.",
+ signin_err:"Mewngofnodwch eto.",user_cap:"Rydych wedi cyrraedd terfyn llythyrau heddiw. Rhowch gynnig arall arni yfory.",
  topics_list:{overlooking:"Edrych drosodd neu golli preifatrwydd",light:"Colli golau neu gysgodi",design:"Dyluniad, maint neu olwg",character:"Effaith ar gymeriad yr ardal",heritage:"Effaith ar adeilad rhestredig neu ardal gadwraeth",traffic:"Traffig, diogelwch ffyrdd neu barcio",noise:"Sŵn, arogl neu aflonyddwch",trees:"Coed, tirwedd neu fywyd gwyllt",flooding:"Llifogydd neu ddraenio",welsh:"Effaith ar yr iaith Gymraeg neu'r gymuned leol",policy:"A yw'n dilyn y cynllun datblygu lleol",benefits:"Manteision: cartrefi, swyddi, gwasanaethau neu welliant"}}};
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const qs=new URLSearchParams(location.search);
 let lang=qs.get("lang")==="cy"?"cy":"en";
 const f=((typeof DATA!=="undefined"&&DATA.features)||[]).find(x=>x.properties.name===qs.get("id"));
 const p=f&&f.properties;
-let stance="object",chosen=new Set();
+let stance="object",chosen=new Set(),auth={state:"loading"};
 function today(){const d=new Date();return d.toLocaleDateString(lang==="cy"?"cy-GB":"en-GB",{day:"numeric",month:"long",year:"numeric"});}
 // Name and address are swapped into the letter on this device only. Each field remembers
 // what it last put in the letter, so the person's own edits to the letter are kept.
@@ -112,7 +128,15 @@ function render(){
  const t=T[lang];document.documentElement.lang=lang;
  $("back").textContent=t.back;$("back").href="./?lang="+lang;$("lang").textContent=t.lang;
  $("guide").textContent=t.guide;$("guide").href="guide.html?lang="+lang;
- if(!p){$("appbox").innerHTML=`<p class="err">${esc(t.notfound)}</p>`;$("form").hidden=true;return;}
+ for(const id of["privacy1","privacy2"]){$(id).textContent=t.privacy;$(id).href="privacy.html?lang="+lang;}
+ if(!p){$("appbox").innerHTML=`<p class="err">${esc(t.notfound)}</p>`;$("form").hidden=true;$("gate").hidden=true;return;}
+ $("t_h_gate").textContent=t.h_gate;$("signin").textContent=t.signin;
+ $("signin").href="/auth/google/start?next="+encodeURIComponent(location.pathname+"?id="+encodeURIComponent(p.name)+"&lang="+lang);
+ $("t_gate").innerHTML=esc(auth.state==="notready"?t.notready:t.gate)+(qs.get("signin")==="failed"&&auth.state==="out"?`<br><span class="err">${esc(t.failed_signin)}</span>`:"");
+ $("signin").hidden=auth.state!=="out";
+ $("gate").hidden=!(auth.state==="out"||auth.state==="notready");$("form").hidden=auth.state!=="in";
+ $("who").hidden=auth.state!=="in";
+ if(auth.state==="in")$("who").innerHTML=`${esc(t.signed)} ${esc(auth.email)} · <a href="/auth/logout?next=${encodeURIComponent(location.pathname+location.search)}">${esc(t.signout)}</a>`;
  $("appbox").innerHTML=`<h3>${esc(p.desc)}</h3><p>${esc(p.address||p.town)}</p><p class="muted">${esc(p.auth)} · ${t.ref} ${esc(p.ref)} · ${t.recv} ${esc(p.start)}</p>`
   +(p.open?`<p><b>${t.close}: ${esc(p.close)}</b> ${p.close_estimated?t.est:""}</p>`:"");
  for(const k of["h_form","intro","stance","topics","topics_help","words","words_help","out_lang","privacy","h_result","check","yname","yaddr","local","edit","next"])$("t_"+k).textContent=t[k];
@@ -134,6 +158,7 @@ $("go").onclick=async()=>{
    lang:document.querySelector("input[name=olang]:checked").value,stance,concerns:[...chosen],text,
    app:{ref:p.ref,desc:p.desc,address:p.address||p.town,auth:p.auth}})});
   const j=await r.json().catch(()=>({}));
+  if(j.error==="signin"){auth={state:"out"};render();return;}
   if(!r.ok||!j.letter){$("status").innerHTML=`<span class="err">${esc(t[j.error]||t.failed)}</span>`;return;}
   prev.yname=PH.yname;prev.yaddr=PH.yaddr;
   $("letter").value=j.letter.split("[Date]").join(today());swap("yname");swap("yaddr");$("result").hidden=false;$("status").textContent="";
@@ -146,5 +171,8 @@ $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("letter").
 $("dl").onclick=()=>{const b=new Blob([$("letter").value],{type:"text/plain;charset=utf-8"}),a=document.createElement("a");
  a.href=URL.createObjectURL(b);a.download="planning-comment-"+String(p.ref||"letter").replace(/[^A-Za-z0-9]+/g,"-")+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
 render();
+fetch("/auth/me",{credentials:"same-origin"}).then(async r=>{const j=await r.json().catch(()=>({}));
+ auth=j.configured===false?{state:"notready"}:(r.ok&&j.email?{state:"in",email:j.email}:{state:"out"});render();})
+ .catch(()=>{auth={state:"notready"};render();});
 }
 </script></body></html>

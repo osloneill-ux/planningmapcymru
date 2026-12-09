@@ -31,3 +31,19 @@ A Cloudflare Worker named `planningmapcymru`, connected to this repository (Work
 ## Ground rules
 
 Stay within PlanIt's usage guidelines, never work around a block, store no personal names, link to council documents and do not copy them. See `AGENT_PROMPT.md` for the reasons.
+
+## Letter writer and Google sign-in
+
+`site/comment.html` drafts a comment letter with Workers AI (`worker/index.js`). People must
+sign in with Google first (`worker/auth.js`). Kept in the `planningmapcymru-usage` KV store:
+one record per person (Google account ID, email, first/last use, letters drafted; deleted 12
+months after last use) and daily counts. Limits: `DAILY_CAP` letters a day in total,
+`USER_DAILY_CAP` per person, 3 a minute per internet address. See `site/privacy.html`.
+
+Setup (once):
+1. Google Cloud console: create a project, set up the OAuth consent screen (External, scopes
+   `openid` and `email`), then create an OAuth client ID of type "Web application" with the
+   authorised redirect URI `https://<site address>/auth/google/callback`.
+2. Cloudflare dashboard > Workers & Pages > planningmapcymru > Settings > Variables and
+   Secrets: add three secrets, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `SESSION_SECRET`
+   (a long random string, e.g. from a password manager). Use type "Secret" so deploys keep them.
