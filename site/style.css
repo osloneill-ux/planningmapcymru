@@ -12,6 +12,7 @@
   --r-s:6px; --r-m:10px;
   --font:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;
   --t-s:14px; --t-m:16px; --t-l:20px; --t-xl:clamp(28px,4vw,40px);
+  --ease:cubic-bezier(.2,.8,.2,1); --m-in:150ms;
 }
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -26,13 +27,24 @@ a:hover{text-decoration-thickness:2px}
 .bar{display:flex;align-items:center;gap:16px;min-height:56px;padding:0 16px;background:var(--slate);color:#fff}
 .bar .mark{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:.01em;flex:1}
 .bar .mark svg{flex:none}
+.bar .mark{min-height:44px}
+.bar .mark span{text-decoration:underline 2px transparent;text-underline-offset:4px;transition:text-decoration-color var(--m-in) var(--ease)}
+.bar .mark:hover span{text-decoration-color:var(--notice)}
 .bar nav{display:flex;align-items:center;gap:6px}
 .bar nav a,.bar nav button{color:#fff;font:inherit;font-size:var(--t-s);min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:var(--r-s);background:none;border:0;cursor:pointer;text-decoration:none}
 .bar nav a:hover,.bar nav button:hover{background:var(--slate-2)}
 .bar nav .lang{border:1px solid #ffffff80}
+.bar .short{display:none}
+/* Phones: keep the bar to one row (title on two lines at most, short guide label) */
+@media(max-width:480px){
+ .bar{gap:8px;padding:0 10px}
+ .bar .mark{font-size:15px;line-height:1.15;gap:8px}
+ .bar nav{gap:4px}.bar nav a,.bar nav button{padding:0 10px}
+ .bar .long{display:none}.bar .short{display:inline}
+}
 
 /* Buttons: one pair */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r-s);font:inherit;font-weight:700;cursor:pointer;text-decoration:none;border:2px solid var(--slate);background:var(--slate);color:#fff;transition:transform .12s ease,background .12s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r-s);font:inherit;font-weight:700;cursor:pointer;text-decoration:none;border:2px solid var(--slate);background:var(--slate);color:#fff;transition:transform var(--m-in) var(--ease),background var(--m-in) var(--ease)}
 .btn:hover{background:var(--slate-2);border-color:var(--slate-2);transform:translateY(-1px)}
 .btn:active{transform:translateY(1px)}
 .btn.alt{background:var(--surface);color:var(--slate)}
@@ -55,6 +67,8 @@ a:hover{text-decoration-thickness:2px}
 .notice-card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font-size:var(--t-s)}
 .notice-card dt{font-weight:700}.notice-card dd{margin:0}
 .notice-card .close{font-size:var(--t-m);font-weight:800}
+/* On the yellow sheet the yellow tag turns over: dark tab, yellow words */
+.notice-card .tag.notice{background:var(--notice-ink);color:var(--notice)}
 
 /* Reading pages */
 .page{max-width:720px;margin:0 auto;padding:24px 16px 56px}

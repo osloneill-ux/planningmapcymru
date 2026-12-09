@@ -2,6 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Write a comment – Wales planning tracker</title>
 <meta name="theme-color" content="#22303a">
+<meta name="description" content="Draft a comment letter on a Welsh planning application, check it, and send it to the council yourself.">
+<meta property="og:type" content="website"><meta property="og:title" content="Write a comment – Wales planning tracker"><meta property="og:description" content="Draft a comment letter on a Welsh planning application, check it, and send it to the council yourself.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="style.css">
@@ -83,7 +86,7 @@ const T={en:{back:"Wales planning tracker",lang:"Cymraeg",notfound:"Application 
  ai_unavailable:"The letter writer isn't available right now. Please try again shortly, or write directly to the council.",failed:"Something went wrong. Please try again.",
  h_result:"Your draft letter",check:"Read it carefully. It was written by AI and may get things wrong. Make sure every statement is true and in your own words before you send it. Comments are usually published with your name.",
  yname:"Your name",yaddr:"Your address",local:"Your name and address are added to the letter on this device only. They are not sent to us.",
- edit:"You can edit the letter here:",copy:"Copy the letter",copied:"Copied",dl:"Download as a text file",council:"Open the council's page to send it",
+ edit:"You can edit the letter here:",copy:"Copy the letter",copied:"Copied",dl:"Download as a text file",send:"Open the council's page to send it",
  next:"On the council's page, find the option to comment and paste your letter, or send it by email or post. Councils usually need your name and address for a comment to count.",
  guide:"How to comment on a planning application in Wales",privacy:"Privacy notice",
  h_gate:"Sign in to write a comment",gate:"To keep the letter writer free and stop misuse, please sign in with a Google account first. We keep your email address and how many letters you've drafted, nothing else. Records are deleted after 12 months without use.",
@@ -103,7 +106,7 @@ cy:{back:"Traciwr cynllunio Cymru",lang:"English",notfound:"Heb ganfod y cais. E
  ai_unavailable:"Nid yw'r ysgrifennwr llythyrau ar gael ar hyn o bryd. Rhowch gynnig arall arni cyn bo hir, neu ysgrifennwch yn uniongyrchol at y cyngor.",failed:"Aeth rhywbeth o'i le. Rhowch gynnig arall arni.",
  h_result:"Eich llythyr drafft",check:"Darllenwch ef yn ofalus. Cafodd ei ysgrifennu gan AI a gall gynnwys camgymeriadau. Gwnewch yn siŵr bod pob datganiad yn wir ac yn eich geiriau chi cyn ei anfon. Fel arfer caiff sylwadau eu cyhoeddi gyda'ch enw.",
  yname:"Eich enw",yaddr:"Eich cyfeiriad",local:"Caiff eich enw a'ch cyfeiriad eu hychwanegu at y llythyr ar y ddyfais hon yn unig. Nid ydynt yn cael eu hanfon atom ni.",
- edit:"Gallwch olygu'r llythyr yma:",copy:"Copïo'r llythyr",copied:"Wedi'i gopïo",dl:"Lawrlwytho fel ffeil testun",council:"Agor tudalen y cyngor i'w anfon",
+ edit:"Gallwch olygu'r llythyr yma:",copy:"Copïo'r llythyr",copied:"Wedi'i gopïo",dl:"Lawrlwytho fel ffeil testun",send:"Agor tudalen y cyngor i'w anfon",
  next:"Ar dudalen y cyngor, chwiliwch am y dewis i roi sylw a gludwch eich llythyr, neu anfonwch ef drwy e-bost neu'r post. Fel arfer mae angen eich enw a'ch cyfeiriad ar gynghorau er mwyn i sylw gyfrif.",
  guide:"Sut i roi sylw ar gais cynllunio yng Nghymru",privacy:"Hysbysiad preifatrwydd",
  h_gate:"Mewngofnodwch i ysgrifennu sylw",gate:"Er mwyn cadw'r ysgrifennwr llythyrau am ddim ac atal camddefnydd, mewngofnodwch gyda chyfrif Google yn gyntaf. Rydym yn cadw eich cyfeiriad e-bost a nifer y llythyrau rydych wedi'u drafftio, a dim byd arall. Caiff cofnodion eu dileu ar ôl 12 mis heb eu defnyddio.",
@@ -117,7 +120,13 @@ let lang=qs.get("lang")==="cy"?"cy":"en";
 const f=((typeof DATA!=="undefined"&&DATA.features)||[]).find(x=>x.properties.name===qs.get("id"));
 const p=f&&f.properties;
 let stance="object",chosen=new Set(),auth={state:"loading"};
-function today(){const d=new Date();return d.toLocaleDateString(lang==="cy"?"cy-GB":"en-GB",{day:"numeric",month:"long",year:"numeric"});}
+// Browsers have no Welsh month names, so the Welsh date is built by hand.
+const MISOEDD=["Ionawr","Chwefror","Mawrth","Ebrill","Mai","Mehefin","Gorffennaf","Awst","Medi","Hydref","Tachwedd","Rhagfyr"];
+// Dates from the data (2026-12-21) shown as "21 Dec 2026" / "21 Rhag 2026".
+const MIS=["Ion","Chwef","Maw","Ebr","Mai","Meh","Gorff","Awst","Medi","Hyd","Tach","Rhag"];
+const day=d=>{const x=d&&new Date(d+"T12:00:00");if(!x||isNaN(x))return d||"";
+ return lang==="cy"?x.getDate()+" "+MIS[x.getMonth()]+" "+x.getFullYear():x.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});};
+function today(){const d=new Date();return lang==="cy"?d.getDate()+" "+MISOEDD[d.getMonth()]+" "+d.getFullYear():d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});}
 // Name and address are swapped into the letter on this device only. Each field remembers
 // what it last put in the letter, so the person's own edits to the letter are kept.
 const PH={yname:"[Your name]",yaddr:"[Your address]"},prev={...PH};
@@ -136,10 +145,10 @@ function render(){
  $("who").hidden=auth.state!=="in";
  if(auth.state==="in")$("who").innerHTML=`<span>${esc(t.signed)} <b>${esc(auth.email)}</b></span><a href="/auth/logout?next=${encodeURIComponent(location.pathname+location.search)}">${esc(t.signout)}</a>`;
  $("appbox").innerHTML=`<article class="notice-card"><p class="kicker">${t.kicker}</p><h1 style="font-size:var(--t-l);margin:0 0 8px">${esc(p.desc)}</h1><p class="where">${esc(p.address||p.town)}</p>
-  <dl><dt>${t.council}</dt><dd>${esc(p.auth)}</dd><dt>${t.ref}</dt><dd>${esc(p.ref)}</dd><dt>${t.recv}</dt><dd>${esc(p.start)}</dd>`
-  +(p.open?`<dt>${t.close}</dt><dd><span class="close">${esc(p.close)}</span> ${p.close_estimated?t.est:""}</dd>`:"")+`</dl></article>`;
+  <dl><dt>${t.council}</dt><dd>${esc(p.auth)}</dd><dt>${t.ref}</dt><dd>${esc(p.ref)}</dd><dt>${t.recv}</dt><dd>${esc(day(p.start))}</dd>`
+  +(p.open?`<dt>${t.close}</dt><dd><span class="close">${esc(day(p.close))}</span> ${p.close_estimated?t.est:""}</dd>`:"")+`</dl></article>`;
  for(const k of["h_form","intro","stance","topics","topics_help","words","words_help","out_lang","privacy","h_result","check","yname","yaddr","local","edit","next"])$("t_"+k).textContent=t[k];
- $("go").textContent=t.go;$("copy").textContent=t.copy;$("dl").textContent=t.dl;$("council").textContent=t.council;
+ $("go").textContent=t.go;$("copy").textContent=t.copy;$("dl").textContent=t.dl;$("council").textContent=t.send;
  if(/^https?:\/\//i.test(p.url||""))$("council").href=p.url;else $("council").hidden=true;
  $("stances").innerHTML=["object","support","comment"].map(s=>`<label class="opt"><input type="radio" name="stance" value="${s}"${s===stance?" checked":""}> ${t[s]}</label>`).join("");
  $("topics").innerHTML=Object.entries(t.topics_list).map(([k,v])=>`<label class="opt"><input type="checkbox" value="${k}"${chosen.has(k)?" checked":""}> ${esc(v)}</label>`).join("");

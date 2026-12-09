@@ -3,6 +3,10 @@
 <title>Wales planning tracker</title>
 <meta name="description" content="Planning applications across Wales on a map, in Welsh and English. Search by postcode, see what's open for comment and go to the council's page to comment.">
 <meta name="theme-color" content="#22303a">
+<meta property="og:type" content="website"><meta property="og:title" content="Wales planning tracker">
+<meta property="og:description" content="Planning applications across Wales on a map, in Welsh and English. Search by postcode and see what's open for comment.">
+<meta property="og:image" content="https://planningmapcymru.osl-oneill-492.workers.dev/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
@@ -17,30 +21,37 @@ aside{width:400px;display:flex;flex-direction:column;background:var(--surface);b
 .find label{display:block;font-weight:700;margin-bottom:6px}
 #q{width:100%;min-height:48px;padding:0 14px;font:inherit;font-size:17px;border:2px solid var(--ink);border-radius:var(--r-s);background:#fff}
 #q::placeholder{color:#6b7880}
-.hint{font-size:13px;color:var(--ink-2);margin:6px 0 0}
+.hint{font-size:var(--t-s);color:var(--ink-2);margin:6px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.chip{min-height:36px;padding:0 12px;border:1px solid #aab5bb;background:#fff;color:var(--ink);border-radius:999px;font:inherit;font-size:var(--t-s);cursor:pointer;transition:background .12s ease}
+.chip{min-height:44px;padding:0 14px;border:1px solid #aab5bb;background:#fff;color:var(--ink);border-radius:999px;font:inherit;font-size:var(--t-s);cursor:pointer;transition:background var(--m-in) var(--ease),transform var(--m-in) var(--ease)}
 .chip:hover{background:#eef2f3}
+.chip:active{transform:scale(.97)}
 .chip[aria-pressed=true]{background:var(--slate);border-color:var(--slate);color:#fff}
 .chip.open-chip[aria-pressed=true]{background:var(--notice);border-color:var(--notice-edge);color:var(--notice-ink)}
 .chip .sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
 #pcmsg{font-size:var(--t-s);color:var(--st-rejected);font-weight:700}#pcmsg:empty{display:none}#pcmsg{margin-top:8px}
 #count{padding:10px 16px 6px;font-weight:700;font-size:var(--t-s);color:var(--ink-2)}
 #list{overflow:auto;flex:1;margin:0;padding:0 8px 8px;list-style:none}
-#list li{padding:12px 10px;border-radius:var(--r-s);cursor:pointer;border-bottom:1px solid #edf0f1;transition:background .12s ease}
-#list li:hover{background:#f0f4f5}
-#list li:focus-visible{outline:3px solid var(--focus);outline-offset:-3px;box-shadow:none;background:#f0f4f5}
+#list li{padding:12px 10px 12px 12px;border-radius:var(--r-s);cursor:pointer;border-bottom:1px solid #edf0f1;box-shadow:inset 0 0 0 transparent;transition:background var(--m-in) var(--ease),box-shadow var(--m-in) var(--ease)}
+#list li:hover{background:#f0f4f5;box-shadow:inset 3px 0 0 #aab5bb}
+#list li[aria-current=true]{background:#fff7d6;box-shadow:inset 4px 0 0 var(--notice-edge)}
+#list li:focus-visible{outline:3px solid var(--slate);outline-offset:-3px;box-shadow:inset 7px 0 0 var(--notice);background:#fff7d6}
 #list .t{font-weight:700;line-height:1.3;display:block;margin:6px 0 2px}
 #list .a{display:block;color:var(--ink-2);font-size:var(--t-s)}
 #list .tags{display:flex;gap:6px;flex-wrap:wrap}
 #fresh{padding:10px 16px 14px;font-size:12px;color:var(--ink-2);border-top:1px solid var(--line);line-height:1.45}
+#fresh span{display:block}#fresh b{color:var(--ink)}
+#empty{padding:8px 16px 16px}#empty p{margin:0 0 10px;color:var(--ink-2)}
 #map{flex:1;position:relative}
 .legend{position:absolute;left:10px;bottom:10px;background:#fffffff2;padding:10px 12px;border-radius:var(--r-m);font-size:13px;box-shadow:0 2px 10px #22303a24;z-index:1;display:grid;gap:4px}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
 /* Popup: the site notice */
 .maplibregl-popup-content{padding:0;background:none;box-shadow:none;border-radius:var(--r-s);font:inherit}
 .maplibregl-popup-tip{border-top-color:var(--notice)!important;border-bottom-color:var(--notice)!important}
-.maplibregl-popup-close-button{font-size:22px;width:40px;height:40px;color:var(--notice-ink);z-index:2;border-radius:var(--r-s)}
+.maplibregl-popup-close-button{font-size:24px;width:44px;height:44px;top:18px;right:2px;color:var(--notice-ink);z-index:2;border-radius:var(--r-s)}
+.maplibregl-popup-close-button:hover{background:#0000001a}
+.maplibregl-popup .notice-card{overflow:auto;overscroll-behavior:contain}
+.maplibregl-popup .notice-card h3{padding-right:30px}
 .maplibregl-popup{max-width:340px!important}
 .notice-card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .notice-card .btn{min-height:40px;padding:0 14px;font-size:var(--t-s)}
@@ -49,13 +60,25 @@ aside{width:400px;display:flex;flex-direction:column;background:var(--surface);b
 @media(max-width:760px){
  body{height:auto;min-height:100dvh}
  main{flex-direction:column}
- #map{order:-1;flex:none;height:50vh;height:50svh}
+ #map{order:-1;flex:none;height:60vh;height:60svh}
  aside{width:100%;border-right:0;border-top:1px solid var(--line)}
  #list{overflow:visible;flex:none}
  .legend{display:none}
+ /* Map buttons at thumb size on phones */
+ .maplibregl-ctrl-group button{width:44px;height:44px}
+ .maplibregl-ctrl-attrib.maplibregl-compact{min-height:44px;padding-right:44px}
+ .maplibregl-ctrl-attrib-button{width:44px;height:44px;background-position:center;background-repeat:no-repeat}
  .bar .mark span{font-size:16px}
 }
 .maplibregl-popup .notice-card h3{font-size:18px}
+.maplibregl-popup{z-index:3}
+@media(max-width:760px){
+ .maplibregl-popup .notice-card{padding:12px 14px 12px}
+ .maplibregl-popup .notice-card h3{font-size:16px;margin-bottom:4px}
+ .maplibregl-popup .notice-card .where,.maplibregl-popup .notice-card .tags{margin-bottom:6px;font-size:var(--t-s)}
+ .maplibregl-popup .notice-card dl{font-size:13px}
+ .maplibregl-popup .notice-card .acts{margin-top:8px}
+}
 </style></head><body>
 <a class="skip" href="#q" id="skip">Skip to search</a>
 <header class="bar">
@@ -73,6 +96,7 @@ aside{width:400px;display:flex;flex-direction:column;background:var(--surface);b
  </div>
  <div id="count" aria-live="polite"></div>
  <ul id="list"></ul>
+ <div id="empty" hidden><p id="nonetxt"></p><button type="button" class="btn alt" id="clear"></button></div>
  <div id="fresh"></div>
 </aside><div id="map"><div class="legend" id="legend"></div></div></main>
 <script src="data.js"></script>
@@ -82,20 +106,28 @@ const NOTICE="#ffd43b",SLATE="#22303a";
 const STATES=Object.keys(COL);
 const T={en:{title:"Wales planning tracker",sample:"Showing invented sample data, not real applications.",qlabel:"Find applications near you",q:"Postcode, place or reference",qhint:"Type a postcode and press Enter to go there, or type a word to filter the list.",
   open:"Open for comment",all:"All",Undecided:"Undecided",Permitted:"Approved",Rejected:"Refused",Withdrawn:"Withdrawn",Other:"Other",n:"applications",n1:"application",filters:"Filter by status",
-  kicker:"Planning application",council:"Council",ref:"Reference",close:"Comments close",est:"Estimated. Check with the council.",recv:"Received",view:"View on council website",write:"Write a comment",howto:"How to comment",lang:"Cymraeg",skip:"Skip to search",
+  kicker:"Planning application",council:"Council",ref:"Reference",close:"Comments close",est:"Estimated. Check with the council.",recv:"Received",view:"View on council website",write:"Write a comment",howto:"How to comment",lang:"Cymraeg",skip:"Skip to search",guide:"Guide",none:"No applications match this search and these filters.",clear:"Clear search and filters",
   fresh:"Data last updated",approx:"Pins are approximate: some locations come from the postcode, not the exact property.",noloc:"applications have no map location and are not shown.",nopc:"Postcode not found",
   credit:"Planning data from PlanIt, gathered from council registers."},
  cy:{title:"Traciwr cynllunio Cymru",sample:"Yn dangos data sampl ffug, nid ceisiadau go iawn.",qlabel:"Dod o hyd i geisiadau yn agos atoch",q:"Cod post, lle neu gyfeirnod",qhint:"Teipiwch god post a gwasgwch Enter i fynd yno, neu teipiwch air i hidlo'r rhestr.",
   open:"Ar agor am sylwadau",all:"Pob un",Undecided:"Heb benderfynu",Permitted:"Cymeradwywyd",Rejected:"Gwrthodwyd",Withdrawn:"Tynnwyd yn ôl",Other:"Arall",n:"cais",n1:"cais",filters:"Hidlo yn ôl statws",
-  kicker:"Cais cynllunio",council:"Cyngor",ref:"Cyfeirnod",close:"Sylwadau'n cau",est:"Amcangyfrif. Gwiriwch gyda'r cyngor.",recv:"Derbyniwyd",view:"Gweld ar wefan y cyngor",write:"Ysgrifennu sylw",howto:"Sut i roi sylw",lang:"English",skip:"Neidio i'r chwilio",
+  kicker:"Cais cynllunio",council:"Cyngor",ref:"Cyfeirnod",close:"Sylwadau'n cau",est:"Amcangyfrif. Gwiriwch gyda'r cyngor.",recv:"Derbyniwyd",view:"Gweld ar wefan y cyngor",write:"Ysgrifennu sylw",howto:"Sut i roi sylw",lang:"English",skip:"Neidio i'r chwilio",guide:"Canllaw",none:"Dim ceisiadau'n cyfateb i'r chwilio a'r hidlwyr hyn.",clear:"Clirio'r chwilio a'r hidlwyr",
   fresh:"Diweddarwyd y data",approx:"Mae'r pinnau'n fras: daw rhai lleoliadau o'r cod post, nid o'r union eiddo.",noloc:"cais heb leoliad map ac nid ydynt yn cael eu dangos.",nopc:"Heb ganfod y cod post",
   credit:"Data cynllunio gan PlanIt, wedi'i gasglu o gofrestrau cynghorau."}};
-let lang=new URLSearchParams(location.search).get("lang")==="cy"?"cy":"en",state="all",onlyOpen=false,text="",pcMarker=null;
+let lang=new URLSearchParams(location.search).get("lang")==="cy"?"cy":"en",state="all",onlyOpen=false,text="",pcMarker=null,popup=null,sel=null,selFrom=null;
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const day=d=>{const x=d&&new Date(d+"T12:00:00");return x&&!isNaN(x)?x.toLocaleDateString(lang==="cy"?"cy-GB":"en-GB",{day:"numeric",month:"short",year:"numeric"}):(d||"");};
-const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/positron",center:[-3.9,52.4],zoom:7.2,
+// Browsers have no Welsh month names, so Welsh dates are built by hand.
+const MIS=["Ion","Chwef","Maw","Ebr","Mai","Meh","Gorff","Awst","Medi","Hyd","Tach","Rhag"];
+const day=d=>{const x=d&&new Date(d+"T12:00:00");if(!x||isNaN(x))return d||"";
+ return lang==="cy"?x.getDate()+" "+MIS[x.getMonth()]+" "+x.getFullYear():x.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});};
+const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/positron",bounds:[[-5.35,51.35],[-2.65,53.45]],fitBoundsOptions:{padding:12},
  attributionControl:{compact:true,customAttribution:'Planning data: <a href="https://www.planit.org.uk/" target="_blank" rel="noopener">PlanIt</a> from council registers. Postcodes: <a href="https://postcodes.io/" target="_blank" rel="noopener">Postcodes.io</a> (contains OS data © Crown copyright and database right; Royal Mail data © Royal Mail copyright and database right)'}});
 map.addControl(new maplibregl.NavigationControl(),"top-right");
+// Start the credits folded (the "i" button opens them) so they don't cover the map on phones.
+// MapLibre opens them when the map data first reports its sources, so fold once at that point.
+{let folded=false;const fold=()=>{const at=document.querySelector("details.maplibregl-ctrl-attrib.maplibregl-compact");
+ if(!folded&&at&&at.hasAttribute("open")){at.removeAttribute("open");at.classList.remove("maplibregl-compact-show");folded=true;map.off("sourcedata",fold);}};
+ map.on("sourcedata",fold);}
 map.addControl(new maplibregl.GeolocateControl(),"top-right");
 function filtered(){const q=text.toLowerCase();return DATA.features.filter(f=>{const p=f.properties;
   return(state==="all"||p.state===state)&&(!onlyOpen||p.open)&&(!q||(p.desc+" "+p.address+" "+p.town+" "+p.ref+" "+p.auth).toLowerCase().includes(q));});}
@@ -106,24 +138,40 @@ function card(p){const t=T[lang];return `<article class="notice-card"><p class="
  ${p.open?`<dt>${t.close}</dt><dd><span class="close">${esc(day(p.close))}</span>${p.close_estimated?`<br>${t.est}`:""}</dd>`:""}</dl>
  <div class="acts">${/^https?:\/\//i.test(p.url||"")?`<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">${t.view}</a>`:""}
  ${p.state==="Undecided"?`<a class="btn alt" href="comment.html?id=${encodeURIComponent(p.name)}&lang=${lang}">${t.write}</a>`:""}</div></article>`;}
-function show(f){const p=typeof f.properties.close_estimated==="string"?{...f.properties,close_estimated:f.properties.close_estimated==="true"}:f.properties;
- map.flyTo({center:f.geometry.coordinates,zoom:14});new maplibregl.Popup({maxWidth:"340px"}).setLngLat(f.geometry.coordinates).setHTML(card(p)).addTo(map);}
+// Open the site notice for one application: the pin sits low in the map and the card stands above it,
+// so the whole card (and its buttons) is on screen. Only one card is open at a time.
+function show(f,from){if(!f)return;const p=typeof f.properties.close_estimated==="string"?{...f.properties,close_estimated:f.properties.close_estimated==="true"}:f.properties;
+ const h=map.getContainer().clientHeight;
+ if(popup)popup.remove();
+ sel=p.id;selFrom=from||null;markSel();
+ map.flyTo({center:f.geometry.coordinates,zoom:Math.max(map.getZoom(),14),offset:[0,Math.round(h/2-56)]});
+ popup=new maplibregl.Popup({maxWidth:"340px",anchor:"bottom",offset:14}).setLngLat(f.geometry.coordinates).setHTML(card(p)).addTo(map);
+ popup.getElement().querySelector(".notice-card").style.maxHeight=Math.max(200,h-84)+"px";
+ popup.on("close",()=>{if(sel===p.id){sel=null;markSel();}});}
+function markSel(){for(const li of $("list").children)li.setAttribute("aria-current",li.dataset.id==sel?"true":"false");
+ if(map.getLayer("sel"))map.setFilter("sel",["==",["get","id"],sel??-1]);}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&popup&&popup.isOpen()){const back=selFrom;popup.remove();popup=null;if(back&&back.isConnected)back.focus();}});
 function render(){const t=T[lang],fs=filtered();document.documentElement.lang=lang;
  $("title").textContent=t.title;$("banner").textContent=DATA.sample?t.sample:"";$("q").placeholder=t.q;$("qlabel").textContent=t.qlabel;$("qhint").textContent=t.qhint;
- $("lang").textContent=t.lang;$("howto").textContent=t.howto;$("howto").href="guide.html?lang="+lang;$("skip").textContent=t.skip;$("home").href="./?lang="+lang;
+ $("lang").textContent=t.lang;$("lang").lang=lang==="en"?"cy":"en";$("howto").innerHTML=`<span class="long">${t.howto}</span><span class="short">${t.guide}</span>`;$("howto").href="guide.html?lang="+lang;$("skip").textContent=t.skip;$("home").href="./?lang="+lang;
  $("chips").setAttribute("aria-label",t.filters);
  $("chips").innerHTML=["all",...STATES].map(s=>`<button type="button" class="chip" data-s="${s}" aria-pressed="${state===s}">${s==="all"?"":`<span class="sw" style="background:${COL[s]}"></span>`}${t[s]}</button>`).join("")
    +`<button type="button" class="chip open-chip" data-o="1" aria-pressed="${onlyOpen}">${t.open}</button>`;
  $("count").textContent=fs.length+" "+(fs.length===1?t.n1:t.n);
- $("fresh").textContent=(DATA.last_ok_run?t.fresh+": "+DATA.last_ok_run+" UTC. ":"")+(DATA.without_location?DATA.without_location+" "+t.noloc+" ":"")+t.approx+" "+t.credit;
+ $("fresh").innerHTML=(DATA.last_ok_run?`<span><b>${t.fresh}:</b> ${esc(DATA.last_ok_run)} UTC</span>`:"")+(DATA.without_location?`<span>${esc(DATA.without_location)} ${t.noloc}</span>`:"")+`<span>${t.approx}</span><span>${t.credit}</span>`;
+ $("empty").hidden=fs.length>0;$("list").hidden=!fs.length;$("nonetxt").textContent=t.none;$("clear").textContent=t.clear;
  $("legend").innerHTML=STATES.map(s=>`<div><span class="dot" style="background:${COL[s]}"></span>${t[s]}</div>`).join("")+`<div><span class="dot" style="background:#fff;box-shadow:inset 0 0 0 3px ${NOTICE}"></span>${t.open}</div>`;
  $("list").innerHTML=fs.slice().sort((a,b)=>b.properties.start.localeCompare(a.properties.start)).slice(0,200).map(f=>{const p=f.properties;
-   return `<li tabindex="0" data-id="${p.id}"><span class="tags">${tags(p)}</span><span class="t">${esc(p.desc)}</span><span class="a">${esc(p.address||p.town)}</span><span class="a">${esc(p.auth)}, ${t.recv.toLowerCase()} ${esc(day(p.start))}</span></li>`}).join("");
+   return `<li tabindex="0" data-id="${p.id}" aria-current="${p.id==sel}"><span class="tags">${tags(p)}</span><span class="t">${esc(p.desc)}</span><span class="a">${esc(p.address||p.town)}</span><span class="a">${esc(p.auth)}, ${t.recv.toLowerCase()} ${esc(day(p.start))}</span></li>`}).join("");
  if(map.getSource("apps"))map.getSource("apps").setData({type:"FeatureCollection",features:fs});}
 $("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.o)onlyOpen=!onlyOpen;else state=b.dataset.s;render();};
 $("q").oninput=e=>{text=e.target.value;render();};
 $("lang").onclick=()=>{lang=lang==="en"?"cy":"en";render();};
-const pick=e=>{const li=e.target.closest("li");if(li)show(DATA.features.find(f=>f.properties.id==li.dataset.id));};
+// On a phone the map sits above the list, so bring it into view before opening the notice.
+const pick=e=>{const li=e.target.closest("li");if(!li)return;
+ if(matchMedia("(max-width:760px)").matches)$("map").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
+ show(DATA.features.find(f=>f.properties.id==li.dataset.id),li);};
+$("clear").onclick=()=>{state="all";onlyOpen=false;text="";$("q").value="";render();$("q").focus();};
 $("list").onclick=pick;$("list").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e);}};
 const PC=/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
 $("q").addEventListener("keydown",async e=>{const v=e.target.value.trim();if(e.key!=="Enter"||!PC.test(v))return;
@@ -140,11 +188,11 @@ map.on("load",()=>{
    "circle-color":["match",["get","state"],"Permitted",COL.Permitted,"Rejected",COL.Rejected,"Withdrawn",COL.Withdrawn,"Other",COL.Other,COL.Undecided],
    "circle-radius":["case",["==",["get","size"],"Large"],10,7],
    "circle-stroke-width":["case",["==",["get","open"],1],4,2],"circle-stroke-color":["case",["==",["get","open"],1],NOTICE,"#fff"]}});
+ // A slate ring round the application whose notice is open.
+ map.addLayer({id:"sel",type:"circle",source:"apps",filter:["==",["get","id"],sel??-1],paint:{"circle-radius":15,"circle-color":"transparent","circle-stroke-width":3,"circle-stroke-color":SLATE}},"pts");
  map.on("click","clusters",async e=>{const f=e.features[0];const z=await map.getSource("apps").getClusterExpansionZoom(f.properties.cluster_id);map.easeTo({center:f.geometry.coordinates,zoom:z});});
  map.on("click","pts",e=>show(e.features[0]));
  for(const l of["clusters","pts"]){map.on("mouseenter",l,()=>map.getCanvas().style.cursor="pointer");map.on("mouseleave",l,()=>map.getCanvas().style.cursor="");}
- // Start the credits folded (the "i" button opens them) so they don't cover the map on phones.
- const at=document.querySelector("details.maplibregl-ctrl-attrib");if(at){at.removeAttribute("open");at.classList.remove("maplibregl-compact-show");}
  render();});
 render();
 </script></body></html>
