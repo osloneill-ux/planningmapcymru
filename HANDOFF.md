@@ -14,6 +14,32 @@ Read `AGENT_PROMPT.md` first: its rules on PlanIt, councils, personal data and d
 - Design idea: the yellow planning site notice is the one bold element (`.notice-card`); slate
   ink, cool paper, Atkinson Hyperlegible Next (has Welsh ŵ/ŷ). Keep it to one button pair, one
   radius scale, visible focus, 44px targets, both languages for every string.
+- `icon.svg` is the favicon (the notice on its post); `share.jpg` (1200x630 screenshot of the map)
+  is the link-preview picture, referenced by absolute URL from `index.html`.
+
+## Frontend pass (9 December 2026, commit 6ff9c78)
+Checked by hand in a browser at desktop and phone width, in both languages and by keyboard.
+- Map card (popup): the pin now sits low in the map with the card above it, so the whole card
+  and its buttons show; one card open at a time; the card scrolls if the map is short. The
+  "Open for comment" tag turns dark on the yellow card. Close button 44px, clear of the pin-hole.
+- The open application gets a slate ring on the map (`sel` layer) and a highlighted list row
+  (`aria-current`). Escape closes the card and returns focus to the list row.
+- Phones: header stays one row (title on two lines, "How to comment" shortens to Guide/Canllaw);
+  map is 60% of the screen and frames all of Wales (`bounds`, not a fixed zoom); tapping a list
+  row scrolls the map into view; credits start folded; MapLibre buttons 44px.
+- Filter chips 44px. A search with no matches shows a message and a "Clear search and filters"
+  button. The data notes under the list are separate lines.
+- Focus ring on list rows is slate (the yellow ring was too faint on white).
+- Welsh dates use hand-written month names (browsers have none for `cy`), on the map and the
+  letter page. The letter page now formats its dates instead of showing 2026-12-21.
+- Bug fixed: `comment.html` defined the `council` string twice in each language, so the
+  "Council" row read "Open the council's page to send it". The button label is now `send`.
+- Every page has a description, Open Graph tags and the favicon.
+
+Design checks: the taste skill's copy checker passes on all pages. Its layout checker crashes on
+these pages and its consistency checker mostly flags marketing-page rules (hero, one section per
+screen, no street addresses) that don't fit a map tool. Node 22 for those scripts is in
+`~/.local/node/bin` on Oliver's Mac (not on the shell PATH).
 
 ## Letter writer
 - Workers AI (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`), Google sign-in required, 5 letters per
@@ -32,6 +58,12 @@ Read `AGENT_PROMPT.md` first: its rules on PlanIt, councils, personal data and d
 ## Not yet done
 - Widen nightly run to all Welsh authorities and backfill 12 months, one authority at a time,
   after PlanIt's owner replies.
-- Fluent-speaker review of all Welsh text, including the guide and AI Welsh letters.
+- Fluent-speaker review of all Welsh text, including the guide and AI Welsh letters. New since
+  6ff9c78: "Canllaw", "Dim ceisiadau'n cyfateb i'r chwilio a'r hidlwyr hyn.", "Clirio'r chwilio
+  a'r hidlwyr", and the month names (Ion, Chwef, Maw... and Ionawr, Chwefror... in letters).
+- On phones the longest descriptions still scroll a little inside the map card.
+- `share.jpg` is a one-off screenshot; retake it if the design changes.
+- This Mac has no git (Xcode command line tools not installed); the 6ff9c78 changes were
+  uploaded through GitHub's web upload page.
 - List view for records without a location; per-authority staleness on the map.
 - Move `planning.db` out of git before launch (repository growth).
