@@ -172,8 +172,13 @@ def main():
     p.add_argument("--end")
     p.add_argument("--areas", action="store_true", help="report Welsh planning areas (two requests) and stop")
     a = p.parse_args()
-    if "@" not in CONTACT:
-        sys.exit("Set PLANIT_CONTACT to the project's contact email before contacting PlanIt.")
+    if not CONTACT:
+        sys.exit("PLANIT_CONTACT is empty: set it to the project's contact email before contacting PlanIt.")
+    if "@" not in CONTACT or not CONTACT.isascii() or " " in CONTACT:
+        # Describe the problem without printing the address itself.
+        sys.exit(f"PLANIT_CONTACT is set ({len(CONTACT)} characters) but does not look like a plain email "
+                 f"address: has '@': {'@' in CONTACT}, plain characters only: {CONTACT.isascii()}, "
+                 f"contains spaces: {' ' in CONTACT}. Re-enter it, typed rather than pasted.")
     if not in_window():
         sys.exit("PlanIt asks for automated requests only between 18:00 and 06:00 UK time. Try again tonight.")
     if a.areas:
