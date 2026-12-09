@@ -34,7 +34,7 @@ jobs:
       - name: Collect from PlanIt
         env:
           ARGS: ${{ inputs.args }}
-          PLANIT_CONTACT: ${{ vars.PLANIT_CONTACT }}   # set under Settings > Secrets and variables > Actions > Variables
+          PLANIT_CONTACT: ${{ vars.PLANIT_CONTACT || secrets.PLANIT_CONTACT }}   # GitHub: Settings > Secrets and variables > Actions (variable or secret)
         run: python -u planit_update.py $ARGS
       - name: Export GeoJSON for the map
         if: always()
