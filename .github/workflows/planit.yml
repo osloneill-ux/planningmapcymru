@@ -1,0 +1,49 @@
+name: Nightly PlanIt update
+
+on:
+  schedule:
+    # 19:07 UTC = 19:07 GMT / 20:07 BST. A full 250-request night (~4h10m at 60 s
+    # apart) still finishes before midnight, well inside PlanIt's 18:00-06:00 window.
+    # The script also stops itself if it ever reaches 06:00 UK time.
+    - cron: "7 19 * * *"
+  workflow_dispatch:
+    inputs:
+      args:
+        description: "Optional arguments, e.g. --auth Ceredigion --days 30"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: planit-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Collect from PlanIt
+        env:
+          ARGS: ${{ inputs.args }}
+          PLANIT_CONTACT: ${{ vars.PLANIT_CONTACT }}   # set under Settings > Secrets and variables > Actions > Variables
+        run: python -u planit_update.py $ARGS
+      - name: Export GeoJSON for the map
+        if: always()
+        run: cd site && python ../export_geojson.py --db ../planning.db --days 365
+      - name: Save data to the repository
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add planning.db site/data.js site/applications.geojson
+          git diff --cached --quiet || git commit -m "PlanIt update $(date -u +%F)"
+          git push
