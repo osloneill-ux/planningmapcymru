@@ -35,7 +35,9 @@ jobs:
         env:
           ARGS: ${{ inputs.args }}
           PLANIT_CONTACT: ${{ vars.PLANIT_CONTACT || secrets.PLANIT_CONTACT }}   # GitHub: Settings > Secrets and variables > Actions (variable or secret)
-        run: python -u planit_update.py $ARGS
+        # Nightly pilot: Powys and Ceredigion only. Widen to all of Wales (a comma-separated
+        # list of PlanIt area names) once the pilot is confirmed.
+        run: python -u planit_update.py ${ARGS:---auth Powys,Ceredigion}
       - name: Export GeoJSON for the map
         if: always() && hashFiles('planning.db') != ''
         run: cd site && python ../export_geojson.py --db ../planning.db --days 365
