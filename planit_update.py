@@ -105,7 +105,9 @@ def get_page(session, params, url=BASE):
             raise Stop(f"400 from PlanIt: {msg}")
         r.raise_for_status()
         data = r.json()
-        if "records" not in data or "total" not in data:
+        # PlanIt leaves out 'total' when nothing matches (e.g. a stale authority), so only
+        # a reply without 'records' is treated as unexpected.
+        if "records" not in data:
             # Not a normal page of results: log its shape so we can see what PlanIt said.
             snippet = r.text[:400].replace("\n", " ")
             raise Stop(f"unexpected reply from PlanIt (keys: {sorted(data)}): {snippet}")
@@ -138,7 +140,7 @@ def collect(db, auth, filters):
             db.executemany(UPSERT, [to_row(r) for r in records])
             db.commit()
             seen += len(records)
-            total = result.get("total", 0)
+            total = result.get("total") or 0
             print(f"  request {REQUESTS_MADE}: {seen} of {total} records")
             if not records or result["to"] + 1 >= total:
                 break
