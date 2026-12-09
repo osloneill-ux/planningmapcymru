@@ -90,6 +90,8 @@ map.on("load",()=>{
  map.on("click","clusters",async e=>{const f=e.features[0];const z=await map.getSource("apps").getClusterExpansionZoom(f.properties.cluster_id);map.easeTo({center:f.geometry.coordinates,zoom:z});});
  map.on("click","pts",e=>show(e.features[0]));
  for(const l of["clusters","pts"]){map.on("mouseenter",l,()=>map.getCanvas().style.cursor="pointer");map.on("mouseleave",l,()=>map.getCanvas().style.cursor="");}
+ // Start the credits folded (the "i" button opens them) so they don't cover the map on phones.
+ const at=document.querySelector("details.maplibregl-ctrl-attrib");if(at){at.removeAttribute("open");at.classList.remove("maplibregl-compact-show");}
  render();});
 render();
 </script></body></html>
