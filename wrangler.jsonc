@@ -1,0 +1,13 @@
+// Cloudflare Worker settings for the Wales planning tracker.
+// The site is plain static files: no Worker script, no build step.
+// Only the site/ folder is published, so planning.db and the Python scripts
+// are never served.
+{
+  "name": "planningmapcymru",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./site"
+  },
+  // Free address: https://planningmapcymru.<your-subdomain>.workers.dev
+  "workers_dev": true
+}

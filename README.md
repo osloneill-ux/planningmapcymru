@@ -26,7 +26,7 @@ In GitHub, set the same email as a repository variable named `PLANIT_CONTACT`
 
 ## Hosting
 
-Cloudflare Pages connected to this repository: build command blank, output directory `site`.
+A Cloudflare Worker named `planningmapcymru`, connected to this repository (Workers Builds, deploy command `npx wrangler deploy`). `wrangler.jsonc` publishes only the `site` folder as static files. Every push to `main`, including the nightly data commit, redeploys the site.
 
 ## Ground rules
 
