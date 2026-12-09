@@ -101,7 +101,12 @@ def get_page(session, params, url=BASE):
                 msg = r.text[:300]
             raise Stop(f"400 from PlanIt: {msg}")
         r.raise_for_status()
-        return r.json()
+        data = r.json()
+        if "records" not in data or "total" not in data:
+            # Not a normal page of results: log its shape so we can see what PlanIt said.
+            snippet = r.text[:400].replace("\n", " ")
+            raise Stop(f"unexpected reply from PlanIt (keys: {sorted(data)}): {snippet}")
+        return data
     raise Stop("still rate limited after 3 attempts")
 
 

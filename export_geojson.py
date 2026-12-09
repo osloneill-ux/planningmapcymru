@@ -50,6 +50,10 @@ def export(db_path, out, days, auth):
     last = db.execute("SELECT max(finished_at) FROM runs WHERE status='ok'").fetchone()[0]
     fc = {"type": "FeatureCollection", "generated": today.isoformat(), "last_ok_run": last,
           "without_location": no_loc, "features": feats}
+    if not feats:
+        # Never replace the live map with an empty one (e.g. after a failed or empty first run).
+        print(f"Nothing to export ({no_loc} without location); existing map data left unchanged.")
+        return
     text = json.dumps(fc, ensure_ascii=False, separators=(",", ":"))
     with open(out, "w", encoding="utf-8") as f:
         f.write(text)
