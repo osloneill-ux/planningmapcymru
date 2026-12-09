@@ -54,6 +54,9 @@ UPSERT = (f"INSERT INTO applications ({', '.join(COLS)}) VALUES ({', '.join(':' 
           + ", last_updated=datetime('now')")
 
 
+REQUESTS_MADE = 0        # across the whole run, so the cap covers every authority together
+
+
 class Stop(Exception):
     """PlanIt refused, or the run must end."""
 
@@ -119,25 +122,27 @@ def collect(db, auth, filters):
         params["sort"] = SORT
     run_id = db.execute("INSERT INTO runs (area_name) VALUES (?)", (auth,)).lastrowid
     db.commit()
-    seen, index, made, status, message = 0, 0, 0, "ok", None
+    global REQUESTS_MADE
+    seen, index, status, message = 0, 0, "ok", None
     try:
         while True:
-            if made >= MAX_REQUESTS:
+            if REQUESTS_MADE >= MAX_REQUESTS:
                 raise Stop(f"request cap of {MAX_REQUESTS} reached; resume tomorrow")
             if not in_window():
                 raise Stop("outside PlanIt's 18:00-06:00 UK window; resume tonight")
+            if REQUESTS_MADE:
+                time.sleep(DELAY)
+            REQUESTS_MADE += 1
             result = get_page(session, {**params, "index": index})
-            made += 1
             records = result.get("records", [])
             db.executemany(UPSERT, [to_row(r) for r in records])
             db.commit()
             seen += len(records)
             total = result.get("total", 0)
-            print(f"  request {made}: {seen} of {total} records")
+            print(f"  request {REQUESTS_MADE}: {seen} of {total} records")
             if not records or result["to"] + 1 >= total:
                 break
             index = result["to"] + 1
-            time.sleep(DELAY)
     except (Stop, requests.RequestException) as e:
         status, message = "error", str(e)
         print(f"  STOPPED: {e}")
@@ -171,7 +176,7 @@ def areas(out="areas_wales.json"):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--auth", default="Wales")
+    p.add_argument("--auth", default="Wales", help="PlanIt area name, or several separated by commas")
     p.add_argument("--days", type=int, default=2)
     p.add_argument("--start")
     p.add_argument("--end")
@@ -192,8 +197,11 @@ def main():
         filters = {k: v for k, v in (("start_date", a.start), ("end_date", a.end)) if v}
     else:
         filters = {"different": a.days}
-    print(f"Collecting {a.auth} with {filters}")
-    sys.exit(0 if collect(connect(), a.auth, filters) else 1)
+    db, ok = connect(), True
+    for auth in [x.strip() for x in a.auth.split(",") if x.strip()]:   # e.g. --auth Ceredigion,Powys
+        print(f"Collecting {auth} with {filters}")
+        ok = collect(db, auth, filters) and ok
+    sys.exit(0 if ok else 1)
 
 
 if __name__ == "__main__":

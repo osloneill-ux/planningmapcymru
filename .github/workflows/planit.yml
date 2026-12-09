@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       args:
-        description: "Optional arguments, e.g. --auth Ceredigion --days 30"
+        description: "Optional arguments, e.g. --auth Ceredigion,Powys --days 30  (or --areas)"
         required: false
         default: ""
 
