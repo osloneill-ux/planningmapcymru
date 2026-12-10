@@ -1,11 +1,13 @@
 // Wales planning tracker: Cloudflare Worker.
 // Serves the static site from site/ and one API route, POST /api/draft, which asks
 // Workers AI to draft a comment letter on a planning application.
-// Drafting needs Google sign-in (worker/auth.js). Stored in KV: a per-day count of drafts,
-// a per-person per-day count, and one small record per signed-in person (see auth.js).
+// Drafting needs sign-in (Google in worker/auth.js, or an email code in worker/account.js).
+// Stored in KV: a per-day count of drafts, a per-person per-day count, and one small record per
+// signed-in person with their saved applications (see auth.js and account.js).
 // Letter text is not stored. Names and addresses typed into the letter never reach this
 // Worker: the page adds them on the person's own device.
-import { handleAuth, currentUser, touchUser } from "./auth.js";
+import { handleAuth, currentUser, touchUser, accountId } from "./auth.js";
+import { handleAccount, runAlerts } from "./account.js";
 
 const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const STANCES = { object: "an objection to", support: "support for", comment: "a neutral comment on" };
@@ -93,7 +95,7 @@ async function draft(request, env) {
   const used = parseInt((env.USAGE && (await env.USAGE.get(key))) || "0", 10);
   if (used >= cap) return json({ error: "daily_cap" }, 429);
   const ucap = parseInt(env.USER_DAILY_CAP || "5", 10);
-  const ukey = "u:" + user.sub + ":" + new Date().toISOString().slice(0, 10);
+  const ukey = "u:" + (await accountId(user.email)) + ":" + new Date().toISOString().slice(0, 10);
   const uused = parseInt((env.USAGE && (await env.USAGE.get(ukey))) || "0", 10);
   if (uused >= ucap) return json({ error: "user_cap" }, 429);
 
@@ -122,11 +124,18 @@ async function draft(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const acct = await handleAccount(request, env, url);
+    if (acct) return acct;
     if (url.pathname.startsWith("/auth/")) return handleAuth(request, env);
     if (url.pathname === "/api/draft") {
       if (request.method !== "POST") return json({ error: "method" }, 405);
       return draft(request, env);
     }
     return env.ASSETS.fetch(request);
+  },
+  // Email updates about saved applications. Does nothing unless the ALERTS var is "true" and a
+  // cron trigger is added in wrangler.jsonc (see the note there).
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runAlerts(env));
   },
 };

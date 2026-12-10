@@ -4,15 +4,18 @@
 // The session cookie holds Google's account ID ("sub") and email, signed with SESSION_SECRET,
 // so the Worker can trust it without looking anything up.
 //
-// Kept in KV per person (key "user:<sub>"): email, first and last use, letters drafted.
-// Each record expires 12 months after the person last signed in or drafted a letter.
+// Kept in KV per person (key "user:<id>", where <id> is made from the email address, so a Google
+// sign-in and an email-code sign-in with the same address are the same person): email, first and
+// last use, letters drafted, how they signed in, and the saved list (see worker/account.js).
+// Each record expires 12 months after the person last signed in, saved or drafted a letter.
 //
 // Needs three Cloudflare secrets: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SESSION_SECRET.
+// Email-code sign-in (worker/account.js) also needs RESEND_API_KEY and the EMAIL_FROM var.
 
-const SESSION_COOKIE = "__Host-pmc_session";
+export const SESSION_COOKIE = "__Host-pmc_session";
 const STATE_COOKIE = "__Host-pmc_state";
-const SESSION_DAYS = 30;
-const USER_TTL = 60 * 60 * 24 * 365; // 12 months, refreshed on use
+export const SESSION_DAYS = 30;
+export const USER_TTL = 60 * 60 * 24 * 365; // 12 months, refreshed on use
 
 const enc = new TextEncoder();
 const b64url = (buf) =>
@@ -57,31 +60,58 @@ function cookie(request, name) {
   return m ? decodeURIComponent(m[1]) : null;
 }
 
-const setCookie = (name, value, maxAge) =>
+export const setCookie = (name, value, maxAge) =>
   `${name}=${encodeURIComponent(value)}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
 
 // Only same-site paths, never another website.
 const safeNext = (n) => (typeof n === "string" && n.startsWith("/") && !n.startsWith("//") && !n.includes("\\") ? n : "/");
 
-const configured = (env) => !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && env.SESSION_SECRET);
+export const configured = (env) => !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && env.SESSION_SECRET);
 
 export async function currentUser(request, env) {
   return verify(cookie(request, SESSION_COOKIE), env.SESSION_SECRET);
 }
 
-async function touchUser(env, user, addLetter = 0) {
-  if (!env.USAGE) return;
-  const key = "user:" + user.sub;
+// One account per email address, whichever way the person signed in.
+export const normEmail = (e) => String(e || "").trim().toLowerCase();
+export async function accountId(email) {
+  const d = await crypto.subtle.digest("SHA-256", enc.encode("pmc-account:" + normEmail(email)));
+  return "a" + Array.from(new Uint8Array(d).slice(0, 16), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+export async function readUser(env, id) {
+  if (!env.USAGE) return null;
+  try { return JSON.parse((await env.USAGE.get("user:" + id)) || "null"); } catch { return null; }
+}
+
+// Writes the record so it expires 12 months after its last use (last_used), not after this write,
+// so the weekly email run does not keep records alive. The metadata lets the email run find
+// people who asked for emails without reading every record.
+export async function putUser(env, id, rec) {
+  const last = Date.parse(rec.last_used || "") || Date.now();
+  const expiration = Math.max(Math.floor(last / 1000) + USER_TTL, Math.floor(Date.now() / 1000) + 3600);
+  await env.USAGE.put("user:" + id, JSON.stringify(rec), { expiration, metadata: { alerts: rec.alerts ? 1 : 0 } });
+}
+
+export async function touchUser(env, user, addLetter = 0) {
+  if (!env.USAGE) return null;
+  const id = await accountId(user.email);
   const now = new Date().toISOString();
-  let rec = null;
-  try { rec = JSON.parse((await env.USAGE.get(key)) || "null"); } catch {}
-  rec = rec || { email: user.email, first_used: now, letters: 0 };
-  rec.email = user.email;
+  let rec = await readUser(env, id);
+  if (!rec && user.sub && user.sub !== id) {
+    // Before email sign-in, records were kept under the Google account number. Move one across once.
+    rec = await readUser(env, user.sub);
+    if (rec) await env.USAGE.delete("user:" + user.sub);
+  }
+  rec = rec || { first_used: now, letters: 0 };
+  delete rec.sub; // the Google account number is not kept
+  rec.email = normEmail(user.email);
   rec.last_used = now;
   rec.letters = (rec.letters || 0) + addLetter;
-  await env.USAGE.put(key, JSON.stringify(rec), { expirationTtl: USER_TTL });
+  if (user.via && !(rec.via || []).includes(user.via)) rec.via = [...(rec.via || []), user.via];
+  await putUser(env, id, rec);
+  return rec;
 }
-export { touchUser };
 
 const redirect = (location, cookies = []) => {
   const h = new Headers({ location, "cache-control": "no-store" });
@@ -95,9 +125,10 @@ export async function handleAuth(request, env, fetchImpl = fetch) {
     new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
   if (url.pathname === "/auth/me") {
-    if (!configured(env)) return json({ configured: false }, 200);
     const u = await currentUser(request, env);
-    return u ? json({ configured: true, email: u.email }) : json({ configured: true }, 401);
+    if (u) return json({ configured: true, email: u.email });
+    if (!configured(env)) return json({ configured: false }, 200);
+    return json({ configured: true }, 401);
   }
 
   if (url.pathname === "/auth/logout") {
@@ -160,7 +191,7 @@ export async function handleAuth(request, env, fetchImpl = fetch) {
     ) {
       return redirect(failed, [clear]);
     }
-    const user = { sub: String(claims.sub), email: String(claims.email), exp: Math.floor(now) + SESSION_DAYS * 86400 };
+    const user = { sub: String(claims.sub), email: normEmail(claims.email), via: "google", exp: Math.floor(now) + SESSION_DAYS * 86400 };
     await touchUser(env, user);
     const session = await sign(user, env.SESSION_SECRET);
     return redirect(safeNext(next), [clear, setCookie(SESSION_COOKIE, session, SESSION_DAYS * 86400)]);

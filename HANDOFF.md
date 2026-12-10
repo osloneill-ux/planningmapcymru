@@ -180,3 +180,25 @@ screen, no street addresses) that don't fit a map tool. Node 22 for those script
   "Write a comment" button is unchanged and stays first.
 - New Welsh strings for review: "Cyflwyno gwrthwynebiad cynllunio", "Gwasanaeth llythyr â thâl gan
   Planning Help, yn Saesneg. Chi sy'n anfon y llythyr."
+
+## Sign-in and saved applications (10 December 2026, branch `feature/saved-applications`)
+
+- Header "Account" button. Sign in with Google or a 6-digit email code (Resend). Same cookie as the
+  letter writer, and the same email address is one account (`user:a<sha256 of email>`; old
+  `user:<Google id>` records move across on next sign-in).
+- Bookmark Save on each card and list row; "Saved" toggle with a count in the list header, which
+  also works in the phone bottom sheet. Signed-out Save opens sign-in and the save completes after.
+  `?saved=1` opens the Saved view.
+- Account panel: email, saved count, email-updates box, Sign out, "Delete my account and saved
+  list" (removes the KV record and codes).
+- Email updates: `scheduled()` in `worker/index.js` calls `runAlerts`; off while `ALERTS` is
+  `"false"` and the cron line in `wrangler.jsonc` is commented out.
+- Needs `RESEND_API_KEY` as a Worker secret; without it only Google sign-in shows.
+- New Welsh strings for review (all in `site/account.js`, `S.cy`, and the emails in
+  `worker/account.js`): Mewngofnodi; Eich cyfrif; Cyfrif; Cadw; Wedi'i gadw; Wedi'u cadw;
+  "N cais wedi'u cadw"; Pob cais; Parhau gyda Google; neu; Cyfeiriad e-bost; Anfon cod ataf drwy
+  e-bost; Edrychwch ar eich e-bost; Cod mewngofnodi; Defnyddio cyfeiriad e-bost arall; Anfon cod
+  newydd; Wedi mewngofnodi fel; Dangos ceisiadau wedi'u cadw; Anfon diweddariadau ataf drwy e-bost;
+  Allgofnodi; Dileu fy nghyfrif a'm rhestr; Ie, dilëwch ef; Canslo; Cau; Nid yw ar y map mwyach;
+  Tynnu; "Wedi newid ers i chi ei gadw (roedd yn …)"; Dad-danysgrifio; plus the dialog, error and
+  email sentences in those files.

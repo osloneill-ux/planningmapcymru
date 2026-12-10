@@ -1,0 +1,90 @@
+/* Sign-in, saved applications and the account panel on the map page (site/account.js).
+   Uses the map page's dark colours (--d-*) and the yellow notice as the one bright accent. */
+
+/* Save (bookmark) button on each list row */
+.svli{position:relative}
+/* The bookmark sits top right; the "days left" pill drops to the foot of the same column,
+   so the text keeps its full width. */
+.svli>.row{min-height:92px}
+.svli>.row .right{align-self:stretch;align-content:end;min-width:44px;padding-top:46px}
+.svb{position:absolute;right:6px;top:6px;width:44px;height:44px;border-radius:12px;border:0;background:none;color:var(--d-muted);display:grid;place-items:center;cursor:pointer;transition:background var(--m-in) var(--ease),color var(--m-in) var(--ease)}
+.svb:hover{background:var(--d-panel-2);color:var(--d-text)}
+.svb[aria-pressed=true]{color:var(--notice)}
+.svb:focus-visible{outline:3px solid var(--notice);outline-offset:0;box-shadow:none}
+.svb svg{transition:scale .25s cubic-bezier(.34,1.56,.64,1)}
+.svb:active svg{scale:.85}
+
+/* Save button on the yellow card */
+#card .svcard svg{flex:none}
+#card .svcard[aria-pressed=true]{background:var(--notice-ink);color:var(--notice);border-color:var(--notice-ink)}
+
+/* "Saved" toggle at the end of the count row, and the Saved view */
+#svtoggle{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 10px;border-radius:999px;border:1px solid var(--d-line);background:var(--d-panel);color:var(--d-text);font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:background var(--m-in) var(--ease),border-color var(--m-in) var(--ease)}
+#svtoggle:hover{background:var(--d-panel-2);border-color:#47525a}
+#svtoggle .svic{display:inline-flex;color:var(--notice)}
+#svtoggle .svn{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--notice);color:var(--notice-ink);font-size:12px;font-weight:800;line-height:20px;text-align:center}
+#svtoggle .svn:empty{display:none}
+#svtoggle[aria-pressed=true]{border-color:#ffd43b80}
+#svhead{display:none;color:var(--d-text)}
+.side.svview #n,.side.svview #group{display:none!important}
+.side.svview #svhead{display:inline}
+.side.svview #list,.side.svview #empty{display:none!important}
+#svwrap{display:flex;flex-direction:column;flex:1;min-height:0}
+#svwrap[hidden]{display:none}
+#svlist{overflow:auto;flex:1;margin:0;padding:2px 10px 10px;list-style:none}
+#svlist li{margin:0 0 4px}
+#svlist .chg{display:block;margin-top:4px;color:#ffe17a;font-weight:700}
+#svlist .gone .row{cursor:default;opacity:.75}
+#svlist .gone .row:hover{background:none}
+#svempty{padding:8px 18px 16px}#svempty p{margin:0;color:var(--d-muted)}
+.svlocal{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 16px 8px;padding:8px 12px;border-radius:12px;background:var(--d-panel);border:1px solid var(--d-line);font-size:13px;color:var(--d-muted)}
+.svlocal[hidden]{display:none}
+@media(max-width:900px){#svlist{overscroll-behavior:contain}.svlocal{margin:0 12px 8px}}
+
+/* Header account button */
+#acctbtn.in{color:var(--notice)}
+#acctbtn.in .long{color:var(--d-text)}
+
+/* Sign-in dialog and account panel (same look as the how-to dialog) */
+#acctdlg{width:min(440px,calc(100vw - 20px));max-height:calc(100dvh - 20px);padding:0;border:1px solid var(--d-line);border-radius:20px;background:var(--d-side);color:var(--d-text);box-shadow:0 30px 80px #000c;overflow:auto}
+#acctdlg::backdrop{background:#05080ad0}
+#acctbody{padding:8px 22px 20px}
+#acctbody p{margin:0 0 12px}
+#acctbody .muted{color:var(--d-muted);font-size:var(--t-s)}
+#acctbody label{display:block;font-weight:700;font-size:var(--t-s);margin:0 0 6px}
+#acctbody input[type=email],#acctbody input.code{width:100%;min-height:50px;padding:0 14px;font:inherit;font-size:17px;color:var(--d-text);background:var(--d-panel);border:1px solid var(--d-line);border-radius:12px;margin:0 0 10px}
+#acctbody input.code{font-size:24px;letter-spacing:8px;font-weight:700;text-align:center}
+#acctbody input:hover{border-color:#47525a}
+#acctbody form .dbtn{width:100%}
+#acctbody .dbtn[disabled]{opacity:.6;cursor:wait}
+.awhy{color:#cdd4d8}
+.gbtn{width:100%;background:#fff;color:#1f1f1f;border-color:#fff}
+.gbtn:hover{background:#eef1f2;border-color:#eef1f2}
+.aor{display:flex;align-items:center;gap:12px;color:var(--d-muted);font-size:13px;margin:14px 0!important}
+.aor::before,.aor::after{content:"";flex:1;height:1px;background:var(--d-line)}
+.apriv{font-size:13px;color:var(--d-muted);margin:16px 0 0!important}
+.aerr{color:#ffb4ae;font-weight:700;background:#f07c7417;border:1px solid #f07c7450;border-radius:10px;padding:8px 12px}
+.anote{color:#b9f0d3;font-weight:700}
+.alinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px!important}
+.alink{background:none;border:0;padding:0;min-height:44px;color:#ffe17a;font:inherit;font-size:var(--t-s);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.alink.danger{color:#ffb4ae}
+.awho{line-height:1.5}
+.awho b{word-break:break-all}
+.arow{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 14px;margin:0 0 12px;border-radius:14px;border:1px solid var(--d-line);background:var(--d-panel);color:var(--d-text);font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.arow:hover{background:var(--d-panel-2)}
+.arow svg{color:var(--notice);flex:none}
+.arow span{flex:1}
+.acount{min-width:28px;height:24px;padding:0 8px;border-radius:999px;background:var(--notice);color:var(--notice-ink);font-size:13px;line-height:24px;text-align:center}
+.acheck{display:grid!important;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-weight:400!important;font-size:var(--t-m)!important;padding:12px 14px;border:1px solid var(--d-line);border-radius:14px;margin:0 0 12px!important;cursor:pointer}
+.acheck input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--notice)}
+.aacts{display:flex;flex-wrap:wrap;gap:8px}
+.adel{margin:6px 0 0!important}
+.dbtn.danger{background:#f07c74;border-color:#f07c74;color:#1b0907}
+.dbtn.danger:hover{background:#ff9a93}
+
+/* A short message at the foot of the screen */
+#svtoast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;z-index:60;padding:10px 18px;border-radius:999px;background:var(--d-text);color:#121619;font-weight:700;font-size:var(--t-s);box-shadow:0 12px 30px #000a;opacity:0;pointer-events:none;transition:opacity .25s,translate .35s var(--ease-enter);max-width:calc(100vw - 32px);text-align:center}
+#svtoast.on{opacity:1;translate:-50% 0}
+#svtoast:empty{display:none}
+@media(max-width:900px){#svtoast{bottom:auto;top:180px}}
+@media (prefers-reduced-motion:reduce){#svtoast{transition:none}.svb svg{transition:none}}
