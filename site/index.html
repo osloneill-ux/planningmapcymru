@@ -416,20 +416,24 @@ for(const f of DATA.features){const p=f.properties;
  // The application's own page: /<council>/applications/<slug>.
  if(!p.page&&p.s&&DATA.areas&&DATA.areas[p.auth])p.page=DATA.areas[p.auth].slug+"/applications/"+p.s;}
 const byId=new Map(DATA.features.map(f=>[f.properties.id,f]));
-const COUNCILS=[...new Set(DATA.features.map(f=>f.properties.auth))].sort();
+// Every planning authority in Wales (22 councils and 3 national parks), from the data's "areas" list,
+// so each one can be picked even before it has applications on the map.
+const AUTHN={};for(const f of DATA.features)AUTHN[f.properties.auth]=(AUTHN[f.properties.auth]||0)+1;
+const COUNCILS=[...new Set([...Object.keys(DATA.areas||{}),...Object.keys(AUTHN)])];
 // Links from the council and town pages: ?council=Powys picks the council, ?app=<PlanIt name or id> opens one application.
 if(COUNCILS.includes(QS.get("council")))council=QS.get("council");
 const LINKED=(v=>v?DATA.features.find(f=>f.geometry&&(f.properties.name===v||f.properties.page===v||String(f.properties.id)===v)):null)(QS.get("app"));
 // Councils whose PlanIt data has stopped for now (PlanIt marks them "stale"), and the last date it has.
 const AREAS=DATA.areas||{},STALE=Object.entries(AREAS).filter(([,a])=>a.stale&&a.max_date);
-const cname=c=>{const a=AREAS[c],s=a&&a.stale&&a.max_date?" ("+(lang==="cy"?"data hyd at ":"data to ")+day(a.reg_latest||a.max_date)+")":"";return c+s;};
+const dname=c=>{const a=AREAS[c];return a&&a[lang]||a&&a.en||c;};
+const cname=c=>{const a=AREAS[c],s=!AUTHN[c]?" ("+(lang==="cy"?"dim ceisiadau eto":"no applications yet")+")":a&&a.stale&&a.max_date?" ("+(lang==="cy"?"data hyd at ":"data to ")+day(a.reg_latest||a.max_date)+")":"";return dname(c)+s;};
 const TYPEN={};for(const f of DATA.features)TYPEN[f.properties.type]=(TYPEN[f.properties.type]||0)+1;
 const TYPES=Object.keys(TYPEN).sort((a,b)=>(a==="Other")-(b==="Other")||TYPEN[b]-TYPEN[a]);
 
 // What the map shows: status, type, council and search text. The list may narrow further to one map group or a searched place.
 function onMap(){const q=text.toLowerCase();return DATA.features.filter(f=>{const p=f.properties;
  return(show==="all"||(show==="open"?p.open:p.state===show))&&(type==="all"||p.type===type)&&(council==="all"||p.auth===council)
-  &&(!q||(p.desc+" "+p.address+" "+p.town+" "+p.ref+" "+p.auth).toLowerCase().includes(q));});}
+  &&(!q||(p.desc+" "+p.address+" "+p.town+" "+p.ref+" "+p.auth+" "+(AREAS[p.auth]?AREAS[p.auth].en+" "+AREAS[p.auth].cy:"")).toLowerCase().includes(q));});}
 function sorted(fs){const a=fs.slice();
  if(sort==="nearest"&&here)a.sort((x,y)=>km(here,x.geometry.coordinates)-km(here,y.geometry.coordinates));
  else if(sort==="closing")a.sort((x,y)=>(y.properties.open-x.properties.open)||(x.properties.open?x.properties.close.localeCompare(y.properties.close):y.properties.start.localeCompare(x.properties.start)));
@@ -465,7 +469,7 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.ti
  opts($("show"),[["all",t.all],["open",t.open],...STATES.map(s=>[s,t[s]])],show);
  opts($("type"),[["all",t.allt],...TYPES.map(k=>[k,t.types[k]+" ("+TYPEN[k]+")"])],type);
  opts($("sort"),[["newest",t.newest],["closing",t.closing],["nearest",t.nearest,!here]],sort);
- opts($("council"),[["all",t.allc],...COUNCILS.map(c=>[c,cname(c)])],council);
+ opts($("council"),[["all",t.allc],...[...COUNCILS].sort((a,b)=>dname(a).localeCompare(dname(b),lang)).map(c=>[c,cname(c)])],council);
  const mf=onMap(),key=show+"|"+type+"|"+council+"|"+text;
  if(key!==mapKey&&map.getSource("apps")){mapKey=key;map.getSource("apps").setData({type:"FeatureCollection",features:mf});clearMarkers();}
  const ids=groupIds||(area&&area.ids),lf=ids?mf.filter(f=>ids.has(f.properties.id)):mf;
