@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy notice – Wales planning tracker</title>
+<title>Privacy notice – Planning Map Cymru</title>
 <meta name="theme-color" content="#22303a">
-<meta name="description" content="What the Wales planning tracker stores, for how long, and why.">
-<meta property="og:type" content="website"><meta property="og:title" content="Privacy notice – Wales planning tracker"><meta property="og:description" content="What the Wales planning tracker stores, for how long, and why.">
+<meta name="description" content="What Planning Map Cymru stores, for how long, and why.">
+<meta property="og:type" content="website"><meta property="og:title" content="Privacy notice – Planning Map Cymru"><meta property="og:description" content="What Planning Map Cymru stores, for how long, and why.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="style.css"></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><a class="mark" href="./" id="back-wrap"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#31594f"/><path d="M14 17.6h4L16.6 29a.6.6 0 0 1-1.2 0z" fill="#d7e3df"/><ellipse cx="16" cy="29.2" rx="4.6" ry="1.5" fill="none" stroke="#ffd43b" stroke-width="1.2"/><rect x="4.5" y="3.2" width="23" height="15.2" rx="2.6" fill="#ffd43b"/><rect x="8.5" y="7.3" width="15" height="2.4" rx="1.2" fill="#1d1a05"/><rect x="8.5" y="11.7" width="9.5" height="2.4" rx="1.2" fill="#1d1a05"/></svg><span id="back">Wales planning tracker</span></a><nav><button id="lang" class="lang" type="button">Cymraeg</button></nav></header>
+<header class="bar"><a class="mark" href="./" id="back-wrap"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#31594f"/><path d="M14 17.6h4L16.6 29a.6.6 0 0 1-1.2 0z" fill="#d7e3df"/><ellipse cx="16" cy="29.2" rx="4.6" ry="1.5" fill="none" stroke="#ffd43b" stroke-width="1.2"/><rect x="4.5" y="3.2" width="23" height="15.2" rx="2.6" fill="#ffd43b"/><rect x="8.5" y="7.3" width="15" height="2.4" rx="1.2" fill="#1d1a05"/><rect x="8.5" y="11.7" width="9.5" height="2.4" rx="1.2" fill="#1d1a05"/></svg><span id="back">Planning Map Cymru</span></a><nav><button id="lang" class="lang" type="button">Cymraeg</button></nav></header>
 <main class="page" id="main">
 <div lang="en">
 <h1>Privacy notice</h1>
-<p class="lede">The Wales planning tracker is a free, non-commercial website run by its owner, Oliver. This notice explains what personal information the site handles and why.</p>
+<p class="lede">Planning Map Cymru is a free, non-commercial website run by its owner, Oliver. This notice explains what personal information the site handles and why.</p>
 <h2>The map</h2>
 <p>The map shows public planning information from PlanIt, which gathers it from council planning registers. We do not store the names of applicants, agents or council officers. We do not use cookies or tracking on the map. The map tiles come from OpenFreeMap and the fonts from Google Fonts, so those services see your internet address when the page loads. When you search, a postcode is looked up with Postcodes.io and a place name with OpenStreetMap's Nominatim service, so they see what you searched for and your internet address. Typing a word to filter the list stays on your device.</p>
 <h2>The letter writer</h2>
@@ -34,7 +34,7 @@
 </div>
 <div lang="cy" hidden>
 <h1>Hysbysiad preifatrwydd</h1>
-<p class="lede">Gwefan am ddim, anfasnachol yw Traciwr cynllunio Cymru, a redir gan ei pherchennog, Oliver. Mae'r hysbysiad hwn yn esbonio pa wybodaeth bersonol y mae'r wefan yn ei thrin a pham.</p>
+<p class="lede">Gwefan am ddim, anfasnachol yw Map Cynllunio Cymru, a redir gan ei pherchennog, Oliver. Mae'r hysbysiad hwn yn esbonio pa wybodaeth bersonol y mae'r wefan yn ei thrin a pham.</p>
 <h2>Y map</h2>
 <p>Mae'r map yn dangos gwybodaeth gynllunio gyhoeddus gan PlanIt, sy'n ei chasglu o gofrestrau cynllunio cynghorau. Nid ydym yn cadw enwau ymgeiswyr, asiantau na swyddogion cynghorau. Nid ydym yn defnyddio cwcis nac olrhain ar y map. Daw teils y map gan OpenFreeMap a'r ffontiau gan Google Fonts, felly mae'r gwasanaethau hynny'n gweld eich cyfeiriad rhyngrwyd pan fydd y dudalen yn llwytho. Pan fyddwch yn chwilio, caiff cod post ei chwilio gyda Postcodes.io ac enw lle gyda gwasanaeth Nominatim OpenStreetMap, felly maen nhw'n gweld beth y chwiliwch amdano a'ch cyfeiriad rhyngrwyd. Mae teipio gair i hidlo'r rhestr yn aros ar eich dyfais.</p>
 <h2>Yr ysgrifennwr llythyrau</h2>
@@ -60,9 +60,9 @@ let lang=new URLSearchParams(location.search).get("lang")==="cy"?"cy":"en";
 const set=()=>{document.documentElement.lang=lang;
  for(const d of document.querySelectorAll("main>[lang]"))d.hidden=d.lang!==lang;
  document.getElementById("lang").textContent=lang==="en"?"Cymraeg":"English";
- document.getElementById("back").textContent=lang==="en"?"Wales planning tracker":"Traciwr cynllunio Cymru";
+ document.getElementById("back").textContent=lang==="en"?"Planning Map Cymru":"Map Cynllunio Cymru";
  document.getElementById("back-wrap").href="./?lang="+lang;
- document.title=lang==="en"?"Privacy notice – Wales planning tracker":"Hysbysiad preifatrwydd – Traciwr cynllunio Cymru";};
+ document.title=lang==="en"?"Privacy notice – Planning Map Cymru":"Hysbysiad preifatrwydd – Map Cynllunio Cymru";};
 document.getElementById("lang").onclick=()=>{lang=lang==="en"?"cy":"en";set();};
 set();
 }

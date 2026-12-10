@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wales planning tracker</title>
+<title>Planning Map Cymru</title>
 <meta name="description" content="Planning applications across Wales on a map, in Welsh and English. Search by postcode, see what's open for comment and go to the council's page to comment.">
 <meta name="theme-color" content="#14181b">
-<meta property="og:type" content="website"><meta property="og:title" content="Wales planning tracker">
+<meta property="og:type" content="website"><meta property="og:title" content="Planning Map Cymru">
 <meta property="og:description" content="Planning applications across Wales on a map, in Welsh and English. Search by postcode and see what's open for comment.">
 <meta property="og:image" content="https://map.planninghelp.cymru/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -333,7 +333,7 @@ const ICON={Full:'<path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1
  Telecoms:'<path d="M12 9v12M8.5 21L12 9l3.5 12M7.5 5.5a6.5 6.5 0 0 1 9 0M9.8 7.8a3.2 3.2 0 0 1 4.4 0"/>',
  Other:'<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8.5"/>'};
 const ico=(type,size=24)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[type]||ICON.Other}</svg>`;
-const T={en:{title:"Wales planning tracker",sample:"Showing invented sample data, not real applications.",qlabel:"Find applications near you",q:"Postcode, place or reference",qhint:"Type a postcode and press Enter to go there, or type a word to filter the list.",
+const T={en:{title:"Planning Map Cymru",sample:"Showing invented sample data, not real applications.",qlabel:"Find applications near you",q:"Postcode, place or reference",qhint:"Type a postcode and press Enter to go there, or type a word to filter the list.",
   show:"Show me",sort:"Sort by",council:"Council",allc:"All councils",all:"All",open:"Open for comment",newest:"Newest",closing:"Closing soonest",nearest:"Nearest",
   Undecided:"Undecided",Permitted:"Approved",Rejected:"Refused",Withdrawn:"Withdrawn",Other:"Other",n:"applications",n1:"application",
   types:{Full:"Full",Outline:"Outline",Conditions:"Conditions",Heritage:"Heritage",Amendment:"Amendment",Trees:"Trees",Advertising:"Advert",Telecoms:"Telecoms",Other:"Other"},
@@ -342,7 +342,7 @@ const T={en:{title:"Wales planning tracker",sample:"Showing invented sample data
   group:n=>n+" in this group",gzoom:"Zoom in",gclear:"Show all",clu:(n,o)=>`${n} applications${o?`, ${o} open for comment`:""}. Show them in the list.`,
   fresh:"Data last updated",approx:"Pins are approximate: some locations come from the postcode, not the exact property.",noloc:"applications have no map location and are not shown.",nopc:"Postcode not found",
   credit:"Planning data from PlanIt, gathered from council registers.",none:"No applications match this search and these filters.",clear:"Clear search and filters",km:"km"},
- cy:{title:"Traciwr cynllunio Cymru",sample:"Yn dangos data sampl ffug, nid ceisiadau go iawn.",qlabel:"Dod o hyd i geisiadau yn agos atoch",q:"Cod post, lle neu gyfeirnod",qhint:"Teipiwch god post a gwasgwch Enter i fynd yno, neu teipiwch air i hidlo'r rhestr.",
+ cy:{title:"Map Cynllunio Cymru",sample:"Yn dangos data sampl ffug, nid ceisiadau go iawn.",qlabel:"Dod o hyd i geisiadau yn agos atoch",q:"Cod post, lle neu gyfeirnod",qhint:"Teipiwch god post a gwasgwch Enter i fynd yno, neu teipiwch air i hidlo'r rhestr.",
   show:"Dangos",sort:"Trefnu yn ôl",council:"Cyngor",allc:"Pob cyngor",all:"Pob un",open:"Ar agor am sylwadau",newest:"Mwyaf diweddar",closing:"Cau gyntaf",nearest:"Agosaf",
   Undecided:"Heb benderfynu",Permitted:"Cymeradwywyd",Rejected:"Gwrthodwyd",Withdrawn:"Tynnwyd yn ôl",Other:"Arall",n:"cais",n1:"cais",
   types:{Full:"Llawn",Outline:"Amlinellol",Conditions:"Amodau",Heritage:"Treftadaeth",Amendment:"Diwygiad",Trees:"Coed",Advertising:"Hysbyseb",Telecoms:"Telathrebu",Other:"Arall"},
@@ -426,7 +426,7 @@ function setCount(n,word){const el=$("n");cancelAnimationFrame(countRaf);
  const from=shownN,t0=performance.now();shownN=n;
  const step=now=>{const k=Math.min(1,(now-t0)/450),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(n-from)*e)+" "+word;if(k<1)countRaf=requestAnimationFrame(step);};
  countRaf=requestAnimationFrame(step);}
-function render(){const t=T[lang];document.documentElement.lang=lang;
+function render(){const t=T[lang];document.documentElement.lang=lang;document.title=t.title;
  $("title").textContent=t.title;$("banner").textContent=DATA.sample?t.sample:"";$("q").placeholder=t.q;$("qlabel").textContent=t.qlabel;$("qhint").textContent=t.qhint;
  $("lang").textContent=t.lang;$("lang").lang=lang==="en"?"cy":"en";$("howto").href="guide.html?lang="+lang;$("howto").textContent=t.howto;
  $("helptxt").textContent=t.help;$("helpbtn").setAttribute("aria-label",t.helpFull);$("helpbtn").title=t.helpFull;
@@ -463,9 +463,25 @@ function render(){const t=T[lang];document.documentElement.lang=lang;
  if($("help").open)drawStep();
  $("card").setAttribute("aria-label",t.kicker);
  if(sel&&!$("card").hidden)fillCard(byId.get(sel).properties);}
-const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/dark",bounds:[[-5.35,51.35],[-2.65,53.45]],fitBoundsOptions:{padding:isSheet()?{top:16,left:56,right:16,bottom:180}:{top:60,left:56,right:24,bottom:24}},
+// The first view frames the applications in the pilot area (Powys and Ceredigion), clear of the map tools,
+// the key and, on phones, the bottom sheet. It uses the 1st to 99th percentile of the pins, so one stray
+// location cannot zoom the map out, and falls back to the whole pilot area when there is no data.
+const PILOT=[[-4.72,51.74],[-2.95,52.92]];
+const HOME=(()=>{const c=DATA.features.map(f=>f.geometry&&f.geometry.coordinates).filter(c=>c&&c[0]>=PILOT[0][0]-.3&&c[0]<=PILOT[1][0]+.3&&c[1]>=PILOT[0][1]-.3&&c[1]<=PILOT[1][1]+.3);
+ if(c.length<5)return PILOT;const q=(a,k)=>a[Math.min(a.length-1,Math.floor(k*a.length))],xs=c.map(v=>v[0]).sort((a,b)=>a-b),ys=c.map(v=>v[1]).sort((a,b)=>a-b);
+ let x0=q(xs,.01),x1=q(xs,.99),y0=q(ys,.01),y1=q(ys,.99);const g=(a,b,m)=>{const d=Math.max(0,m-(b-a))/2;return[a-d,b+d];};[x0,x1]=g(x0,x1,.6);[y0,y1]=g(y0,y1,.4);
+ return[[x0,y0],[x1,y1]];})();
+// Pins and groups are drawn up to about 40px from their point, so the padding leaves room for them.
+function homePad(b){return isSheet()?{top:64,left:64,right:36,bottom:(b??sheetPx())+44}:{top:84,left:72,right:48,bottom:92};}
+const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/dark",bounds:HOME,fitBoundsOptions:{padding:homePad(180)},
  attributionControl:{compact:true,customAttribution:'Planning data: <a href="https://www.planit.org.uk/" target="_blank" rel="noopener">PlanIt</a> from council registers. Place search: <a href="https://nominatim.org/" target="_blank" rel="noopener">Nominatim</a>, © OpenStreetMap contributors. Postcodes: <a href="https://postcodes.io/" target="_blank" rel="noopener">Postcodes.io</a> (contains OS data © Crown copyright and database right; Royal Mail data © Royal Mail copyright and database right)'}});
 map.addControl(new maplibregl.NavigationControl(),"top-left");
+// Keep the first view framed when the sidebar folds or the sheet changes size, until someone moves the map.
+var homeView=true,homing=0,resizing=false;
+function fitHome(d=0){homing++;map.fitBounds(HOME,{padding:homePad(),duration:d});if(d)map.once("moveend",()=>homing--);else homing--;homeView=true;}
+{const rs=map.resize.bind(map);map.resize=(...a)=>{resizing=true;try{return rs(...a);}finally{resizing=false;}};}
+map.on("movestart",e=>{if(!homing&&(e.originalEvent||!resizing))homeView=false;});
+map.on("resize",()=>{if(homeView)fitHome();});
 const geo=new maplibregl.GeolocateControl();map.addControl(geo,"top-left");
 geo.on("geolocate",e=>{here=[e.coords.longitude,e.coords.latitude];sort="nearest";render();});
 // Start the credits folded (the "i" button opens them); MapLibre opens them when the sources first report in.
@@ -661,7 +677,7 @@ let sheetAt="peek";const SHEETS=["peek","half","full"];
 function sheetHeights(){const st=$("stage").clientHeight,c=$("count"),peek=Math.round(Math.min(c.offsetTop+c.offsetHeight+2,st*.5));
  return{peek,half:Math.max(peek,Math.round(st*.52)),full:st-6};}
 function sheetPx(){return isSheet()?sheetHeights()[sheetAt]:0;}
-function setSheet(k){if(!isSheet())return;sheetAt=k;const h=sheetHeights();$("main").style.setProperty("--peek",h.peek+"px");$("side").style.setProperty("--sheet",h[k]+"px");setSheetLabel();}
+function setSheet(k){if(!isSheet())return;sheetAt=k;const h=sheetHeights();$("main").style.setProperty("--peek",h.peek+"px");$("side").style.setProperty("--sheet",h[k]+"px");setSheetLabel();if(homeView)fitHome(RM?0:300);}
 function setSheetLabel(){const t=T[lang],g=$("grab");if(!g)return;g.setAttribute("aria-label",sheetAt==="full"?t.sheetLess:t.sheetMore);g.setAttribute("aria-expanded",String(sheetAt!=="peek"));}
 {let y0=0,h0=0,moved=false,dragging=false,lastY=0,lastT=0,v=0;const g=$("grab"),side=$("side");
  g.addEventListener("pointerdown",e=>{if(!isSheet())return;dragging=true;moved=false;y0=lastY=e.clientY;lastT=performance.now();h0=side.getBoundingClientRect().height;g.setPointerCapture(e.pointerId);});
@@ -745,8 +761,8 @@ $("spskip").onclick=()=>endSplash();$("sphelp").onclick=()=>endSplash(openHelp);
 
 // ---- Start ----
 map.on("load",()=>{
- // Frame Wales again once the layout has settled (the bottom sheet covers the foot of the map on phones).
- map.fitBounds([[-5.35,51.35],[-2.65,53.45]],{padding:isSheet()?{top:16,left:60,right:16,bottom:sheetPx()+16}:{top:60,left:56,right:24,bottom:24},duration:0});
+ // Frame the pilot area again once the layout has settled (the bottom sheet covers the foot of the map on phones).
+ fitHome();
  map.getCanvasContainer().insertBefore(svg,map.getCanvas().nextSibling);
  map.addSource("apps",{type:"geojson",data:{type:"FeatureCollection",features:onMap()},cluster:true,clusterMaxZoom:12,clusterRadius:60,
   clusterProperties:Object.fromEntries([...STATES.map(s=>[s,["+",["case",["==",["get","state"],s],1,0]]]),["open",["+",["case",["==",["get","open"],1],1,0]]]])});

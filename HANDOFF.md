@@ -18,6 +18,12 @@ Read `AGENT_PROMPT.md` first: its rules on PlanIt, councils, personal data and d
 - `icon.svg` is the favicon (the notice on its post); `share.jpg` (1200x630 screenshot of the map)
   is the link-preview picture, referenced by absolute URL from `index.html`.
 
+## Name and first view (10 December 2026, same branch)
+
+- The site is now called "Planning Map Cymru" (Welsh "Map Cynllunio Cymru"), matching how Olly's other sites link to it. It replaces "Wales planning tracker" / "Traciwr cynllunio Cymru" in the header, splash, `<title>` (now also set per language), og/meta, and the headers and titles of comment, guide and privacy pages. `share.jpg` was retaken. There is no web manifest. Code comments and AGENT_PROMPT.md still use the old name.
+- The first view no longer fits all of Wales (that left Wales small with lots of sea and England). `HOME` in index.html is the 1st to 99th percentile box of the pins inside the pilot area (Powys and Ceredigion), with a minimum size, falling back to the whole pilot box when there is no data. `homePad()` leaves room for the map tools, the key, pin size and, on phones, the bottom sheet.
+- Until someone moves the map (drag, zoom, search, choosing a pin), it refits after the sidebar folds or unfolds, on window resize and when the phone sheet changes size (`homeView` flag; `map.resize` is wrapped so its own move events do not count as the user moving the map).
+
 ## Splash, how-to and layout pass (10 December 2026, branch `design/splash-and-layout`)
 All in `site/index.html` unless noted. Checked with Playwright at 1366x768, 1440x900, 1920x1080,
 768x1024 and 375x812, both languages, keyboard, reduced motion; no console errors.

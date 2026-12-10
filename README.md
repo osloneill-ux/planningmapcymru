@@ -1,4 +1,4 @@
-# Wales planning tracker
+# Planning Map Cymru (Map Cynllunio Cymru)
 
 A free, bilingual map of planning applications in Wales for local communities. Data comes from the PlanIt API (planit.org.uk); each record links back to the council's own register.
 
