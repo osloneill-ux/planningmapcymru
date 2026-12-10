@@ -9,14 +9,19 @@ Status: prototype. Tested only against simulated data. `site/data.js` contains i
     python -m venv .venv && .venv/bin/pip install -r requirements.txt
     export PLANIT_CONTACT="your project email"     # sent to PlanIt in the User-Agent; not stored in the code
     .venv/bin/python planit_update.py --areas                         # Welsh area report (2 requests), 18:00-06:00 UK time only
-    .venv/bin/python planit_update.py --auth Ceredigion --days 30     # 18:00-06:00 UK time only
-    cd site && ../.venv/bin/python ../export_geojson.py --db ../planning.db
+    .venv/bin/python planit_update.py --nightly --backfill off       # update all of Wales; 18:00-06:00 UK time only
+    cd site && ../.venv/bin/python ../export_geojson.py --db ../planning.db && cd ..
+    .venv/bin/python build_pages.py                                   # council, town and application data, sitemap
+    node dev/serve.mjs 8788                                           # the site with its Worker, on http://localhost:8788
     # open site/index.html in a browser
 
 ## Files
 
 - `planit_update.py` – nightly collector (SQLite, polite rate limits, run log)
-- `export_geojson.py` – writes `applications.geojson` and `data.js` for the map
+- `export_geojson.py` – writes `applications.geojson` and `data.js` for the map (last 12 months)
+- `build_pages.py` – council and town pages, data for the application pages, sitemap
+- `worker/pages.js` – one page per application, and lists by year
+- `wales.py` – the 25 Welsh planning authorities and shared helpers
 - `site/index.html` – MapLibre map with postcode search, filters, Welsh/English toggle
 - `.github/workflows/planit.yml` – nightly GitHub Actions job
 - `AGENT_PROMPT.md` – brief for a coding agent taking the project forward

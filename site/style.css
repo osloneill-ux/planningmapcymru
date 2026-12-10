@@ -107,3 +107,16 @@ a:hover{text-decoration-thickness:2px}
 .towns,.councils{columns:2 220px;column-gap:24px}
 .towns li,.councils li{break-inside:avoid}
 .towns a,.councils a{display:inline-flex;align-items:center;min-height:32px}
+/* Application pages and year lists (drawn by worker/pages.js) */
+.app-page{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:16px 18px;margin:12px 0 0}
+.app-page h1{font-size:var(--t-l);line-height:1.3;margin:0 0 6px}
+.app-page .where{margin:0 0 8px}
+.app-page .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 14px}
+.facts dt{font-weight:700}.facts dd{margin:0;overflow-wrap:anywhere}
+.app-page .acts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.near{padding-left:20px}.near li{margin:0 0 8px}
+.years{list-style:none;padding:0!important;display:flex;flex-wrap:wrap;gap:6px 14px}
+.years a,.years b{display:inline-flex;align-items:center;min-height:36px}
+.pager{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:12px 0}
+@media (max-width:480px){.facts{grid-template-columns:1fr;gap:0}.facts dd{margin:0 0 8px}.app-page .acts .btn{width:100%}}

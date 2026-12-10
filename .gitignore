@@ -2,3 +2,7 @@ __pycache__/
 .venv/
 *.log
 areas_wales.json
+planning.db
+planning.db.gz
+planning.db-journal
+.db-ok
