@@ -156,6 +156,11 @@ html.still .lob,html.still .swirl{animation-play-state:paused}
 .clu,.pin{transition:opacity .5s var(--ease),filter .5s var(--ease)}
 #stage.places .clu,#stage.places .pin{opacity:.22;filter:blur(2.5px) grayscale(.6)}
 #stage.places .clu:hover,#stage.places .pin:hover,#stage.places .pin.on{opacity:.95;filter:none}
+/* Place names view: names drawn in front of the groups and pins */
+#plabels{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#plabels b{position:absolute;left:0;top:0;translate:-50% -50%;white-space:nowrap;color:#fff;font-weight:800;letter-spacing:.01em;
+ text-shadow:0 0 2px #05080a,0 0 3px #05080a,0 0 6px #05080a,0 1px 10px #000c;animation:pfade .25s ease-out backwards}
+@keyframes pfade{from{opacity:0}}
 /* Map tools: place names toggle and motion pause */
 .tools{position:absolute;top:10px;left:52px;z-index:2;display:flex;gap:8px}
 .tool{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 14px 0 10px;border-radius:999px;background:#171b1ee6;backdrop-filter:blur(6px);border:1px solid var(--d-line);color:var(--d-text);font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px #0008;transition:background var(--m-in) var(--ease),transform var(--m-in) var(--ease)}
@@ -741,12 +746,28 @@ $("q").addEventListener("keydown",async e=>{const v=e.target.value.trim(),t=T[la
 // ---- Place names view and motion pause ----
 let placesOn=false,placeSave=null;
 const PLACE_SIZE={place_city_large:22,place_city:20,place_town:17,place_village:14,place_suburb:13,place_other:12,place_state:14};
+// Roads go bright orange; the map's own place names are hidden and redrawn as HTML above the markers,
+// because markers always sit above the map canvas.
+const ROAD_ON={highway_motorway_inner:"#ff8c1a",highway_motorway_subtle:"#ff8c1a",highway_motorway_casing:"#6b3409",
+ highway_major_inner:"#ff9d3a",highway_major_subtle:"#ff9d3a",highway_major_casing:"#5a2c08",highway_minor:"#c0621a"};
+let roadSave=null;
 function setPlaces(on){placesOn=on;$("stage").classList.toggle("places",on);$("places").setAttribute("aria-pressed",String(on));
  if(!map.isStyleLoaded())return;
- if(!placeSave){placeSave={};for(const id in PLACE_SIZE)if(map.getLayer(id))placeSave[id]=[map.getPaintProperty(id,"text-color"),map.getPaintProperty(id,"text-halo-color"),map.getPaintProperty(id,"text-halo-width"),map.getLayoutProperty(id,"text-size")];}
- for(const id in placeSave){const o=placeSave[id];
-  map.setPaintProperty(id,"text-color",on?"#ffffff":o[0]);map.setPaintProperty(id,"text-halo-color",on?"#05080a":o[1]);
-  map.setPaintProperty(id,"text-halo-width",on?2:o[2]);map.setLayoutProperty(id,"text-size",on?PLACE_SIZE[id]:o[3]);}}
+ if(!placeSave){placeSave={};for(const id in PLACE_SIZE)if(map.getLayer(id))placeSave[id]=[map.getLayoutProperty(id,"text-size"),map.getPaintProperty(id,"text-opacity")];}
+ for(const id in placeSave){const o=placeSave[id];map.setLayoutProperty(id,"text-size",on?PLACE_SIZE[id]:o[0]);map.setPaintProperty(id,"text-opacity",on?0:(o[1]??1));}
+ if(!roadSave){roadSave={};for(const id in ROAD_ON)if(map.getLayer(id))roadSave[id]=map.getPaintProperty(id,"line-color");}
+ for(const id in roadSave)map.setPaintProperty(id,"line-color",on?ROAD_ON[id]:roadSave[id]);
+ if(on)queueLabels();else{const o=$("plabels");if(o)o.remove();}}
+let labelsQ=false;const queueLabels=()=>{if(labelsQ||!placesOn)return;labelsQ=true;requestAnimationFrame(drawLabels);};
+function drawLabels(){labelsQ=false;if(!placesOn)return;let box=$("plabels");
+ if(!box){box=document.createElement("div");box.id="plabels";box.setAttribute("aria-hidden","true");map.getContainer().append(box);}
+ const ids=Object.keys(placeSave||{}),seen=new Set(),have=new Map([...box.children].map(e=>[e.dataset.k,e]));
+ for(const f of map.queryRenderedFeatures({layers:ids})){const p=f.properties,name=(lang==="cy"?p["name:cy"]:p.name_en)||p.name;if(!name)continue;
+  const ll=f.geometry.coordinates,k=f.layer.id+"|"+name;if(seen.has(k))continue;seen.add(k);
+  let e=have.get(k);if(!e){e=document.createElement("b");e.dataset.k=k;e.textContent=name;e.style.fontSize=PLACE_SIZE[f.layer.id]+"px";box.append(e);}
+  const q=map.project(ll);e.style.transform=`translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`;}
+ for(const[k,e]of have)if(!seen.has(k))e.remove();}
+map.on("move",queueLabels);map.on("idle",queueLabels);
 $("places").onclick=()=>setPlaces(!placesOn);
 const PAUSE='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
  PLAY='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
