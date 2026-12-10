@@ -26,18 +26,33 @@ Oliver asked for a more contemporary map; the map page now departs from the ligh
   Amendment, Trees, Advertising, Telecoms, Other), ringed in the status colour, plus a
   "N days left" badge when open for comment. Sort by newest, closing soonest or nearest (after a
   postcode or "locate me").
-- Groups (clusters) are HTML markers: a ring split by status (`clusterProperties` counts per
-  status), the count inside, open-for-comment count beneath. Groups are joined by curved yellow
-  arcs (a minimum spanning tree, drawn in an SVG over the map) that fade out from zoom 11 to 12.4.
+- Groups (clusters) are HTML markers drawn as soft blobs: one SVG lobe per decision, sized by its
+  share (`clusterProperties` counts per status), merged by an SVG "goo" filter (`#goo`) and
+  drifting slowly. The count sits in the middle, the open-for-comment count beneath. The arcs that
+  joined groups were removed on 10 December at Oliver's request; the leader line to the card stays.
+- Filters: Show me (status or open), Type (PlanIt type, with counts), Sort by, Council.
+- Search: a postcode (Postcodes.io) flies there, sorts by distance and draws a dashed 1 km ring.
+  Any other word filters the list as you type; on Enter, if nothing matches a number-like
+  reference, it asks Nominatim (OpenStreetMap) for the place, once per Enter, never while typing,
+  as its usage policy requires. A town's community boundary is preferred over its point; a
+  village with no boundary gets a 1.5 km circle. The area is outlined in yellow (drawn in), the
+  rest of the map dims, and the list narrows to applications inside it ("N in Rhayader").
+  Brecon shows 0: the Brecon-addressed applications are in outlying villages.
+- Map tools (top left): "Place names" makes town and village names white and bigger and fades
+  and blurs the applications, so you can find where you are; a pause button stops the blob drift.
 - No automatic zoom. Clicking a group lists its applications ("Zoom in" is a button); clicking an
   application brings up the yellow card with a rise-and-stagger animation and a glowing leader
   line to the pin; the map only pans if the pin would be hidden. Postcode search still flies to
   zoom 13 because that is the point of a postcode search.
-- Animations: page entrance once on load, markers pop in, arcs draw in with one travelling pulse,
-  card in/out. All off under reduced motion; nothing loops.
+- Animations: page entrance once on load; markers pop in and shrink out as groups split and
+  merge; blobs drift (the only loop: pause button, off under reduced motion); a ripple on the
+  clicked group; the chosen pin bounces; the count rolls to its new number; the list settles in
+  when its contents change; the searched area draws in; card in/out with its leader line. All
+  off under reduced motion.
 - Gotchas: never animate `transform` on a MapLibre marker element (it positions markers with
   transform; animate its children); markers are re-read from the source on `idle` as well as
   `moveend`, because the last `sourcedata` event can arrive before the source reports loaded.
+- `privacy.html` now says postcode and place searches go to Postcodes.io and Nominatim.
 - `share.jpg` retaken from the dark design.
 
 ## Frontend pass (9 December 2026, commit 6ff9c78)
@@ -87,7 +102,8 @@ screen, no street addresses) that don't fit a map tool. Node 22 for those script
 - New Welsh strings from the map redesign: Dangos, Trefnu yn ôl, Pob cyngor, Mwyaf diweddar,
   Cau gyntaf, Agosaf, the type names (Llawn, Amlinellol, Amodau, Treftadaeth, Diwygiad, Coed,
   Hysbyseb, Telathrebu), "N diwrnod ar ôl", "yn y grŵp hwn", Chwyddo i mewn, Dangos y cyfan,
-  and the legend note about rings.
+  Math, Pob math, Enwau lleoedd, Oedi'r symud, Chwarae'r symud, Agosaf at, Clirio, Heb ganfod y
+  lle, Chwilio am, the new search hint, the legend note, and the new privacy sentence.
 - `share.jpg` is a one-off screenshot; retake it if the design changes.
 - This Mac has no git (Xcode command line tools not installed); the 6ff9c78 changes were
   uploaded through GitHub's web upload page.
