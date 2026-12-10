@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="style.css"></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><a class="mark" href="./" id="back-wrap"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><rect x="12" y="10" width="2.5" height="18" rx="1" fill="#9fb0ba"/><rect x="2" y="1" width="22" height="15" rx="2" fill="#ffd43b"/><rect x="6" y="5" width="14" height="2" rx="1" fill="#1d1a05"/><rect x="6" y="9" width="9" height="2" rx="1" fill="#1d1a05"/></svg><span id="back">Wales planning tracker</span></a><nav><button id="lang" class="lang" type="button">Cymraeg</button></nav></header>
+<header class="bar"><a class="mark" href="./" id="back-wrap"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#31594f"/><path d="M14 17.6h4L16.6 29a.6.6 0 0 1-1.2 0z" fill="#d7e3df"/><ellipse cx="16" cy="29.2" rx="4.6" ry="1.5" fill="none" stroke="#ffd43b" stroke-width="1.2"/><rect x="4.5" y="3.2" width="23" height="15.2" rx="2.6" fill="#ffd43b"/><rect x="8.5" y="7.3" width="15" height="2.4" rx="1.2" fill="#1d1a05"/><rect x="8.5" y="11.7" width="9.5" height="2.4" rx="1.2" fill="#1d1a05"/></svg><span id="back">Planning Map Cymru</span></a><nav><button id="lang" class="lang" type="button">Cymraeg</button></nav></header>
 <main class="page" id="main">
 
 <div lang="en">
@@ -165,7 +165,7 @@ let lang=new URLSearchParams(location.search).get("lang")==="cy"?"cy":"en";
 const set=()=>{document.documentElement.lang=lang;
  for(const d of document.querySelectorAll("main>[lang]"))d.hidden=d.lang!==lang;
  document.getElementById("lang").textContent=lang==="en"?"Cymraeg":"English";
- document.getElementById("back").textContent=lang==="en"?"Wales planning tracker":"Traciwr cynllunio Cymru";
+ document.getElementById("back").textContent=lang==="en"?"Planning Map Cymru":"Map Cynllunio Cymru";
  document.getElementById("back-wrap").href="./?lang="+lang;
  document.title=lang==="en"?"How to comment on a planning application in Wales":"Sut i roi sylw ar gais cynllunio yng Nghymru";};
 document.getElementById("lang").onclick=()=>{lang=lang==="en"?"cy":"en";set();};
