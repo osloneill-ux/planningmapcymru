@@ -35,9 +35,11 @@ Stay within PlanIt's usage guidelines, never work around a block, store no perso
 ## Letter writer and Google sign-in
 
 `site/comment.html` drafts a comment letter with Workers AI (`worker/index.js`). People must
-sign in with Google first (`worker/auth.js`). Kept in the `planningmapcymru-usage` KV store:
-one record per person (Google account ID, email, first/last use, letters drafted; deleted 12
-months after last use) and daily counts. Limits: `DAILY_CAP` letters a day in total,
+sign in first, with Google (`worker/auth.js`) or a 6-digit email code (`worker/account.js`).
+Both use the same `__Host-pmc_session` cookie, and the same email address is the same person.
+Kept in the `planningmapcymru-usage` KV store: one record per person, `user:a<hash of email>`
+(email, how they signed in, first/last use, letters drafted, saved applications with their last
+seen status, email-updates choice; deleted 12 months after last use) and daily counts. Limits: `DAILY_CAP` letters a day in total,
 `USER_DAILY_CAP` per person, 3 a minute per internet address. See `site/privacy.html`.
 
 Setup (once):
@@ -47,3 +49,20 @@ Setup (once):
 2. Cloudflare dashboard > Workers & Pages > planningmapcymru > Settings > Variables and
    Secrets: add three secrets, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `SESSION_SECRET`
    (a long random string, e.g. from a password manager). Use type "Secret" so deploys keep them.
+3. Email codes: add a fourth secret, `RESEND_API_KEY`, from resend.com (an API key with sending
+   access for planninghelp.cymru). Without it the email option is hidden and only Google shows.
+
+## Saved applications and email updates
+
+- `site/account.js` and `site/account.css` add the Account button, the sign-in dialog, a bookmark
+  Save button on each card and list row, and a Saved view in the sidebar. Saves made before
+  signing in are kept in the browser (`pmc-saved`) and added to the account on sign-in.
+- `worker/account.js`: email-code sign-in (codes hashed, single use, 10 minutes, 5 tries; 5 code
+  emails per address and 20 per internet address an hour), the saved list (up to 200), the
+  account panel actions (sign out, delete) and the email updates.
+- Email updates are built but switched off. To turn them on: set `ALERTS` to `"true"` in
+  `wrangler.jsonc` and uncomment the `triggers` line there (Mondays at 08:00 UTC). The weekly job
+  reads `applications.geojson` and emails people who ticked the box when a saved application
+  changes status or is about to close. Every email has an unsubscribe link.
+- Tests: `node --experimental-detect-module --test test/` (KV and Resend are mocked; no emails
+  are sent).
