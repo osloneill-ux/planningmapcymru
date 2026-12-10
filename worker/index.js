@@ -7,6 +7,7 @@
 // Letter text is not stored. Names and addresses typed into the letter never reach this
 // Worker: the page adds them on the person's own device.
 import { handleAuth, currentUser, touchUser, accountId } from "./auth.js";
+import { handlePages } from "./pages.js";
 import { handleAccount, runAlerts } from "./account.js";
 
 const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
@@ -122,8 +123,10 @@ async function draft(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const pg = await handlePages(request, env, url, ctx);
+    if (pg) return pg;
     const acct = await handleAccount(request, env, url);
     if (acct) return acct;
     if (url.pathname.startsWith("/auth/")) return handleAuth(request, env);

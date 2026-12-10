@@ -1,6 +1,7 @@
 // Cloudflare Worker settings for the Wales planning tracker.
-// site/ is published as static files. worker/index.js runs only for /api/* (drafting)
-// and /auth/* (sign-in: Google, or a code by email); everything else is served straight from site/.
+// site/ is published as static files. worker/index.js runs only for /api/* (drafting, and
+// /api/app for the map), /auth/* (sign-in: Google, or a code by email), the application pages
+// /<council>/applications/* and the per-year sitemaps /sitemaps/*; everything else is served straight from site/.
 // planning.db and the Python scripts are outside site/, so they are never served.
 {
   "name": "planningmapcymru",
@@ -9,7 +10,63 @@
   "assets": {
     "directory": "./site",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/auth/*"]
+    // The Worker also draws the application pages (worker/pages.js): one pattern per council,
+    // because Cloudflare allows at most 100 patterns here.
+    "run_worker_first": [
+      "/api/*",
+      "/auth/*",
+      "/sitemaps/*",
+      "/blaenau-gwent/applications/*",
+      "/bridgend/applications/*",
+      "/caerphilly/applications/*",
+      "/cardiff/applications/*",
+      "/carmarthenshire/applications/*",
+      "/ceredigion/applications/*",
+      "/conwy/applications/*",
+      "/denbighshire/applications/*",
+      "/flintshire/applications/*",
+      "/gwynedd/applications/*",
+      "/isle-of-anglesey/applications/*",
+      "/merthyr-tydfil/applications/*",
+      "/monmouthshire/applications/*",
+      "/neath-port-talbot/applications/*",
+      "/newport/applications/*",
+      "/pembrokeshire/applications/*",
+      "/powys/applications/*",
+      "/rhondda-cynon-taf/applications/*",
+      "/swansea/applications/*",
+      "/torfaen/applications/*",
+      "/vale-of-glamorgan/applications/*",
+      "/wrexham/applications/*",
+      "/bannau-brycheiniog/applications/*",
+      "/eryri/applications/*",
+      "/pembrokeshire-coast/applications/*",
+      "/cy/blaenau-gwent/applications/*",
+      "/cy/bridgend/applications/*",
+      "/cy/caerphilly/applications/*",
+      "/cy/cardiff/applications/*",
+      "/cy/carmarthenshire/applications/*",
+      "/cy/ceredigion/applications/*",
+      "/cy/conwy/applications/*",
+      "/cy/denbighshire/applications/*",
+      "/cy/flintshire/applications/*",
+      "/cy/gwynedd/applications/*",
+      "/cy/isle-of-anglesey/applications/*",
+      "/cy/merthyr-tydfil/applications/*",
+      "/cy/monmouthshire/applications/*",
+      "/cy/neath-port-talbot/applications/*",
+      "/cy/newport/applications/*",
+      "/cy/pembrokeshire/applications/*",
+      "/cy/powys/applications/*",
+      "/cy/rhondda-cynon-taf/applications/*",
+      "/cy/swansea/applications/*",
+      "/cy/torfaen/applications/*",
+      "/cy/vale-of-glamorgan/applications/*",
+      "/cy/wrexham/applications/*",
+      "/cy/bannau-brycheiniog/applications/*",
+      "/cy/eryri/applications/*",
+      "/cy/pembrokeshire-coast/applications/*"
+    ]
   },
   // Workers AI, used to draft letters.
   "ai": { "binding": "AI" },

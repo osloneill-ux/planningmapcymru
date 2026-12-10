@@ -1,15 +1,32 @@
 name: Nightly PlanIt update
 
+# Every night: bring every Welsh council up to date (always first), then use the requests left over
+# to collect older applications, one month at a time for the whole of Wales, newest month first.
+# PlanIt's rules are kept by planit_update.py: 60 s between requests, at most 250 a night, only
+# between 18:00 and 06:00 UK time, and it stops at once if PlanIt refuses (403).
+#
+# Switches (GitHub: Settings > Secrets and variables > Actions > Variables):
+#   BACKFILL       "on" (the default) or "off" to stop collecting older applications
+#   BACKFILL_FROM  how far back to go, e.g. 2015-01-01 (the default) or 1999-01-01 for everything
+#
+# The database (planning.db) is too big to keep in the repository once all of Wales is in it, so it
+# is kept as a file on the "data" release (Releases > data > planning.db.gz) and replaced each night.
+
 on:
   schedule:
-    # 19:07 UTC = 19:07 GMT / 20:07 BST. A full 250-request night (~4h10m at 60 s
+    # 19:07 UTC = 19:07 GMT / 20:07 BST. A full 250-request night (~4h15m at 60 s
     # apart) still finishes before midnight, well inside PlanIt's 18:00-06:00 window.
-    # The script also stops itself if it ever reaches 06:00 UK time.
+    # The script also stops itself 30 minutes before 06:00 UK time.
     - cron: "7 19 * * *"
   workflow_dispatch:
     inputs:
+      backfill:
+        description: "Collect older applications tonight? (default: the BACKFILL variable, or on)"
+        type: choice
+        options: ["default", "on", "off"]
+        default: "default"
       args:
-        description: "Optional arguments, e.g. --auth Ceredigion,Powys --days 30  (or --areas)"
+        description: "Advanced, optional: other arguments for planit_update.py instead of the nightly run, e.g. --areas"
         required: false
         default: ""
 
@@ -24,6 +41,8 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 330
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -31,26 +50,58 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - name: Get the database
+        run: |
+          if gh release download data --pattern planning.db.gz --clobber; then
+            gunzip -f planning.db.gz
+            echo "Database from the data release."
+          else
+            # First run after the database left the repository: take the last copy from its history.
+            git fetch --unshallow --quiet || true
+            c=$(git rev-list -n 1 HEAD -- planning.db)
+            if [ -n "$c" ] && git show "$c:planning.db" > planning.db 2>/dev/null && [ -s planning.db ]; then
+              echo "Database from the repository at $c."
+            elif [ -n "$c" ] && git show "$c^:planning.db" > planning.db 2>/dev/null && [ -s planning.db ]; then
+              echo "Database from the repository just before $c."
+            else
+              echo "::error::No database found (no data release and none in the history). Stopping so nothing is overwritten."
+              exit 1
+            fi
+          fi
+          touch .db-ok
+          ls -l planning.db
       - name: Collect from PlanIt
         env:
           ARGS: ${{ inputs.args }}
+          BACKFILL_IN: ${{ inputs.backfill }}
+          BACKFILL_VAR: ${{ vars.BACKFILL }}
+          BACKFILL_FROM: ${{ vars.BACKFILL_FROM }}
           PLANIT_CONTACT: ${{ vars.PLANIT_CONTACT || secrets.PLANIT_CONTACT }}   # GitHub: Settings > Secrets and variables > Actions (variable or secret)
-        # Nightly pilot: Powys and Ceredigion only. Widen to all of Wales (a comma-separated
-        # list of PlanIt area names) once the pilot is confirmed.
-        run: python -u planit_update.py ${ARGS:---auth Powys,Ceredigion}
+        run: |
+          b="$BACKFILL_IN"; [ -z "$b" ] || [ "$b" = "default" ] && b="${BACKFILL_VAR:-on}"
+          b=$(echo "$b" | tr 'A-Z' 'a-z'); [ "$b" = "off" ] || b=on
+          if [ -n "$ARGS" ]; then python -u planit_update.py $ARGS
+          # 290 minutes leaves time to build the pages and save inside the 330-minute job limit.
+          else python -u planit_update.py --nightly --backfill "$b" --max-minutes 290; fi
       - name: Export GeoJSON for the map
-        if: always() && hashFiles('planning.db') != ''
+        if: always() && hashFiles('.db-ok') != ''
         run: cd site && python ../export_geojson.py --db ../planning.db --days 365
-      - name: Build council and town pages and the sitemap
-        if: always() && hashFiles('site/applications.geojson') != ''
+      - name: Build council, town and application data, and the sitemap
+        if: always() && hashFiles('.db-ok') != ''
         run: python build_pages.py
-      - name: Save data to the repository
-        if: always()
+      - name: Save the database to the data release
+        if: always() && hashFiles('.db-ok') != ''
+        run: |
+          gh release view data >/dev/null 2>&1 || gh release create data --title "Data" --notes "planning.db for the nightly PlanIt update. Replaced every night; not a software release." --latest=false
+          gzip -c planning.db > planning.db.gz
+          gh release upload data planning.db.gz --clobber
+          ls -l planning.db planning.db.gz
+      - name: Save the map data and pages to the repository
+        if: always() && hashFiles('.db-ok') != ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in planning.db site/data.js site/applications.geojson; do [ -e "$f" ] && git add "$f"; done
-          # Pages written by build_pages.py (-A also records pages it removed, e.g. a town that dropped below 5).
+          # Pages and data written by build_pages.py (-A also records files it removed).
           git add -A site/
           git diff --cached --quiet || git commit -m "PlanIt update $(date -u +%F)"
           # Pick up any code pushed while this job was running, then push.

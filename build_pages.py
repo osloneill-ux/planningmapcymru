@@ -1,91 +1,67 @@
-"""Build the crawlable council and town pages, the councils index and sitemap.xml.
+"""Build the crawlable pages, the data files behind the application pages, and the sitemaps.
 
-Reads site/applications.geojson (written by export_geojson.py) and writes plain HTML into site/:
+Reads planning.db (written by planit_update.py) and writes into site/:
 
-  site/councils.html            Wales index: every council, pilot ones linked, others "coming later"
-  site/<council>.html           one page per pilot council (noindex while it has no applications)
-  site/<council>/<town>.html    one page per town or community with at least MIN_TOWN applications
-  site/cy/...                   the same pages in Welsh
-  site/sitemap.xml              every indexable page, with hreflang pairs and lastmod
+  site/councils.html                   Wales index: every council and national park
+  site/<council>.html                  one page per planning authority (noindex while it has no applications)
+  site/<council>/<town>.html           one page per town or community with at least MIN_TOWN applications
+                                       in the last 12 months
+  site/cy/...                          the same pages in Welsh
+  site/data/apps/<council>/<YYYY-MM>.json   every application, one file per council per month (per quarter before 2015)
+  site/data/idx/<council>/<n>.json     which month's file each application's page address is in
+  site/data/years/<council>/<year>.json     a short list of each year's applications (for the year pages)
+  site/data/meta/<council>.json        council facts for the Worker (town pages, years, staleness)
+  site/data/tpl.json                   page header, footer and words, so Worker pages match these pages
+  site/sitemap.xml                     the sitemap, or (above SITEMAP_SPLIT addresses) a sitemap index
+  site/sitemaps/*.xml                  the parts of the index: general pages, then one per council per year
+
+There is one page per application, in English and Welsh, at
+/<council>/applications/<reference> and /cy/<council>/applications/<reference>, and pages listing a
+year's applications at /<council>/applications/<year> (and /<year>/<town>). Those are drawn by the
+Worker (worker/pages.js) from the data files above, not written here as separate files: Wales has
+hundreds of thousands of applications, and Cloudflare allows 20,000 files per site on the free plan.
 
 Runs nightly after the export (see .github/workflows/planit.yml). Plain Python, no libraries.
-Every generated file carries <meta name="generator" content="build_pages.py">; the script deletes
+Every generated HTML file carries <meta name="generator" content="build_pages.py">; the script deletes
 old generated files first, so a town that drops below the threshold loses its page.
 
 It links to the council's own page for each application and never copies documents. Comment
 closing dates keep the "estimated, check with the council" note, as on the map.
 
-Run it by hand with:  python build_pages.py
+Run it by hand with:  python build_pages.py            (or --db path/to/planning.db --site path/to/site)
 """
 
+import argparse
 import html
 import json
 import re
+import shutil
+import sqlite3
 import subprocess
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import quote
+
+import wales
+from export_geojson import props as map_props
 
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "site"
 BASE = "https://map.planninghelp.cymru"
 GEN = '<meta name="generator" content="build_pages.py">'
-MIN_TOWN = 5        # a town or community gets its own page from this many applications
+MIN_TOWN = 5        # a town or community gets its own page from this many applications in 12 months
 RECENT = 20         # latest applications listed on a council page (besides those open for comment)
+TOWN_MAX = 60       # most applications listed on a town page; the rest are on the year pages
+SITEMAP_SPLIT = 40000   # above this many addresses, sitemap.xml becomes an index of smaller sitemaps
+SHARD_TARGET = 800  # about this many entries per page-address index file
+DESC_YEAR = 120     # characters of description kept in the year lists
 
-# Every planning authority in Wales: 22 councils and 3 national park authorities.
-# slug, English name, Welsh name, English official name, Welsh official name, "in" phrase in Welsh.
-COUNCILS = [
-    ("blaenau-gwent", "Blaenau Gwent", "Blaenau Gwent"),
-    ("bridgend", "Bridgend", "Pen-y-bont ar Ogwr"),
-    ("caerphilly", "Caerphilly", "Caerffili"),
-    ("cardiff", "Cardiff", "Caerdydd"),
-    ("carmarthenshire", "Carmarthenshire", "Sir Gaerfyrddin"),
-    ("ceredigion", "Ceredigion", "Ceredigion"),
-    ("conwy", "Conwy", "Conwy"),
-    ("denbighshire", "Denbighshire", "Sir Ddinbych"),
-    ("flintshire", "Flintshire", "Sir y Fflint"),
-    ("gwynedd", "Gwynedd", "Gwynedd"),
-    ("isle-of-anglesey", "Isle of Anglesey", "Ynys Môn"),
-    ("merthyr-tydfil", "Merthyr Tydfil", "Merthyr Tudful"),
-    ("monmouthshire", "Monmouthshire", "Sir Fynwy"),
-    ("neath-port-talbot", "Neath Port Talbot", "Castell-nedd Port Talbot"),
-    ("newport", "Newport", "Casnewydd"),
-    ("pembrokeshire", "Pembrokeshire", "Sir Benfro"),
-    ("powys", "Powys", "Powys"),
-    ("rhondda-cynon-taf", "Rhondda Cynon Taf", "Rhondda Cynon Taf"),
-    ("swansea", "Swansea", "Abertawe"),
-    ("torfaen", "Torfaen", "Torfaen"),
-    ("vale-of-glamorgan", "Vale of Glamorgan", "Bro Morgannwg"),
-    ("wrexham", "Wrexham", "Wrecsam"),
-]
-PARKS = [
-    ("Bannau Brycheiniog National Park", "Parc Cenedlaethol Bannau Brycheiniog"),
-    ("Eryri National Park", "Parc Cenedlaethol Eryri"),
-    ("Pembrokeshire Coast National Park", "Parc Cenedlaethol Arfordir Penfro"),
-]
-# The pilot: PlanIt area name -> details for its page. Add a council here when the nightly run widens.
-PILOT = {
-    "Powys": {
-        "slug": "powys",
-        "official": ("Powys County Council", "Cyngor Sir Powys"),
-        "soft_cy": "Gyngor Sir Powys",   # after i, o, gan (soft mutation)
-        "in_cy": "ym Mhowys",
-        "box": (51.74, -3.95, 52.92, -2.95),
-        "note": ("Parts of Powys inside Bannau Brycheiniog National Park are decided by the national park "
-                 "authority, so they are not on this map yet.",
-                 "Mae rhannau o Bowys o fewn Parc Cenedlaethol Bannau Brycheiniog yn cael eu penderfynu gan "
-                 "awdurdod y parc cenedlaethol, felly nid ydynt ar y map hwn eto."),
-    },
-    "Ceredigion": {
-        "slug": "ceredigion",
-        "official": ("Ceredigion County Council", "Cyngor Sir Ceredigion"),
-        "soft_cy": "Gyngor Sir Ceredigion",
-        "in_cy": "yng Ngheredigion",
-        "box": (51.95, -4.72, 52.57, -3.65),
-        "note": ("", ""),
-    },
-}
+STATES = ["Undecided", "Permitted", "Rejected", "Withdrawn", "Other"]
+MIS = ["Ionawr", "Chwefror", "Mawrth", "Ebrill", "Mai", "Mehefin", "Gorffennaf", "Awst", "Medi",
+       "Hydref", "Tachwedd", "Rhagfyr"]
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+          "October", "November", "December"]
+
 # Welsh names for some towns and communities (PlanIt gives the English name). Shown alongside it.
 TOWN_CY = {
     "Welshpool": "Y Trallwng", "Newtown and Llanllwchaiarn": "Y Drenewydd a Llanllwchaearn",
@@ -95,29 +71,27 @@ TOWN_CY = {
     "Crickhowell": "Crucywel", "Montgomery": "Trefaldwyn",
 }
 
-STATES = ["Undecided", "Permitted", "Rejected", "Withdrawn", "Other"]
-MIS = ["Ionawr", "Chwefror", "Mawrth", "Ebrill", "Mai", "Mehefin", "Gorffennaf", "Awst", "Medi",
-       "Hydref", "Tachwedd", "Rhagfyr"]
-MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
-          "October", "November", "December"]
-
-# Every string on the generated pages, in both languages.
+# Every string on the generated pages and the Worker's application pages, in both languages.
 T = {
     "en": {
         "brand": "Planning Map Cymru", "other": "Cymraeg", "skip": "Skip to content",
-        "home": "Map", "councils": "Councils",
+        "home": "Map", "councils": "Councils", "crumbs": "Breadcrumb",
         "st": {"Undecided": "Undecided", "Permitted": "Approved", "Rejected": "Refused",
                "Withdrawn": "Withdrawn", "Other": "Other"},
         "types": {"Full": "Full", "Outline": "Outline", "Conditions": "Conditions", "Heritage": "Heritage",
                   "Amendment": "Amendment", "Trees": "Trees", "Advertising": "Advert", "Telecoms": "Telecoms",
                   "Other": "Other"},
         "open": "Open for comment", "ref": "Reference", "recv": "Received", "close": "Comments close",
+        "closed": "Comments closed", "decided": "Decided", "status": "Status", "council": "Council",
+        "where": "Address", "town": "Town or community",
         "est": "Estimated. Check with the council.", "type": "Type",
-        "view": "View on council website", "onmap": "Show on the map",
+        "view": "View on council website", "onmap": "Show on the map", "page": "Page for this application",
+        "docs": "Read the documents and comment on the council's website",
         "openh": "Open for comment now", "noopen": "None are open for comment at the moment.",
         "recent": "Latest applications", "others": "Other applications in the last 12 months",
         "townsh": "Towns and communities", "counts": "In the last 12 months",
         "total": "applications", "updated": "Updated", "kicker": "Planning applications",
+        "kicker1": "Planning application",
         "how": "To read the plans and documents, or to comment, use the link to the council's website. "
                "You comment there, not on this site.",
         "credit": "Planning data from PlanIt, gathered from council registers. Pins and places can be "
@@ -126,22 +100,35 @@ T = {
         "privacy": "Privacy", "by": "A Planning Help project",
         "allc": "All councils in Wales",
         "more": "Places with fewer than {n} applications are on the map and the council page.",
+        "years": "Applications by year", "townyears": "All applications in {town} by year",
+        "yearsnote": "Older applications that have been decided are listed by year, not on this page.",
+        "nearby": "Other applications nearby", "intown": "Other applications in {town}",
+        "noloc": "This application has no map location in PlanIt, so it is not on the map.",
+        "yearh": "Planning applications in {place}, {year}", "page_n": "Page {n} of {of}",
+        "prev": "Newer", "next": "Older", "none": "No applications found.",
+        "staleh": "PlanIt has had no new applications from {council} since {date}, so recent ones may be missing.",
+        "notfound": "Application not found", "notfoundp": "We could not find that application. It may have moved, or the address may be mistyped.",
+        "oldnote": "Older application: it is not in the map's list, but you can see where it is.",
     },
     "cy": {
         "brand": "Map Cynllunio Cymru", "other": "English", "skip": "Neidio i'r cynnwys",
-        "home": "Map", "councils": "Cynghorau",
+        "home": "Map", "councils": "Cynghorau", "crumbs": "Briwsion bara",
         "st": {"Undecided": "Heb benderfynu", "Permitted": "Cymeradwywyd", "Rejected": "Gwrthodwyd",
                "Withdrawn": "Tynnwyd yn ôl", "Other": "Arall"},
         "types": {"Full": "Llawn", "Outline": "Amlinellol", "Conditions": "Amodau", "Heritage": "Treftadaeth",
                   "Amendment": "Diwygiad", "Trees": "Coed", "Advertising": "Hysbyseb", "Telecoms": "Telathrebu",
                   "Other": "Arall"},
         "open": "Ar agor am sylwadau", "ref": "Cyfeirnod", "recv": "Derbyniwyd", "close": "Sylwadau'n cau",
+        "closed": "Daeth y cyfnod sylwadau i ben", "decided": "Penderfynwyd", "status": "Statws", "council": "Cyngor",
+        "where": "Cyfeiriad", "town": "Tref neu gymuned",
         "est": "Amcangyfrif. Gwiriwch gyda'r cyngor.", "type": "Math",
-        "view": "Gweld ar wefan y cyngor", "onmap": "Dangos ar y map",
+        "view": "Gweld ar wefan y cyngor", "onmap": "Dangos ar y map", "page": "Tudalen y cais hwn",
+        "docs": "Darllen y dogfennau a rhoi sylw ar wefan y cyngor",
         "openh": "Ar agor am sylwadau nawr", "noopen": "Nid oes yr un ar agor am sylwadau ar hyn o bryd.",
         "recent": "Y ceisiadau diweddaraf", "others": "Ceisiadau eraill yn y 12 mis diwethaf",
         "townsh": "Trefi a chymunedau", "counts": "Yn y 12 mis diwethaf",
         "total": "cais", "updated": "Diweddarwyd", "kicker": "Ceisiadau cynllunio",
+        "kicker1": "Cais cynllunio",
         "how": "I ddarllen y cynlluniau a'r dogfennau, neu i roi sylw, dilynwch y ddolen i wefan y cyngor. "
                "Yno rydych chi'n rhoi sylw, nid ar y wefan hon.",
         "credit": "Data cynllunio gan PlanIt, wedi'i gasglu o gofrestrau cynghorau. Gall pinnau a lleoedd "
@@ -150,6 +137,15 @@ T = {
         "privacy": "Preifatrwydd", "by": "Un o brosiectau Planning Help",
         "allc": "Pob cyngor yng Nghymru",
         "more": "Mae lleoedd â llai na {n} cais ar y map ac ar dudalen y cyngor.",
+        "years": "Ceisiadau fesul blwyddyn", "townyears": "Pob cais yn ardal {town} fesul blwyddyn",
+        "yearsnote": "Mae ceisiadau hŷn sydd wedi'u penderfynu wedi'u rhestru fesul blwyddyn, nid ar y dudalen hon.",
+        "nearby": "Ceisiadau eraill gerllaw", "intown": "Ceisiadau eraill yn ardal {town}",
+        "noloc": "Nid oes gan y cais hwn leoliad map yn PlanIt, felly nid yw ar y map.",
+        "yearh": "Ceisiadau cynllunio {place}, {year}", "page_n": "Tudalen {n} o {of}",
+        "prev": "Mwy diweddar", "next": "Hŷn", "none": "Heb ganfod ceisiadau.",
+        "staleh": "Nid yw PlanIt wedi cael ceisiadau newydd gan {council} ers {date}, felly efallai fod rhai diweddar ar goll.",
+        "notfound": "Heb ganfod y cais", "notfoundp": "Ni allem ddod o hyd i'r cais hwnnw. Efallai ei fod wedi symud, neu fod camgymeriad yn y cyfeiriad.",
+        "oldnote": "Cais hŷn: nid yw yn rhestr y map, ond gallwch weld ble mae.",
     },
 }
 
@@ -160,11 +156,7 @@ LOGO = ('<svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rec
         'fill="#1d1a05"/><rect x="8.5" y="11.7" width="9.5" height="2.4" rx="1.2" fill="#1d1a05"/></svg>')
 
 e = lambda s: html.escape(str(s or ""), quote=True)
-
-
-def slugify(s):
-    s = s.lower().replace("&", " and ").replace("'", "").replace("’", "")
-    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+slugify = wales.slugify
 
 
 def fmt_day(d, lang):
@@ -193,16 +185,30 @@ def n_apps(n, lang):
     return f"{n} application" if n == 1 else f"{n} applications"
 
 
+def name_of(a, lang):
+    return a["cy"] if lang == "cy" else a["en"]
+
+
+def fnv(s):
+    """32-bit FNV-1a hash of a string's UTF-8 bytes. worker/pages.js has the same function."""
+    h = 0x811C9DC5
+    for b in s.encode("utf-8"):
+        h = ((h ^ b) * 0x01000193) & 0xFFFFFFFF
+    return h
+
+
 # ---- page parts ----
 
 def head(lang, key, title, desc, ld, noindex=False):
+    """The top of every page. With ld=None, the Worker fills %%KEY%%, %%TITLE%%, %%DESC%% and %%LD%%."""
     alt = "en" if lang == "cy" else "cy"
     links = "" if noindex else (
         f'<link rel="canonical" href="{BASE}{path_for(key, lang)}">\n'
         f'<link rel="alternate" hreflang="en" href="{BASE}{path_for(key, "en")}">\n'
         f'<link rel="alternate" hreflang="cy" href="{BASE}{path_for(key, "cy")}">\n'
         f'<link rel="alternate" hreflang="x-default" href="{BASE}{path_for(key, "en")}">\n')
-    robots = '<meta name="robots" content="noindex,follow">\n' if noindex else ""
+    robots = '<meta name="robots" content="noindex,follow">\n' if noindex else "%%ROBOTS%%" if ld is None else ""
+    ldtxt = "%%LD%%" if ld is None else json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
@@ -216,7 +222,7 @@ def head(lang, key, title, desc, ld, noindex=False):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>
+<script type="application/ld+json">{ldtxt}</script>
 </head><body>
 <a class="skip" href="#main">{e(T[lang]["skip"])}</a>
 <header class="bar"><a class="mark" href="/{'?lang=cy' if lang == 'cy' else ''}">{LOGO}<span>{e(T[lang]["brand"])}</span></a><nav><a class="lang" href="{path_for(key, alt)}" lang="{alt}" hreflang="{alt}">{e(T[lang]["other"])}</a></nav></header>
@@ -236,11 +242,11 @@ def foot(lang):
 
 def crumbs(lang, trail):
     """trail: list of (name, path) after the home page."""
-    items = [("Planning Map Cymru" if lang == "en" else "Map Cynllunio Cymru", "/" + ("?lang=cy" if lang == "cy" else ""))] + trail
+    items = [(T[lang]["brand"], "/" + ("?lang=cy" if lang == "cy" else ""))] + trail
     nav = " › ".join(f'<a href="{e(p)}">{e(n)}</a>' for n, p in items[:-1]) + f' › <span aria-current="page">{e(items[-1][0])}</span>'
     ld = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + p} for i, (n, p) in enumerate(items)]}
-    return f'<nav class="crumbs muted" aria-label="{"Breadcrumb" if lang == "en" else "Briwsion bara"}">{nav}</nav>\n', ld
+    return f'<nav class="crumbs muted" aria-label="{T[lang]["crumbs"]}">{nav}</nav>\n', ld
 
 
 ORG = {"@type": "Organization", "@id": "https://planninghelp.cymru/#organization", "name": "Planning Help",
@@ -252,13 +258,20 @@ def graph(*nodes):
     return {"@context": "https://schema.org", "@graph": [ORG, *nodes]}
 
 
+def bbox(feats):
+    pts = [f["geometry"]["coordinates"] for f in feats if f.get("geometry")]
+    if not pts:
+        return (51.3, -5.4, 53.5, -2.6)
+    return (min(p[1] for p in pts), min(p[0] for p in pts), max(p[1] for p in pts), max(p[0] for p in pts))
+
+
 def dataset(lang, name, desc, url, feats, place, box, updated):
     starts = sorted(f["properties"]["start"] for f in feats if f["properties"].get("start"))
     d = {"@type": "Dataset", "name": name, "description": desc, "url": url, "inLanguage": lang,
          "isAccessibleForFree": True, "publisher": {"@id": ORG["@id"]},
          "creditText": T[lang]["credit"].split(".")[0] + ".", "isBasedOn": "https://www.planit.org.uk/",
          "spatialCoverage": {"@type": "Place", "name": place,
-                             "geo": {"@type": "GeoShape", "box": " ".join(str(x) for x in box)}},
+                             "geo": {"@type": "GeoShape", "box": " ".join(str(round(x, 4)) for x in box)}},
          "dateModified": updated}
     if starts:
         d["temporalCoverage"] = f"{starts[0]}/{starts[-1]}"
@@ -289,11 +302,16 @@ def app_item(lang, f):
     tags = (f'<span class="tag notice">{e(t["open"])}</span> ' if p["open"] else "") + \
            f'<span class="tag st-{p["state"]}">{e(t["st"][p["state"]])}</span>'
     acts = []
+    if p.get("page"):
+        acts.append(f'<a href="{path_for(p["page"], lang)}">{e(t["page"])}</a>')
     if re.match(r"^https?://", p.get("url") or "", re.I):
         acts.append(f'<a href="{e(p["url"])}" rel="noopener" target="_blank">{e(t["view"])}</a>')
     if f.get("geometry"):
         acts.append(f'<a href="/?app={quote(p["name"], safe="")}{q}">{e(t["onmap"])}</a>')
-    return (f'<li class="app"><h3>{e(p["desc"] or p["ref"])}</h3>\n<p class="where">{e(where)}</p>'
+    title = e(p["desc"] or p["ref"])
+    if p.get("page"):
+        title = f'<a href="{path_for(p["page"], lang)}">{title}</a>'
+    return (f'<li class="app"><h3>{title}</h3>\n<p class="where">{e(where)}</p>'
             f'<p class="tags">{tags}</p>\n<dl>{"".join(rows)}</dl>\n<p class="acts">{" · ".join(acts)}</p></li>\n')
 
 
@@ -315,50 +333,71 @@ def updated_line(lang, run):
     return f'<!--upd--><p class="muted">{e(T[lang]["updated"])} {e(when)}</p><!--/upd-->\n'
 
 
+def stale_note(lang, a, info):
+    if not info.get("stale"):
+        return ""
+    when = fmt_day(info.get("max_date") or "", lang)
+    council = a["official_en"] if lang == "en" else a["official_cy"]
+    return f'<p class="callout">{e(T[lang]["staleh"].format(council=council, date=when))}</p>\n'
+
+
+def years_block(lang, slug, years, town=None, town_slug=None):
+    """Links to the Worker's year pages: /<council>/applications/<year>[/<town>]."""
+    if not years:
+        return ""
+    t = T[lang]
+    h = t["townyears"].format(town=town) if town else t["years"]
+    items = "".join(
+        f'<li><a href="{path_for(f"{slug}/applications/{y}" + (f"/{town_slug}" if town_slug else ""), lang)}">{y}</a> '
+        f'<span class="muted">{e(n_apps(n, lang))}</span></li>' for y, n in sorted(years.items(), reverse=True))
+    return f'<h2 id="years">{e(h)}</h2>\n<ul class="years">{items}</ul>\n'
+
+
 # ---- pages ----
 
-def council_page(lang, auth, info, feats, towns, run, updated):
-    t, key = T[lang], info["slug"]
-    name_en, name_cy = info["official"]
-    off = name_cy if lang == "cy" else name_en
+def council_page(lang, a, info, feats, towns, years, run, updated):
+    t, key, auth = T[lang], a["slug"], name_of(a, lang)
     n, n_open = len(feats), sum(1 for f in feats if f["properties"]["open"])
     if lang == "en":
-        title = f"Planning applications in {auth}, Wales | Planning Map Cymru"
-        h1 = f"Planning applications in {auth}"
-        desc = (f"{n_apps(n, lang)} made to {name_en} in the last 12 months, {n_open} open for comment now. "
+        title = f"Planning applications in {a['en']}, Wales | Planning Map Cymru"
+        h1 = f"Planning applications in {a['en']}"
+        desc = (f"{n_apps(n, lang)} made to {a['official_en']} in the last 12 months, {n_open} open for comment now. "
                 f"See them on a map of Wales and comment on the council's website.") if n else (
-                f"Planning applications in {auth}, Wales, on Planning Map Cymru. No applications are listed yet.")
-        intro = (f"Planning applications made to {name_en} in the last 12 months, by status, with the ones "
+                f"Planning applications in {a['en']}, Wales, on Planning Map Cymru. No applications are listed yet.")
+        intro = (f"Planning applications made to {a['official_en']} in the last 12 months, by status, with the ones "
                  f"open for comment first. {t['how']}")
     else:
-        title = f"Ceisiadau cynllunio {info['in_cy']}, Cymru | Map Cynllunio Cymru"
-        h1 = f"Ceisiadau cynllunio {info['in_cy']}"
-        desc = (f"{n_apps(n, lang)} i {info['soft_cy']} yn y 12 mis diwethaf, {n_open} ar agor am sylwadau nawr. "
+        title = f"Ceisiadau cynllunio {a['in_cy']}, Cymru | Map Cynllunio Cymru"
+        h1 = f"Ceisiadau cynllunio {a['in_cy']}"
+        desc = (f"{n_apps(n, lang)} i {a['soft_cy']} yn y 12 mis diwethaf, {n_open} ar agor am sylwadau nawr. "
                 f"Gwelwch nhw ar fap o Gymru a rhowch sylw ar wefan y cyngor.") if n else (
-                f"Ceisiadau cynllunio {info['in_cy']}, Cymru, ar Fap Cynllunio Cymru. Nid oes ceisiadau wedi'u rhestru eto.")
-        intro = (f"Ceisiadau cynllunio i {info['soft_cy']} yn y 12 mis diwethaf, fesul statws, gyda'r rhai sydd ar agor "
+                f"Ceisiadau cynllunio {a['in_cy']}, Cymru, ar Fap Cynllunio Cymru. Nid oes ceisiadau wedi'u rhestru eto.")
+        intro = (f"Ceisiadau cynllunio i {a['soft_cy']} yn y 12 mis diwethaf, fesul statws, gyda'r rhai sydd ar agor "
                  f"am sylwadau yn gyntaf. {t['how']}")
+    off = a["official_cy"] if lang == "cy" else a["official_en"]
     url = BASE + path_for(key, lang)
     nav, bc = crumbs(lang, [(t["councils"], path_for("councils", lang)), (auth, path_for(key, lang))])
     nodes = [{"@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc,
               "inLanguage": lang, "isPartOf": SITE_REF, "publisher": {"@id": ORG["@id"]}, "breadcrumb": bc}]
+    indexable = bool(n or years)
     if n:
-        dname = (f"Planning applications in {auth}, Wales (last 12 months)" if lang == "en"
-                 else f"Ceisiadau cynllunio {info['in_cy']}, Cymru (12 mis diwethaf)")
+        dname = (f"Planning applications in {a['en']}, Wales (last 12 months)" if lang == "en"
+                 else f"Ceisiadau cynllunio {a['in_cy']}, Cymru (12 mis diwethaf)")
         nodes.append(dataset(lang, dname, desc, url, feats, f"{auth}, {'Wales' if lang == 'en' else 'Cymru'}",
-                             info["box"], updated))
-    out = [head(lang, key, title, desc, graph(*nodes), noindex=not n), nav,
-           f'<p class="kicker-line muted">{e(t["kicker"])} · {e(off)}</p>\n<h1>{e(h1)}</h1>\n']
+                             bbox(feats), updated))
+    out = [head(lang, key, title, desc, graph(*nodes), noindex=not indexable), nav,
+           f'<p class="kicker-line muted">{e(t["kicker"])} · {e(off)}</p>\n<h1>{e(h1)}</h1>\n', stale_note(lang, a, info)]
     if not n:
-        out.append(f'<p class="lede">{e("There are no applications from " + name_en + " on the map yet. PlanIt, where the data comes from, has had no new records from this council recently." if lang == "en" else "Nid oes ceisiadau gan " + info["soft_cy"] + " ar y map eto. Nid yw PlanIt, ffynhonnell y data, wedi cael cofnodion newydd gan y cyngor hwn yn ddiweddar.")}</p>\n')
+        out.append(f'<p class="lede">{e("There are no applications from the last 12 months from " + a["official_en"] + " on the map yet." if lang == "en" else "Nid oes ceisiadau o’r 12 mis diwethaf gan " + a["soft_cy"] + " ar y map eto.")}</p>\n')
+        out.append(years_block(lang, key, years))
         out.append(f'<p><a class="btn alt" href="{path_for("councils", lang)}">{e(t["allc"])}</a></p>\n')
         out.append(foot(lang))
-        return "".join(out)
+        return "".join(out), indexable
     out.append(f'<p class="lede">{e(intro)}</p>\n')
-    if info["note"][0]:
-        out.append(f'<p class="callout">{e(info["note"][1 if lang == "cy" else 0])}</p>\n')
+    if a["slug"] == "powys":
+        out.append(f'<p class="callout">{e(("Parts of Powys inside Bannau Brycheiniog National Park are decided by the national park authority, so they are on its page." if lang == "en" else "Mae rhannau o Bowys o fewn Parc Cenedlaethol Bannau Brycheiniog yn cael eu penderfynu gan awdurdod y parc cenedlaethol, felly maen nhw ar ei dudalen ef."))} <a href="{path_for("bannau-brycheiniog", lang)}">{e(name_of(wales.BY_SLUG["bannau-brycheiniog"], lang))}</a></p>\n')
     out.append(updated_line(lang, run))
-    out.append(f'<p><a class="btn" href="/?council={quote(auth)}{"&lang=cy" if lang == "cy" else ""}">{e(t["map"])}</a></p>\n')
+    out.append(f'<p><a class="btn" href="/?council={quote(a["planit"])}{"&lang=cy" if lang == "cy" else ""}">{e(t["map"])}</a></p>\n')
     out.append(counts_block(lang, feats))
     opn = by_closing([f for f in feats if f["properties"]["open"]])
     out.append(f'<h2 id="open">{e(t["openh"])} ({len(opn)})</h2>\n')
@@ -371,13 +410,14 @@ def council_page(lang, auth, info, feats, towns, run, updated):
         out.append(f'</ul>\n<p class="muted">{e(t["more"].format(n=MIN_TOWN))}</p>\n')
     rest = by_newest([f for f in feats if not f["properties"]["open"]])[:RECENT]
     out.append(f'<h2 id="recent">{e(t["recent"])}</h2>\n' + app_list(lang, rest))
+    out.append(years_block(lang, key, years))
     out.append(foot(lang))
-    return "".join(out)
+    return "".join(out), indexable
 
 
-def town_page(lang, auth, info, town, feats, run):
-    t = T[lang]
-    key = info["slug"] + "/" + slugify(town)
+def town_page(lang, a, town, feats, years, run):
+    t, auth = T[lang], name_of(a, lang)
+    key = a["slug"] + "/" + slugify(town)
     label = town_label(town, lang)
     n, n_open = len(feats), sum(1 for f in feats if f["properties"]["open"])
     if lang == "en":
@@ -393,7 +433,7 @@ def town_page(lang, auth, info, town, feats, run):
                 f"Dyddiadau, statws a dolenni i roi sylw ar wefan y cyngor.")
         intro = f"Ceisiadau cynllunio yn ardal {town}, {auth}, o'r 12 mis diwethaf, y mwyaf diweddar yn gyntaf. {t['how']}"
     url = BASE + path_for(key, lang)
-    nav, bc = crumbs(lang, [(t["councils"], path_for("councils", lang)), (auth, path_for(info["slug"], lang)),
+    nav, bc = crumbs(lang, [(t["councils"], path_for("councils", lang)), (auth, path_for(a["slug"], lang)),
                             (label, path_for(key, lang))])
     ld = graph({"@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc,
                 "inLanguage": lang, "isPartOf": SITE_REF, "publisher": {"@id": ORG["@id"]}, "breadcrumb": bc,
@@ -404,61 +444,99 @@ def town_page(lang, auth, info, town, feats, run):
     opn = by_closing([f for f in feats if f["properties"]["open"]])
     out.append(f'<h2 id="open">{e(t["openh"])} ({len(opn)})</h2>\n')
     out.append(app_list(lang, opn) if opn else f'<p>{e(t["noopen"])}</p>\n')
-    rest = by_newest([f for f in feats if not f["properties"]["open"]])
+    rest = by_newest([f for f in feats if not f["properties"]["open"]])[:max(0, TOWN_MAX - len(opn))]
     if rest:
         out.append(f'<h2 id="recent">{e(t["others"])}</h2>\n' + app_list(lang, rest))
-    out.append(f'<p><a href="{path_for(info["slug"], lang)}">{e(("All planning applications in " + auth) if lang == "en" else ("Pob cais cynllunio " + info["in_cy"]))}</a></p>\n')
+    out.append(years_block(lang, a["slug"], years, town=label, town_slug=slugify(town)))
+    out.append(f'<p class="muted">{e(t["yearsnote"])}</p>\n')
+    out.append(f'<p><a href="{path_for(a["slug"], lang)}">{e(("All planning applications in " + a["en"]) if lang == "en" else ("Pob cais cynllunio " + a["in_cy"]))}</a></p>\n')
     out.append(foot(lang))
     return "".join(out)
 
 
-def councils_page(lang, live, all_feats, run, updated):
+def councils_page(lang, live, all_feats, areas, run, updated):
     t = T[lang]
     if lang == "en":
         title = "Planning applications in Wales by council | Planning Map Cymru"
         h1 = "Planning applications in Wales by council"
-        desc = ("Find planning applications by council in Wales. Powys and Ceredigion are on the map now; "
-                "the other Welsh councils and national parks are coming later.")
-        intro = ("Planning Map Cymru shows planning applications on a map, in Welsh and English. It starts with "
-                 "a pilot in Powys and Ceredigion. The other councils and national park authorities in Wales are "
-                 "coming later.")
-        later, parks_h = "coming later", "National park authorities"
+        desc = ("Find planning applications by council in Wales: all 22 councils and the 3 national park "
+                "authorities, on a map and in lists, in Welsh and English.")
+        intro = ("Planning Map Cymru shows planning applications on a map, in Welsh and English, for every "
+                 "council and national park authority in Wales.")
+        parks_h = "National park authorities"
     else:
         title = "Ceisiadau cynllunio yng Nghymru fesul cyngor | Map Cynllunio Cymru"
         h1 = "Ceisiadau cynllunio yng Nghymru fesul cyngor"
-        desc = ("Dewch o hyd i geisiadau cynllunio fesul cyngor yng Nghymru. Mae Powys a Cheredigion ar y map nawr; "
-                "bydd cynghorau a pharciau cenedlaethol eraill Cymru yn dod yn nes ymlaen.")
-        intro = ("Mae Map Cynllunio Cymru yn dangos ceisiadau cynllunio ar fap, yn Gymraeg ac yn Saesneg. Mae'n "
-                 "dechrau gyda chynllun peilot ym Mhowys a Cheredigion. Bydd cynghorau ac awdurdodau parciau "
-                 "cenedlaethol eraill Cymru yn dod yn nes ymlaen.")
-        later, parks_h = "yn dod yn nes ymlaen", "Awdurdodau parciau cenedlaethol"
+        desc = ("Dewch o hyd i geisiadau cynllunio fesul cyngor yng Nghymru: pob un o'r 22 cyngor a'r 3 awdurdod "
+                "parc cenedlaethol, ar fap ac mewn rhestrau, yn Gymraeg ac yn Saesneg.")
+        intro = ("Mae Map Cynllunio Cymru yn dangos ceisiadau cynllunio ar fap, yn Gymraeg ac yn Saesneg, ar gyfer "
+                 "pob cyngor ac awdurdod parc cenedlaethol yng Nghymru.")
+        parks_h = "Awdurdodau parciau cenedlaethol"
     url = BASE + path_for("councils", lang)
     nav, bc = crumbs(lang, [(t["councils"], path_for("councils", lang))])
-    dname = ("Planning applications in Wales (pilot: Powys and Ceredigion, last 12 months)" if lang == "en"
-             else "Ceisiadau cynllunio yng Nghymru (peilot: Powys a Cheredigion, 12 mis diwethaf)")
-    ds = dataset(lang, dname, desc, url, all_feats, "Wales" if lang == "en" else "Cymru",
-                 (51.74, -4.72, 52.92, -2.95), updated)
+    dname = ("Planning applications in Wales (last 12 months)" if lang == "en"
+             else "Ceisiadau cynllunio yng Nghymru (12 mis diwethaf)")
+    ds = dataset(lang, dname, desc, url, all_feats, "Wales" if lang == "en" else "Cymru", bbox(all_feats), updated)
     ld = graph({"@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc,
                 "inLanguage": lang, "isPartOf": SITE_REF, "publisher": {"@id": ORG["@id"]}, "breadcrumb": bc}, ds)
     out = [head(lang, "councils", title, desc, ld), nav, f'<h1>{e(h1)}</h1>\n<p class="lede">{e(intro)}</p>\n',
-           updated_line(lang, run), '<ul class="councils">\n']
-    for slug, en, cy in COUNCILS:
-        name = cy if lang == "cy" else en
-        auth = next((a for a, i in PILOT.items() if i["slug"] == slug), None)
-        if auth and live.get(auth):
-            out.append(f'<li><a href="{path_for(slug, lang)}"><b>{e(name)}</b></a> '
-                       f'<span class="muted">{e(n_apps(live[auth], lang))}</span></li>\n')
-        elif auth:
-            out.append(f'<li><a href="{path_for(slug, lang)}"><b>{e(name)}</b></a> '
-                       f'<span class="muted">{e("no applications yet" if lang == "en" else "dim ceisiadau eto")}</span></li>\n')
-        else:
-            out.append(f'<li>{e(name)} <span class="muted">({e(later)})</span></li>\n')
-    out.append(f'</ul>\n<h2>{e(parks_h)}</h2>\n<ul class="councils">\n')
-    for en, cy in PARKS:
-        out.append(f'<li>{e(cy if lang == "cy" else en)} <span class="muted">({e(later)})</span></li>\n')
-    out.append(f'</ul>\n<p class="muted">{e(t["how"])}</p>\n')
+           updated_line(lang, run)]
+    for kind in ("council", "park"):
+        if kind == "park":
+            out.append(f'<h2>{e(parks_h)}</h2>\n')
+        out.append('<ul class="councils">\n')
+        rows = sorted((a for a in wales.AUTH.values() if a["kind"] == kind), key=lambda a: name_of(a, lang))
+        for a in rows:
+            n = live.get(a["planit"], 0)
+            note = n_apps(n, lang) if n else ("no applications yet" if lang == "en" else "dim ceisiadau eto")
+            if areas.get(a["planit"], {}).get("stale"):
+                note += " · " + (f"data to {fmt_day(areas[a['planit']]['max_date'] or '', lang)}" if lang == "en"
+                                 else f"data hyd at {fmt_day(areas[a['planit']]['max_date'] or '', lang)}")
+            out.append(f'<li><a href="{path_for(a["slug"], lang)}"><b>{e(name_of(a, lang))}</b></a> '
+                       f'<span class="muted">{e(note)}</span></li>\n')
+        out.append("</ul>\n")
+    out.append(f'<p class="muted">{e(t["how"])}</p>\n')
     out.append(foot(lang))
     return "".join(out)
+
+
+# ---- data files for the Worker's pages ----
+
+def record(r, today):
+    """One application as stored in site/data/apps (short keys keep the files small)."""
+    close, est = wales.closing(r["start_date"], r["consulted_date"])
+    o = {"id": r["id"], "s": r["slug"], "n": r["name"], "r": r["reference"] or r["uid"] or "",
+         "d": r["description"] or "", "a": r["address"] or "", "t": wales.norm_town(r["community"]),
+         "pc": r["postcode"] or "", "ty": r["app_type"] if r["app_type"] in wales.TYPES else "Other",
+         "st": wales.STATE.get(r["app_state"], "Other"), "sd": r["start_date"] or "",
+         "dd": r["decided_date"] or "", "cl": close.isoformat() if close else "", "ce": 1 if est else 0,
+         "u": r["council_url"] if re.match(r"^https?://", r["council_url"] or "", re.I) else "",
+         "ld": (r["last_different"] or r["last_changed"] or r["start_date"] or "")[:10]}
+    if r["lat"] is not None and r["lng"] is not None:
+        o["la"], o["lo"] = round(r["lat"], 5), round(r["lng"], 5)
+    return o
+
+
+def lines_json(items):
+    """A JSON array with one item per line, so git stores only the lines that change."""
+    return "[\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in items) + "\n]\n"
+
+
+def write_if_changed(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return
+    path.write_text(text, encoding="utf-8")
+
+
+def tpl_json():
+    """Header, footer and words for the Worker's pages (worker/pages.js), so both look the same."""
+    out = {"base": BASE, "states": STATES, "months": {"en": MONTHS, "cy": MIS}, "town_cy": TOWN_CY,
+           "auth": {a["slug"]: {k: a[k] for k in ("planit", "en", "cy", "in_cy", "official_en", "official_cy", "soft_cy")}
+                    for a in wales.AUTH.values()}}
+    for lang in ("en", "cy"):
+        out[lang] = {"top": head(lang, "%%KEY%%", "%%TITLE%%", "%%DESC%%", None), "foot": foot(lang), "t": T[lang]}
+    return json.dumps(out, ensure_ascii=False, indent=0)
 
 
 # ---- sitemap ----
@@ -481,88 +559,7 @@ def git_date(path):
         return None
 
 
-def main():
-    data = json.loads((SITE / "applications.geojson").read_text(encoding="utf-8"))
-    run = data.get("last_ok_run") or data.get("generated") or ""
-    today = date.today().isoformat()
-    updated = (run[:10] or today)
-    feats = [f for f in data["features"] if f.get("geometry")]
-    for f in feats:
-        p = f["properties"]
-        p["state"] = p.get("state") if p.get("state") in STATES else "Other"
-        p["type"] = p.get("type") or "Other"
-        p["open"] = 1 if p.get("open") else 0
-
-    # Old lastmod values, so a page keeps its date when only the "Updated" line changed.
-    old_lastmod = {}
-    sm = SITE / "sitemap.xml"
-    if sm.exists():
-        for loc, lm in re.findall(r"<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>", sm.read_text(encoding="utf-8")):
-            old_lastmod[html.unescape(loc)] = lm
-
-    # Read the old generated pages, then remove them (a town may have dropped below the threshold).
-    old = {}
-    for p in SITE.rglob("*.html"):
-        txt = p.read_text(encoding="utf-8")
-        if GEN in txt:
-            old[p.relative_to(SITE).as_posix()] = txt
-            p.unlink()
-    for d in sorted((p for p in SITE.rglob("*") if p.is_dir()), key=lambda p: -len(p.parts)):
-        if d != SITE and not any(d.iterdir()) and d.name != "fonts":
-            d.rmdir()
-
-    pages = {}      # relative file -> html
-    index = {}      # key -> indexable?
-
-    def put(key, lang, text, indexable=True):
-        rel = ("cy/" if lang == "cy" else "") + key + ".html"
-        pages[rel] = text
-        index[key] = indexable
-
-    live = {}
-    for auth, info in PILOT.items():
-        af = [f for f in feats if f["properties"].get("auth") == auth]
-        live[auth] = len(af)
-        groups = {}
-        for f in af:
-            # PlanIt sometimes names the same community two ways ("Presteigne", "Presteigne Community").
-            town = re.sub(r"\s+community$", "", (f["properties"].get("town") or "").strip(), flags=re.I)
-            if town:
-                groups.setdefault(town, []).append(f)
-        towns = sorted(((t, g) for t, g in groups.items() if len(g) >= MIN_TOWN), key=lambda x: x[0].lower())
-        for lang in ("en", "cy"):
-            put(info["slug"], lang, council_page(lang, auth, info, af, towns, run, updated), indexable=bool(af))
-            for town, tf in towns:
-                put(info["slug"] + "/" + slugify(town), lang, town_page(lang, auth, info, town, tf, run))
-    pilot_feats = [f for f in feats if f["properties"].get("auth") in PILOT]
-    for lang in ("en", "cy"):
-        put("councils", lang, councils_page(lang, live, pilot_feats, run, updated))
-
-    for rel, text in pages.items():
-        out = SITE / rel
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(text, encoding="utf-8")
-
-    # sitemap.xml: hand-written pages (English at the clean URL, Welsh at ?lang=cy), then generated pages.
-    def lastmod_for(loc, new_text, rel):
-        prev = old.get(rel)
-        if prev is not None and strip_volatile(prev) == strip_volatile(new_text) and loc in old_lastmod:
-            return old_lastmod[loc]
-        return today
-
-    entries = []    # (loc, lastmod, {hreflang: href})
-    for name, path in (("index.html", "/"), ("guide.html", "/guide"), ("privacy.html", "/privacy")):
-        en, cy = BASE + path, BASE + path + "?lang=cy"
-        lm = git_date(SITE / name) or old_lastmod.get(en) or today
-        alts = {"en": en, "cy": cy, "x-default": en}
-        entries += [(en, lm, alts), (cy, lm, alts)]
-    for key, ok in index.items():
-        if not ok:
-            continue
-        en, cy = BASE + path_for(key, "en"), BASE + path_for(key, "cy")
-        alts = {"en": en, "cy": cy, "x-default": en}
-        entries.append((en, lastmod_for(en, pages[key + ".html"], key + ".html"), alts))
-        entries.append((cy, lastmod_for(cy, pages["cy/" + key + ".html"], "cy/" + key + ".html"), alts))
+def urlset(entries):
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for loc, lm, alts in entries:
@@ -570,9 +567,187 @@ def main():
                    + "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{e(u)}"/>' for h, u in alts.items())
                    + "</url>")
     xml.append("</urlset>")
-    sm.write_text("\n".join(xml) + "\n", encoding="utf-8")
-    print(f"build_pages: {len(pages)} pages ({sum(index.values())} indexable keys), {len(entries)} sitemap URLs")
+    return "\n".join(xml) + "\n"
+
+
+def pair(path, lm):
+    en, cy = BASE + path_for(path, "en"), BASE + path_for(path, "cy")
+    alts = {"en": en, "cy": cy, "x-default": en}
+    return [(en, lm, alts), (cy, lm, alts)]
+
+
+# ---- main ----
+
+def main(db_path=ROOT / "planning.db", site=SITE, today=None):
+    site = Path(site)
+    db = sqlite3.connect(db_path)
+    db.row_factory = sqlite3.Row
+    wales.assign_slugs(db)
+    today = today or date.today()
+    since = (today - timedelta(days=365)).isoformat()
+    has_areas = db.execute("SELECT 1 FROM sqlite_master WHERE name='areas'").fetchone()
+    areas = {r["area_name"]: dict(r) for r in db.execute("SELECT * FROM areas")} if has_areas else {}
+    last = db.execute("SELECT max(finished_at) FROM runs WHERE status='ok'").fetchone()
+    run = (last[0] if last else None) or today.isoformat()
+    updated = run[:10]
+
+    # Old lastmod values, so a page keeps its date when only the "Updated" line changed.
+    old_lastmod = {}
+    for sm in [site / "sitemap.xml", *(site / "sitemaps").glob("*.xml")]:
+        if sm.exists():
+            for loc, lm in re.findall(r"<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>", sm.read_text(encoding="utf-8")):
+                old_lastmod[html.unescape(loc)] = lm
+
+    # Read the old generated pages, then remove them (a town may have dropped below the threshold).
+    old = {}
+    for p in site.rglob("*.html"):
+        txt = p.read_text(encoding="utf-8")
+        if GEN in txt:
+            old[p.relative_to(site).as_posix()] = txt
+            p.unlink()
+    old_data = {p.relative_to(site).as_posix() for p in (site / "data").rglob("*.json")} if (site / "data").exists() else set()
+    new_data = set()
+
+    pages, index = {}, {}
+
+    def put(key, lang, text, indexable=True):
+        pages[("cy/" if lang == "cy" else "") + key + ".html"] = text
+        index[key] = indexable
+
+    def put_data(rel, text):
+        write_if_changed(site / rel, text)
+        new_data.add(rel)
+
+    live, all_recent, app_entries = {}, [], {}     # app_entries: slug -> {year: [(path, lastmod)]}
+    n_apps_total = 0
+    for a in wales.AUTH.values():
+        slug, info = a["slug"], areas.get(a["planit"], {})
+        rows = db.execute("SELECT rowid AS id, * FROM applications WHERE area_name=? ORDER BY start_date DESC, rowid DESC",
+                          (a["planit"],)).fetchall()
+        n_apps_total += len(rows)
+        recent, shards, years, town_years, idx = [], {}, {}, {}, {}
+        for r in rows:
+            rec = record(r, today)
+            q = wales.month(r["start_date"])
+            shards.setdefault(q, []).append(rec)
+            idx[rec["s"]] = q
+            y = q[:4] if q != "undated" else "undated"
+            if y != "undated":
+                years.setdefault(y, []).append([rec["s"], rec["r"], rec["d"][:DESC_YEAR], rec["t"], slugify(rec["t"]),
+                                                rec["st"], rec["sd"], rec["ty"], 1 if "la" in rec else 0, rec["ld"] or updated])
+                if rec["t"]:
+                    town_years.setdefault(rec["t"], {}).setdefault(y, 0)
+                    town_years[rec["t"]][y] += 1
+            app_entries.setdefault(slug, {}).setdefault(y, []).append(
+                (f"{slug}/applications/{rec['s']}", rec["ld"] or updated))
+            if (r["start_date"] or "") >= since and r["lat"] is not None and r["lng"] is not None:
+                recent.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [rec["lo"], rec["la"]]},
+                               "properties": map_props(r, today)})
+        live[a["planit"]] = len(recent)
+        all_recent += recent
+        # The Worker's data for this council.
+        for q, recs in shards.items():
+            put_data(f"data/apps/{slug}/{q}.json", lines_json(sorted(recs, key=lambda x: (x["sd"], x["id"]), reverse=True)))
+        n_idx = 1
+        while n_idx * SHARD_TARGET < len(idx):
+            n_idx *= 2
+        buckets = {}
+        for s, q in idx.items():
+            buckets.setdefault(fnv(s) % n_idx, {})[s] = q
+        for b, m in buckets.items():
+            put_data(f"data/idx/{slug}/{b}.json", json.dumps(dict(sorted(m.items())), separators=(",", ":")) + "\n")
+        for y, ys in years.items():
+            put_data(f"data/years/{slug}/{y}.json", lines_json(ys))
+        groups = {}
+        for f in recent:
+            town = wales.norm_town(f["properties"]["town"]) if f["properties"]["town"] else ""
+            # Group by the community name only (not a postcode standing in for it).
+            if town and not re.fullmatch(r"[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}", town):
+                groups.setdefault(town, []).append(f)
+        towns = sorted(((t, g) for t, g in groups.items() if len(g) >= MIN_TOWN), key=lambda x: x[0].lower())
+        year_counts = {y: len(v) for y, v in years.items()}
+        put_data(f"data/meta/{slug}.json", json.dumps({
+            "n_idx": n_idx, "towns": sorted(slugify(t) for t, _ in towns), "years": year_counts,
+            "stale": bool(info.get("stale")), "max_date": info.get("max_date"), "total": len(rows)},
+            ensure_ascii=False, separators=(",", ":")) + "\n")
+        for lang in ("en", "cy"):
+            text, ok = council_page(lang, a, info, recent, towns, year_counts, run, updated)
+            put(slug, lang, text, indexable=ok)
+            for town, tf in towns:
+                put(slug + "/" + slugify(town), lang, town_page(lang, a, town, tf, town_years.get(town, {}), run))
+    for lang in ("en", "cy"):
+        put("councils", lang, councils_page(lang, live, all_recent, areas, run, updated))
+    put_data("data/tpl.json", tpl_json())
+
+    for rel, text in pages.items():
+        out = site / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text, encoding="utf-8")
+    for rel in old_data - new_data:
+        (site / rel).unlink()
+    for d in sorted((p for p in site.rglob("*") if p.is_dir()), key=lambda p: -len(p.parts)):
+        if d != site and not any(d.iterdir()) and d.name != "fonts":
+            d.rmdir()
+
+    # ---- sitemaps ----
+    def lastmod_for(loc, new_text, rel):
+        prev = old.get(rel)
+        if prev is not None and strip_volatile(prev) == strip_volatile(new_text) and loc in old_lastmod:
+            return old_lastmod[loc]
+        return today.isoformat()
+
+    general = []    # hand-written and generated pages
+    for name, path in (("index.html", "/"), ("guide.html", "/guide"), ("privacy.html", "/privacy")):
+        en, cy = BASE + path, BASE + path + "?lang=cy"
+        lm = git_date(site / name) or old_lastmod.get(en) or today.isoformat()
+        alts = {"en": en, "cy": cy, "x-default": en}
+        general += [(en, lm, alts), (cy, lm, alts)]
+    for key, ok in index.items():
+        if not ok:
+            continue
+        en, cy = BASE + path_for(key, "en"), BASE + path_for(key, "cy")
+        alts = {"en": en, "cy": cy, "x-default": en}
+        general.append((en, lastmod_for(en, pages[key + ".html"], key + ".html"), alts))
+        general.append((cy, lastmod_for(cy, pages["cy/" + key + ".html"], "cy/" + key + ".html"), alts))
+    for slug, by_year in app_entries.items():     # year pages: newest application's lastmod in that year
+        for y, items in by_year.items():
+            if y != "undated":
+                general += pair(f"{slug}/applications/{y}", max(lm for _, lm in items))
+    n_app_urls = 2 * sum(len(v) for by in app_entries.values() for v in by.values())
+    smdir = site / "sitemaps"
+    if smdir.exists():
+        shutil.rmtree(smdir)
+    if len(general) + n_app_urls <= SITEMAP_SPLIT:
+        entries = general + [x for by in app_entries.values() for v in by.values() for p, lm in v for x in pair(p, lm)]
+        (site / "sitemap.xml").write_text(urlset(entries), encoding="utf-8")
+        files = 1
+    else:
+        # A sitemap index: the general pages (written here), then one sitemap per council per year of
+        # applications. Those are drawn by the Worker (worker/pages.js) from data/years/, because as
+        # files they would add hundreds of megabytes to the repository. Each stays well under the
+        # 50,000-address limit (Cardiff has about 3,000 applications a year, so about 6,000 addresses).
+        smdir.mkdir(parents=True)
+        undated = [x for by in app_entries.values() for p, lm in by.get("undated", []) for x in pair(p, lm)]
+        (smdir / "pages.xml").write_text(urlset(general + undated), encoding="utf-8")
+        idx_xml = ['<?xml version="1.0" encoding="UTF-8"?>',
+                   '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+                   f"<sitemap><loc>{BASE}/sitemaps/pages.xml</loc><lastmod>{max(lm for _, lm, _ in general + undated)}</lastmod></sitemap>"]
+        parts = 1
+        for slug, by_year in sorted(app_entries.items()):
+            for y, items in sorted(by_year.items()):
+                if y != "undated":
+                    idx_xml.append(f"<sitemap><loc>{BASE}/sitemaps/{slug}-{y}.xml</loc><lastmod>{max(lm for _, lm in items)[:10]}</lastmod></sitemap>")
+                    parts += 1
+        idx_xml.append("</sitemapindex>")
+        (site / "sitemap.xml").write_text("\n".join(idx_xml) + "\n", encoding="utf-8")
+        files = parts + 1
+    print(f"build_pages: {n_apps_total} applications, {len(pages)} pages ({sum(index.values())} indexable keys), "
+          f"{len(new_data)} data files, {len(general) + n_app_urls} sitemap addresses in {files} file(s)")
 
 
 if __name__ == "__main__":
-    main()
+    p = argparse.ArgumentParser()
+    p.add_argument("--db", default=str(ROOT / "planning.db"))
+    p.add_argument("--site", default=str(SITE))
+    a = p.parse_args()
+    main(a.db, a.site)

@@ -6,9 +6,10 @@ Read `AGENT_PROMPT.md` first: its rules on PlanIt, councils, personal data and d
 - Site: https://map.planninghelp.cymru/ (custom domain set in `wrangler.jsonc`; the old
   https://planningmapcymru.osl-oneill-492.workers.dev/ still works. Cloudflare Worker `planningmapcymru`,
   deployed by Workers Builds on every push to `main`; `wrangler.jsonc` publishes `site/` and runs
-  `worker/` for `/api/*` and `/auth/*`).
-- Data: nightly GitHub Action at 19:07 UTC, pilot authorities Powys and Ceredigion
-  (`--auth Powys,Ceredigion`). Contact email comes from the `PLANIT_CONTACT` repo secret.
+  `worker/` for `/api/*`, `/auth/*`, `/sitemaps/*` and `/<council>/applications/*`).
+- Data: nightly GitHub Action at 19:07 UTC for all 25 Welsh planning authorities, then a
+  backfill of older applications (see "All of Wales" below). Contact email comes from the
+  `PLANIT_CONTACT` repo variable or secret. `planning.db` lives on the `data` release, not in git.
 
 ## Pages (one shared design system: `site/style.css`)
 - `index.html` map; `comment.html` letter writer; `guide.html` how to comment; `privacy.html`.
@@ -164,7 +165,6 @@ screen, no street addresses) that don't fit a map tool. Node 22 for those script
 - This Mac has no git (Xcode command line tools not installed); the 6ff9c78 changes were
   uploaded through GitHub's web upload page.
 - List view for records without a location; per-authority staleness on the map.
-- Move `planning.db` out of git before launch (repository growth).
 
 ## Objection button (10 December 2026)
 
@@ -202,3 +202,41 @@ screen, no street addresses) that don't fit a map tool. Node 22 for those script
   Allgofnodi; Dileu fy nghyfrif a'm rhestr; Ie, dilëwch ef; Canslo; Cau; Nid yw ar y map mwyach;
   Tynnu; "Wedi newid ers i chi ei gadw (roedd yn …)"; Dad-danysgrifio; plus the dialog, error and
   email sentences in those files.
+
+## All of Wales, backfill and application pages (10 December 2026, branch `feature/wales-backfill-and-app-pages`)
+
+- `wales.py`: the 25 Welsh planning authorities (PlanIt name, address slug, English and Welsh
+  names, official council names), slugs, dates, the 21-day closing-date estimate.
+- `planit_update.py --nightly` (what the workflow runs): (1) update: `different=3` for the PlanIt
+  region `Wales` (falls back to the 25 authorities one by one if PlanIt refuses the region),
+  always first, with the whole budget available; (2) area check, 2 requests, saved in the `areas`
+  table with PlanIt's "stale" flag; (3) backfill with what is left, keeping 10 spare: whole
+  calendar months for all of Wales together, newest first, back to `BACKFILL_FROM` (default
+  2015-01-01). The cursor is the one row in the `backfill` table (`done_to` = oldest date fully
+  done, plus the month and page in progress). Stops 30 minutes before 06:00 UK, at 250 requests,
+  at `--max-minutes`, on a 403, CAPTCHA or repeated 429. Tests: `test/test_planit_update.py`
+  (pretend PlanIt and clock; no requests).
+- Repository variables: `BACKFILL` (`on`/`off`, default on) and `BACKFILL_FROM`. The manual run
+  also has a backfill on/off choice.
+- `planning.db` is on the `data` release as `planning.db.gz`, downloaded and uploaded each night
+  (the first run takes the last copy from git history). The job stops rather than start from an
+  empty database.
+- `export_geojson.py` writes the map's light file: last 12 months, plus still-undecided ones from
+  the year before, description cut to 300 characters, with `s` (page slug) and `areas` (stale
+  councils and their last date, shown in the data notes and the council filter).
+- `build_pages.py` reads `planning.db` and writes the council and town pages for all 25
+  authorities, `site/data/` for the Worker (`apps/<council>/<YYYY-MM>.json`, per quarter before
+  2015; `idx/` page address to file; `years/`; `meta/`; `tpl.json` with header, footer and every
+  word), and the sitemap (one file up to 40,000 addresses, then an index: `sitemaps/pages.xml`
+  plus `/sitemaps/<council>-<year>.xml` drawn by the Worker).
+- `worker/pages.js`: `/<council>/applications/<slug>` and `/cy/...` (one page per application),
+  `/<council>/applications/<year>[/<town>]?page=N` (100 a page), `/api/app?page=|name=` (the map
+  uses it to open an older application from `?app=`), and the per-year sitemaps. Pages are cached
+  for an hour. Tests: `test/pages.test.js`.
+- Local testing: `node dev/serve.mjs 8788` runs the Worker with `site/`; `dev/make_synthetic.py`
+  makes a Wales-sized pretend database for measuring sizes.
+- New Welsh strings for review: in `T` in `build_pages.py` (application page, year lists,
+  "Tudalen y cais hwn", "Darllen y dogfennau a rhoi sylw ar wefan y cyngor", "data hyd at" and
+  the stale-council note), the Welsh council names and "ym Mhowys"-style phrases in `wales.py`,
+  the page description sentence in `worker/pages.js`, and in `index.html` "Tudalen y cais hwn",
+  "data hyd at" and the new about sentence.
