@@ -99,10 +99,12 @@ def parse_day(d):
 
 
 def closing(start, consulted):
-    """(closing date, estimated?) - the 21-day estimate only when PlanIt has no consultation end."""
+    """(closing date, estimated?). Every closing date is shown as an estimate (a project rule): the
+    consultation end date when PlanIt or the register has one, otherwise 21 days from the start.
+    Councils extend and re-open consultations, so people must check with the council."""
     s, c = parse_day(start), parse_day(consulted)
     if c:
-        return c, False
+        return c, True
     if s:
         return s + timedelta(days=COMMENT_DAYS), True
     return None, False
@@ -132,6 +134,26 @@ def ensure_columns(db):
         db.execute("ALTER TABLE applications ADD COLUMN slug TEXT")
     db.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_app_slug ON applications (area_name, slug)")
     db.commit()
+
+
+def register_info(db):
+    """Applications copied from council registers (import_council_records.py), per PlanIt area:
+    {area: {"n": count, "latest": newest start date, "collected": newest collection date}}."""
+    out = {}
+    for r in db.execute("SELECT area_name, count(*), max(start_date), max(json_extract(raw_json, '$.collected')) "
+                        "FROM applications WHERE json_extract(raw_json, '$.source') = 'council-register' "
+                        "GROUP BY area_name"):
+        out[r[0]] = {"n": r[1], "latest": r[2], "collected": r[3]}
+    return out
+
+
+def with_register(areas, reg):
+    """Add the register dates to a stale area when they are newer than PlanIt's last date."""
+    for name, g in reg.items():
+        a = areas.get(name)
+        if a and a.get("stale") and g["latest"] and g["latest"] > (a.get("max_date") or ""):
+            a["reg_collected"], a["reg_latest"] = g["collected"], g["latest"]
+    return areas
 
 
 def assign_slugs(db):

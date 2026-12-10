@@ -352,7 +352,7 @@ const T={en:{title:"Planning Map Cymru",doctitle:"Planning Map Cymru: planning a
   show:"Show me",sort:"Sort by",council:"Council",allc:"All councils",all:"All",open:"Open for comment",newest:"Newest",closing:"Closing soonest",nearest:"Nearest",
   Undecided:"Undecided",Permitted:"Approved",Rejected:"Refused",Withdrawn:"Withdrawn",Other:"Other",n:"applications",n1:"application",
   types:{Full:"Full",Outline:"Outline",Conditions:"Conditions",Heritage:"Heritage",Amendment:"Amendment",Trees:"Trees",Advertising:"Advert",Telecoms:"Telecoms",Other:"Other"},
-  kicker:"Planning application",pagelink:"Page for this application",datato:(n,d)=>`${n}: data to ${d}. PlanIt has nothing newer for this council yet.`,ref:"Reference",close:"Comments close",est:"Estimated. Check with the council.",recv:"Received",type:"Type",view:"View on council website",write:"Write a comment",object:"Lodge a planning objection",objectNote:"Paid letter service from Planning Help. You send the letter yourself.",howto:"How to comment",lang:"Cymraeg",skip:"Skip to search",
+  kicker:"Planning application",pagelink:"Page for this application",datato:(n,d)=>`${n}: data to ${d}. PlanIt has nothing newer for this council yet.`,regto:(n,d,c)=>`${n}: PlanIt's data stops earlier, so the newest applications were copied from the council's own register on ${c}. The latest is from ${d}.`,ref:"Reference",close:"Comments close",est:"Estimated. Check with the council.",recv:"Received",type:"Type",view:"View on council website",write:"Write a comment",object:"Lodge a planning objection",objectNote:"Paid letter service from Planning Help. You send the letter yourself.",howto:"How to comment",lang:"Cymraeg",skip:"Skip to search",
   closeCard:"Close",days:n=>n<=0?"Closes today":n===1?"1 day left":n+" days left",closes:"Closes",
   group:n=>n+" in this group",gzoom:"Zoom in",gclear:"Show all",clu:(n,o)=>`${n} applications${o?`, ${o} open for comment`:""}. Show them in the list.`,
   fresh:"Data last updated",approx:"Pins are approximate: some locations come from the postcode, not the exact property.",noloc:"applications have no map location and are not shown.",nopc:"Postcode not found",
@@ -361,7 +361,7 @@ const T={en:{title:"Planning Map Cymru",doctitle:"Planning Map Cymru: planning a
   show:"Dangos",sort:"Trefnu yn ôl",council:"Cyngor",allc:"Pob cyngor",all:"Pob un",open:"Ar agor am sylwadau",newest:"Mwyaf diweddar",closing:"Cau gyntaf",nearest:"Agosaf",
   Undecided:"Heb benderfynu",Permitted:"Cymeradwywyd",Rejected:"Gwrthodwyd",Withdrawn:"Tynnwyd yn ôl",Other:"Arall",n:"cais",n1:"cais",
   types:{Full:"Llawn",Outline:"Amlinellol",Conditions:"Amodau",Heritage:"Treftadaeth",Amendment:"Diwygiad",Trees:"Coed",Advertising:"Hysbyseb",Telecoms:"Telathrebu",Other:"Arall"},
-  kicker:"Cais cynllunio",pagelink:"Tudalen y cais hwn",datato:(n,d)=>`${n}: data hyd at ${d}. Does gan PlanIt ddim byd mwy diweddar i'r cyngor hwn eto.`,ref:"Cyfeirnod",close:"Sylwadau'n cau",est:"Amcangyfrif. Gwiriwch gyda'r cyngor.",recv:"Derbyniwyd",type:"Math",view:"Gweld ar wefan y cyngor",write:"Ysgrifennu sylw",object:"Cyflwyno gwrthwynebiad cynllunio",objectNote:"Gwasanaeth llythyr â thâl gan Planning Help, yn Saesneg. Chi sy'n anfon y llythyr.",howto:"Sut i roi sylw",lang:"English",skip:"Neidio i'r chwilio",
+  kicker:"Cais cynllunio",pagelink:"Tudalen y cais hwn",datato:(n,d)=>`${n}: data hyd at ${d}. Does gan PlanIt ddim byd mwy diweddar i'r cyngor hwn eto.`,regto:(n,d,c)=>`${n}: mae data PlanIt yn dod i ben yn gynharach, felly cafodd y ceisiadau mwyaf diweddar eu copïo o gofrestr y cyngor ei hun ar ${c}. Mae'r diweddaraf yn dyddio o ${d}.`,ref:"Cyfeirnod",close:"Sylwadau'n cau",est:"Amcangyfrif. Gwiriwch gyda'r cyngor.",recv:"Derbyniwyd",type:"Math",view:"Gweld ar wefan y cyngor",write:"Ysgrifennu sylw",object:"Cyflwyno gwrthwynebiad cynllunio",objectNote:"Gwasanaeth llythyr â thâl gan Planning Help, yn Saesneg. Chi sy'n anfon y llythyr.",howto:"Sut i roi sylw",lang:"English",skip:"Neidio i'r chwilio",
   closeCard:"Cau",days:n=>n<=0?"Yn cau heddiw":n===1?"1 diwrnod ar ôl":n+" diwrnod ar ôl",closes:"Yn cau",
   group:n=>n+" yn y grŵp hwn",gzoom:"Chwyddo i mewn",gclear:"Dangos y cyfan",clu:(n,o)=>`${n} cais${o?`, ${o} ar agor am sylwadau`:""}. Dangos nhw yn y rhestr.`,
   fresh:"Diweddarwyd y data",approx:"Mae'r pinnau'n fras: daw rhai lleoliadau o'r cod post, nid o'r union eiddo.",noloc:"cais heb leoliad map ac nid ydynt yn cael eu dangos.",nopc:"Heb ganfod y cod post",
@@ -422,7 +422,7 @@ if(COUNCILS.includes(QS.get("council")))council=QS.get("council");
 const LINKED=(v=>v?DATA.features.find(f=>f.geometry&&(f.properties.name===v||f.properties.page===v||String(f.properties.id)===v)):null)(QS.get("app"));
 // Councils whose PlanIt data has stopped for now (PlanIt marks them "stale"), and the last date it has.
 const AREAS=DATA.areas||{},STALE=Object.entries(AREAS).filter(([,a])=>a.stale&&a.max_date);
-const cname=c=>{const a=AREAS[c],s=a&&a.stale&&a.max_date?" ("+(lang==="cy"?"data hyd at ":"data to ")+day(a.max_date)+")":"";return c+s;};
+const cname=c=>{const a=AREAS[c],s=a&&a.stale&&a.max_date?" ("+(lang==="cy"?"data hyd at ":"data to ")+day(a.reg_latest||a.max_date)+")":"";return c+s;};
 const TYPEN={};for(const f of DATA.features)TYPEN[f.properties.type]=(TYPEN[f.properties.type]||0)+1;
 const TYPES=Object.keys(TYPEN).sort((a,b)=>(a==="Other")-(b==="Other")||TYPEN[b]-TYPEN[a]);
 
@@ -481,7 +481,7 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.ti
  $("placestxt").textContent=t.places;$("pause").setAttribute("aria-label",still?t.play:t.pause);$("pause").title=still?t.play:t.pause;
  $("list").hidden=!lf.length;$("empty").hidden=lf.length>0;$("nonetxt").textContent=t.none;$("clear").textContent=t.clear;
  const run=DATA.last_ok_run||"";$("freshsum").textContent=run?t.updated+" "+day(run.slice(0,10))+", "+run.slice(11,16)+" UTC":t.fresh;
- $("freshbody").innerHTML=(DATA.without_location?`<span>${esc(DATA.without_location)} ${t.noloc}</span>`:"")+STALE.map(([c,a])=>`<span>${esc(t.datato(lang==="cy"?a.cy||c:a.en||c,day(a.max_date)))}</span>`).join("")+`<span>${t.approx}</span><span>${t.credit}</span>`;
+ $("freshbody").innerHTML=(DATA.without_location?`<span>${esc(DATA.without_location)} ${t.noloc}</span>`:"")+STALE.map(([c,a])=>`<span>${esc(a.reg_latest?t.regto(lang==="cy"?a.cy||c:a.en||c,day(a.reg_latest),day(a.reg_collected)):t.datato(lang==="cy"?a.cy||c:a.en||c,day(a.max_date)))}</span>`).join("")+`<span>${t.approx}</span><span>${t.credit}</span>`;
  const KEYS=STATES.filter(s=>s!=="Other");
  $("legdots").innerHTML=KEYS.map(s=>`<span class="dot" style="background:${COL[s]}"></span>`).join("")+`<span class="dot" style="background:var(--notice)"></span>`;$("legsum").textContent=t.key;
  $("legbody").innerHTML=KEYS.map(s=>`<div><span class="dot" style="background:${COL[s]}"></span>${t[s]}</div>`).join("")

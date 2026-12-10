@@ -1,13 +1,15 @@
 name: Nightly PlanIt update
 
-# Every night: bring every Welsh council up to date (always first), then use the requests left over
-# to collect older applications, one month at a time for the whole of Wales, newest month first.
+# Every night: bring every Welsh council up to date (always first), then spend a small share of the
+# requests (40 by default) collecting older applications, one month at a time for the whole of
+# Wales, newest month first.
 # PlanIt's rules are kept by planit_update.py: 60 s between requests, at most 250 a night, only
 # between 18:00 and 06:00 UK time, and it stops at once if PlanIt refuses (403).
 #
 # Switches (GitHub: Settings > Secrets and variables > Actions > Variables):
 #   BACKFILL       "on" (the default) or "off" to stop collecting older applications
 #   BACKFILL_FROM  how far back to go, e.g. 2015-01-01 (the default) or 1999-01-01 for everything
+#   BACKFILL_PER_NIGHT  most requests a night for older applications (default 40: a slow backfill)
 #
 # The database (planning.db) is too big to keep in the repository once all of Wales is in it, so it
 # is kept as a file on the "data" release (Releases > data > planning.db.gz) and replaced each night.
@@ -76,6 +78,7 @@ jobs:
           BACKFILL_IN: ${{ inputs.backfill }}
           BACKFILL_VAR: ${{ vars.BACKFILL }}
           BACKFILL_FROM: ${{ vars.BACKFILL_FROM }}
+          BACKFILL_PER_NIGHT: ${{ vars.BACKFILL_PER_NIGHT }}
           PLANIT_CONTACT: ${{ vars.PLANIT_CONTACT || secrets.PLANIT_CONTACT }}   # GitHub: Settings > Secrets and variables > Actions (variable or secret)
         run: |
           b="$BACKFILL_IN"; [ -z "$b" ] || [ "$b" = "default" ] && b="${BACKFILL_VAR:-on}"
@@ -83,6 +86,11 @@ jobs:
           if [ -n "$ARGS" ]; then python -u planit_update.py $ARGS
           # 290 minutes leaves time to build the pages and save inside the 330-minute job limit.
           else python -u planit_update.py --nightly --backfill "$b" --max-minutes 290; fi
+      - name: Add applications copied from council registers
+        # data/council_records/*.json: recent applications for councils PlanIt has stopped receiving
+        # (see HANDOFF.md). PlanIt's own records always win.
+        if: always() && hashFiles('.db-ok') != ''
+        run: python import_council_records.py
       - name: Export GeoJSON for the map
         if: always() && hashFiles('.db-ok') != ''
         run: cd site && python ../export_geojson.py --db ../planning.db --days 365

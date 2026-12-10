@@ -107,6 +107,10 @@ T = {
         "yearh": "Planning applications in {place}, {year}", "page_n": "Page {n} of {of}",
         "prev": "Newer", "next": "Older", "none": "No applications found.",
         "staleh": "PlanIt has had no new applications from {council} since {date}, so recent ones may be missing.",
+        "regh": "PlanIt has had no new applications from {council} since {date}. The newest applications here were copied from the council's own register on {collected}; the latest is from {latest}.",
+        "source": "Source: council register (copied on {date}).",
+        "datato": "data to {date}", "regto": "data to {date}, from the council's register",
+        "eryri": "Parts of Gwynedd inside Eryri National Park are decided by the national park authority, so they are on its page.",
         "notfound": "Application not found", "notfoundp": "We could not find that application. It may have moved, or the address may be mistyped.",
         "oldnote": "Older application: it is not in the map's list, but you can see where it is.",
     },
@@ -144,6 +148,10 @@ T = {
         "yearh": "Ceisiadau cynllunio {place}, {year}", "page_n": "Tudalen {n} o {of}",
         "prev": "Mwy diweddar", "next": "Hŷn", "none": "Heb ganfod ceisiadau.",
         "staleh": "Nid yw PlanIt wedi cael ceisiadau newydd gan {council} ers {date}, felly efallai fod rhai diweddar ar goll.",
+        "regh": "Nid yw PlanIt wedi cael ceisiadau newydd gan {council} ers {date}. Cafodd y ceisiadau mwyaf diweddar yma eu copïo o gofrestr y cyngor ei hun ar {collected}; mae'r diweddaraf yn dyddio o {latest}.",
+        "source": "Ffynhonnell: cofrestr y cyngor (copïwyd ar {date}).",
+        "datato": "data hyd at {date}", "regto": "data hyd at {date}, o gofrestr y cyngor",
+        "eryri": "Mae rhannau o Wynedd o fewn Parc Cenedlaethol Eryri yn cael eu penderfynu gan awdurdod y parc cenedlaethol, felly maen nhw ar ei dudalen ef.",
         "notfound": "Heb ganfod y cais", "notfoundp": "Ni allem ddod o hyd i'r cais hwnnw. Efallai ei fod wedi symud, neu fod camgymeriad yn y cyfeiriad.",
         "oldnote": "Cais hŷn: nid yw yn rhestr y map, ond gallwch weld ble mae.",
     },
@@ -337,7 +345,9 @@ def stale_note(lang, a, info):
     if not info.get("stale"):
         return ""
     when = fmt_day(info.get("max_date") or "", lang)
-    council = a["official_en"] if lang == "en" else a["official_cy"]
+    council = a["official_en"] if lang == "en" else a["soft_cy"]       # "gan Gyngor ...": soft mutation
+    if info.get("reg_latest"):
+        return (f'<p class="callout">{e(T[lang]["regh"].format(council=council, date=when, collected=fmt_day(info["reg_collected"] or "", lang), latest=fmt_day(info["reg_latest"], lang)))}</p>\n')
     return f'<p class="callout">{e(T[lang]["staleh"].format(council=council, date=when))}</p>\n'
 
 
@@ -394,6 +404,8 @@ def council_page(lang, a, info, feats, towns, years, run, updated):
         out.append(foot(lang))
         return "".join(out), indexable
     out.append(f'<p class="lede">{e(intro)}</p>\n')
+    if a["slug"] == "gwynedd":
+        out.append(f'<p class="callout">{e(t["eryri"])} <a href="{path_for("eryri", lang)}">{e(name_of(wales.BY_SLUG["eryri"], lang))}</a></p>\n')
     if a["slug"] == "powys":
         out.append(f'<p class="callout">{e(("Parts of Powys inside Bannau Brycheiniog National Park are decided by the national park authority, so they are on its page." if lang == "en" else "Mae rhannau o Bowys o fewn Parc Cenedlaethol Bannau Brycheiniog yn cael eu penderfynu gan awdurdod y parc cenedlaethol, felly maen nhw ar ei dudalen ef."))} <a href="{path_for("bannau-brycheiniog", lang)}">{e(name_of(wales.BY_SLUG["bannau-brycheiniog"], lang))}</a></p>\n')
     out.append(updated_line(lang, run))
@@ -489,9 +501,10 @@ def councils_page(lang, live, all_feats, areas, run, updated):
         for a in rows:
             n = live.get(a["planit"], 0)
             note = n_apps(n, lang) if n else ("no applications yet" if lang == "en" else "dim ceisiadau eto")
-            if areas.get(a["planit"], {}).get("stale"):
-                note += " · " + (f"data to {fmt_day(areas[a['planit']]['max_date'] or '', lang)}" if lang == "en"
-                                 else f"data hyd at {fmt_day(areas[a['planit']]['max_date'] or '', lang)}")
+            ar = areas.get(a["planit"], {})
+            if ar.get("stale"):
+                note += " · " + (T[lang]["regto"].format(date=fmt_day(ar["reg_latest"], lang)) if ar.get("reg_latest")
+                                 else T[lang]["datato"].format(date=fmt_day(ar.get("max_date") or "", lang)))
             out.append(f'<li><a href="{path_for(a["slug"], lang)}"><b>{e(name_of(a, lang))}</b></a> '
                        f'<span class="muted">{e(note)}</span></li>\n')
         out.append("</ul>\n")
@@ -514,6 +527,10 @@ def record(r, today):
          "ld": (r["last_different"] or r["last_changed"] or r["start_date"] or "")[:10]}
     if r["lat"] is not None and r["lng"] is not None:
         o["la"], o["lo"] = round(r["lat"], 5), round(r["lng"], 5)
+    if '"council-register"' in (r["raw_json"] or ""):
+        src = json.loads(r["raw_json"])
+        if src.get("source") == "council-register":
+            o["src"] = src.get("collected") or ""      # copied from the council's register on this date
     return o
 
 
@@ -587,6 +604,7 @@ def main(db_path=ROOT / "planning.db", site=SITE, today=None):
     since = (today - timedelta(days=365)).isoformat()
     has_areas = db.execute("SELECT 1 FROM sqlite_master WHERE name='areas'").fetchone()
     areas = {r["area_name"]: dict(r) for r in db.execute("SELECT * FROM areas")} if has_areas else {}
+    areas = wales.with_register(areas, wales.register_info(db))
     last = db.execute("SELECT max(finished_at) FROM runs WHERE status='ok'").fetchone()
     run = (last[0] if last else None) or today.isoformat()
     updated = run[:10]
@@ -668,7 +686,8 @@ def main(db_path=ROOT / "planning.db", site=SITE, today=None):
         year_counts = {y: len(v) for y, v in years.items()}
         put_data(f"data/meta/{slug}.json", json.dumps({
             "n_idx": n_idx, "towns": sorted(slugify(t) for t, _ in towns), "years": year_counts,
-            "stale": bool(info.get("stale")), "max_date": info.get("max_date"), "total": len(rows)},
+            "stale": bool(info.get("stale")), "max_date": info.get("max_date"), "total": len(rows),
+            "reg_collected": info.get("reg_collected"), "reg_latest": info.get("reg_latest")},
             ensure_ascii=False, separators=(",", ":")) + "\n")
         for lang in ("en", "cy"):
             text, ok = council_page(lang, a, info, recent, towns, year_counts, run, updated)

@@ -134,10 +134,22 @@ class TestOrderAndBudget(Base):
         recs = make_records(date(2015, 1, 1), date(2026, 12, 10), 20)
         fake = FakePlanIt(clock, recs)
         c = self.client(fake, clock)
-        pu.nightly(self.db, c, 3, True, "2015-01-01")
+        pu.nightly(self.db, c, 3, True, "2015-01-01", per_night=1000)
         self.assertLessEqual(len(fake.calls), pu.MAX_REQUESTS - pu.SAFETY)
         self.assertEqual(len(fake.calls), c.made)
         self.assertGreater(len(fake.calls), 200)       # it does use the spare requests
+
+    def test_slow_backfill_by_default(self):
+        clock = Clock(night(18, 5))
+        fake = FakePlanIt(clock, make_records(date(2015, 1, 1), date(2026, 12, 10), 20))
+        c = self.client(fake, clock)
+        pu.nightly(self.db, c, 3, True, "2015-01-01")
+        backfill = [p for _, u, p in fake.calls if "different" not in p and u != pu.AREAS]
+        self.assertEqual(len(backfill), pu.BACKFILL_PER_NIGHT)     # 40 tonight, not everything left
+        self.assertLess(c.made, 100)
+        # Newest first: tonight's records are the most recent months.
+        oldest = self.db.execute("SELECT min(start_date) FROM applications").fetchone()[0]
+        self.assertGreater(oldest, "2024-01-01")
 
     def test_cap_cannot_be_raised(self):
         clock = Clock(night())
@@ -176,7 +188,7 @@ class TestTime(Base):
         clock = Clock(datetime(2026, 12, 11, 3, 0, tzinfo=UK))
         fake = FakePlanIt(clock, make_records(date(2015, 1, 1), date(2026, 12, 10), 20))
         c = self.client(fake, clock)
-        pu.nightly(self.db, c, 3, True, "2015-01-01")
+        pu.nightly(self.db, c, 3, True, "2015-01-01", per_night=1000)
         last = fake.calls[-1][0]
         self.assertLess(last, datetime(2026, 12, 11, 6, 0, tzinfo=UK) - timedelta(minutes=pu.STOP_MARGIN))
         self.assertLess(len(fake.calls), 150)       # about 2.5 hours of requests, not 250
