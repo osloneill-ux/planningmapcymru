@@ -148,3 +148,18 @@ screen, no street addresses) that don't fit a map tool. Node 22 for those script
   uploaded through GitHub's web upload page.
 - List view for records without a location; per-authority staleness on the map.
 - Move `planning.db` out of git before launch (repository growth).
+
+## Objection button (10 December 2026)
+
+- Each undecided application's card can show a third button, "Lodge a planning objection" (Welsh
+  "Cyflwyno gwrthwynebiad cynllunio"), with a one-line note under it. It links to
+  `https://objection.planninghelp.cymru/` with the application's `ref`, `council`, `address`,
+  `desc`, `url`, `close` and `est` in the address. That page and its form live in the private
+  `planning-help-engine` repository, not here.
+- The button is hidden until the engine reports the letter is on sale
+  (`https://app.planninghelp.cymru/api/products`, product `objection`, `payReady: true`). Add
+  `?objection=1` to the map address to see it early. If that request fails the button stays hidden.
+- It is a paid service and the letter is English only; the note under the button says so. The free
+  "Write a comment" button is unchanged and stays first.
+- New Welsh strings for review: "Cyflwyno gwrthwynebiad cynllunio", "Gwasanaeth llythyr â thâl gan
+  Planning Help, yn Saesneg. Chi sy'n anfon y llythyr."

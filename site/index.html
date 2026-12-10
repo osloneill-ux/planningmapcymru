@@ -159,6 +159,7 @@ html.still .lob,html.still .swirl{animation-play-state:paused}
 #card .x:hover{background:#0000001a}
 #card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 #card .btn{min-height:44px;padding:0 14px;font-size:var(--t-s)}
+#card .objnote{margin:8px 0 0;font-size:var(--t-s);opacity:.8}
 #card .btn.alt{border-color:var(--notice-ink);color:var(--notice-ink);background:#fff8}
 #card .tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
 /* The key folds to one strip of colour dots; open it to read the names */
@@ -337,7 +338,7 @@ const T={en:{title:"Planning Map Cymru",sample:"Showing invented sample data, no
   show:"Show me",sort:"Sort by",council:"Council",allc:"All councils",all:"All",open:"Open for comment",newest:"Newest",closing:"Closing soonest",nearest:"Nearest",
   Undecided:"Undecided",Permitted:"Approved",Rejected:"Refused",Withdrawn:"Withdrawn",Other:"Other",n:"applications",n1:"application",
   types:{Full:"Full",Outline:"Outline",Conditions:"Conditions",Heritage:"Heritage",Amendment:"Amendment",Trees:"Trees",Advertising:"Advert",Telecoms:"Telecoms",Other:"Other"},
-  kicker:"Planning application",ref:"Reference",close:"Comments close",est:"Estimated. Check with the council.",recv:"Received",type:"Type",view:"View on council website",write:"Write a comment",howto:"How to comment",lang:"Cymraeg",skip:"Skip to search",
+  kicker:"Planning application",ref:"Reference",close:"Comments close",est:"Estimated. Check with the council.",recv:"Received",type:"Type",view:"View on council website",write:"Write a comment",object:"Lodge a planning objection",objectNote:"Paid letter service from Planning Help. You send the letter yourself.",howto:"How to comment",lang:"Cymraeg",skip:"Skip to search",
   closeCard:"Close",days:n=>n<=0?"Closes today":n===1?"1 day left":n+" days left",closes:"Closes",
   group:n=>n+" in this group",gzoom:"Zoom in",gclear:"Show all",clu:(n,o)=>`${n} applications${o?`, ${o} open for comment`:""}. Show them in the list.`,
   fresh:"Data last updated",approx:"Pins are approximate: some locations come from the postcode, not the exact property.",noloc:"applications have no map location and are not shown.",nopc:"Postcode not found",
@@ -346,7 +347,7 @@ const T={en:{title:"Planning Map Cymru",sample:"Showing invented sample data, no
   show:"Dangos",sort:"Trefnu yn ôl",council:"Cyngor",allc:"Pob cyngor",all:"Pob un",open:"Ar agor am sylwadau",newest:"Mwyaf diweddar",closing:"Cau gyntaf",nearest:"Agosaf",
   Undecided:"Heb benderfynu",Permitted:"Cymeradwywyd",Rejected:"Gwrthodwyd",Withdrawn:"Tynnwyd yn ôl",Other:"Arall",n:"cais",n1:"cais",
   types:{Full:"Llawn",Outline:"Amlinellol",Conditions:"Amodau",Heritage:"Treftadaeth",Amendment:"Diwygiad",Trees:"Coed",Advertising:"Hysbyseb",Telecoms:"Telathrebu",Other:"Arall"},
-  kicker:"Cais cynllunio",ref:"Cyfeirnod",close:"Sylwadau'n cau",est:"Amcangyfrif. Gwiriwch gyda'r cyngor.",recv:"Derbyniwyd",type:"Math",view:"Gweld ar wefan y cyngor",write:"Ysgrifennu sylw",howto:"Sut i roi sylw",lang:"English",skip:"Neidio i'r chwilio",
+  kicker:"Cais cynllunio",ref:"Cyfeirnod",close:"Sylwadau'n cau",est:"Amcangyfrif. Gwiriwch gyda'r cyngor.",recv:"Derbyniwyd",type:"Math",view:"Gweld ar wefan y cyngor",write:"Ysgrifennu sylw",object:"Cyflwyno gwrthwynebiad cynllunio",objectNote:"Gwasanaeth llythyr â thâl gan Planning Help, yn Saesneg. Chi sy'n anfon y llythyr.",howto:"Sut i roi sylw",lang:"English",skip:"Neidio i'r chwilio",
   closeCard:"Cau",days:n=>n<=0?"Yn cau heddiw":n===1?"1 diwrnod ar ôl":n+" diwrnod ar ôl",closes:"Yn cau",
   group:n=>n+" yn y grŵp hwn",gzoom:"Chwyddo i mewn",gclear:"Dangos y cyfan",clu:(n,o)=>`${n} cais${o?`, ${o} ar agor am sylwadau`:""}. Dangos nhw yn y rhestr.`,
   fresh:"Diweddarwyd y data",approx:"Mae'r pinnau'n fras: daw rhai lleoliadau o'r cod post, nid o'r union eiddo.",noloc:"cais heb leoliad map ac nid ydynt yn cael eu dangos.",nopc:"Heb ganfod y cod post",
@@ -565,6 +566,14 @@ function placeLead(){const card=$("card");if(!sel||card.hidden){lead.setAttribut
 // ---- The application card: brought up with a short rise, its lines following one after another ----
 const locEl=document.createElement("div");locEl.className="locator";
 const locator=new maplibregl.Marker({element:locEl,anchor:"center"});
+// "Lodge a planning objection": a paid letter on objection.planninghelp.cymru (the Planning Help engine).
+// The button shows only once that letter is on sale there. Add ?objection=1 to this page's address to see it early.
+let OBJECT_ON=new URLSearchParams(location.search).get("objection")==="1";
+if(!OBJECT_ON)fetch("https://app.planninghelp.cymru/api/products").then(r=>r.json()).then(j=>{OBJECT_ON=(j.products||[]).some(x=>x.id==="objection"&&x.payReady);
+ if(OBJECT_ON&&sel!=null&&!$("card").hidden){const f=byId.get(sel);if(f)fillCard(f.properties);}}).catch(()=>{});
+function objectUrl(p){const q=new URLSearchParams({ref:p.ref||"",council:p.auth||"",address:(p.address||p.town||"").slice(0,300),desc:(p.desc||"").slice(0,600)});
+ if(/^https?:\/\//i.test(p.url||""))q.set("url",p.url);if(p.open&&p.close){q.set("close",p.close);if(p.close_estimated)q.set("est","1");}
+ return "https://objection.planninghelp.cymru/?"+q;}
 function fillCard(p){const t=T[lang],dl=daysLeft(p);
  $("card").innerHTML=`<article class="notice-card"><button class="x" type="button" aria-label="${t.closeCard}">×</button>
  <p class="kicker anim">${t.kicker}</p><h3 class="anim" id="cardh" tabindex="-1">${esc(p.desc)}</h3>
@@ -572,7 +581,9 @@ function fillCard(p){const t=T[lang],dl=daysLeft(p);
  <dl class="anim"><dt>${t.council}</dt><dd>${esc(p.auth)}</dd><dt>${t.ref}</dt><dd>${esc(p.ref)}</dd><dt>${t.type}</dt><dd>${t.types[p.type]}</dd><dt>${t.recv}</dt><dd>${esc(day(p.start))}</dd>
  ${p.open?`<dt>${t.close}</dt><dd><span class="close">${esc(day(p.close))}</span>${dl!==null?` · ${esc(t.days(dl))}`:""}${p.close_estimated?`<br>${t.est}`:""}</dd>`:""}</dl>
  <div class="acts anim">${/^https?:\/\//i.test(p.url||"")?`<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">${t.view}</a>`:""}
- ${p.state==="Undecided"?`<a class="btn alt" href="comment.html?id=${encodeURIComponent(p.name)}&lang=${lang}">${t.write}</a>`:""}</div></article>`;
+ ${p.state==="Undecided"?`<a class="btn alt" href="comment.html?id=${encodeURIComponent(p.name)}&lang=${lang}">${t.write}</a>`:""}
+ ${p.state==="Undecided"&&OBJECT_ON?`<a class="btn alt" href="${esc(objectUrl(p))}">${t.object}</a>`:""}</div>
+ ${p.state==="Undecided"&&OBJECT_ON?`<p class="objnote anim">${t.objectNote}</p>`:""}</article>`;
  $("card").setAttribute("aria-labelledby","cardh");$("card").querySelector(".x").onclick=closeCard;}
 function openApp(id,{from,keyboard}={}){const f=byId.get(id);if(!f)return;const card=$("card"),was=!card.hidden;if(isSheet()&&sheetAt!=="peek")setSheet("peek");
  sel=id;selFrom=from||null;fillCard(f.properties);card.hidden=false;
