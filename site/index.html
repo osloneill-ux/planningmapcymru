@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wales planning tracker</title>
 <meta name="description" content="Planning applications across Wales on a map, in Welsh and English. Search by postcode, see what's open for comment and go to the council's page to comment.">
-<meta name="theme-color" content="#22303a">
+<meta name="theme-color" content="#14181b">
 <meta property="og:type" content="website"><meta property="og:title" content="Wales planning tracker">
 <meta property="og:description" content="Planning applications across Wales on a map, in Welsh and English. Search by postcode and see what's open for comment.">
 <meta property="og:image" content="https://planningmapcymru.osl-oneill-492.workers.dev/share.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -13,186 +13,388 @@
 <link rel="stylesheet" href="style.css">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <style>
-body{display:flex;flex-direction:column;height:100vh;height:100dvh}
-.banner{background:var(--notice);color:var(--notice-ink);padding:6px 16px;font-size:var(--t-s);font-weight:700}.banner:empty{display:none}
-main{flex:1;display:flex;min-height:0}
-aside{width:400px;display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--line)}
-.find{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
-.find label{display:block;font-weight:700;margin-bottom:6px}
-#q{width:100%;min-height:48px;padding:0 14px;font:inherit;font-size:17px;border:2px solid var(--ink);border-radius:var(--r-s);background:#fff}
-#q::placeholder{color:#6b7880}
-.hint{font-size:var(--t-s);color:var(--ink-2);margin:6px 0 0}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.chip{min-height:44px;padding:0 14px;border:1px solid #aab5bb;background:#fff;color:var(--ink);border-radius:999px;font:inherit;font-size:var(--t-s);cursor:pointer;transition:background var(--m-in) var(--ease),transform var(--m-in) var(--ease)}
-.chip:hover{background:#eef2f3}
-.chip:active{transform:scale(.97)}
-.chip[aria-pressed=true]{background:var(--slate);border-color:var(--slate);color:#fff}
-.chip.open-chip[aria-pressed=true]{background:var(--notice);border-color:var(--notice-edge);color:var(--notice-ink)}
-.chip .sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
-#pcmsg{font-size:var(--t-s);color:var(--st-rejected);font-weight:700}#pcmsg:empty{display:none}#pcmsg{margin-top:8px}
-#count{padding:10px 16px 6px;font-weight:700;font-size:var(--t-s);color:var(--ink-2)}
-#list{overflow:auto;flex:1;margin:0;padding:0 8px 8px;list-style:none}
-#list li{padding:12px 10px 12px 12px;border-radius:var(--r-s);cursor:pointer;border-bottom:1px solid #edf0f1;box-shadow:inset 0 0 0 transparent;transition:background var(--m-in) var(--ease),box-shadow var(--m-in) var(--ease)}
-#list li:hover{background:#f0f4f5;box-shadow:inset 3px 0 0 #aab5bb}
-#list li[aria-current=true]{background:#fff7d6;box-shadow:inset 4px 0 0 var(--notice-edge)}
-#list li:focus-visible{outline:3px solid var(--slate);outline-offset:-3px;box-shadow:inset 7px 0 0 var(--notice);background:#fff7d6}
-#list .t{font-weight:700;line-height:1.3;display:block;margin:6px 0 2px}
-#list .a{display:block;color:var(--ink-2);font-size:var(--t-s)}
-#list .tags{display:flex;gap:6px;flex-wrap:wrap}
-#fresh{padding:10px 16px 14px;font-size:12px;color:var(--ink-2);border-top:1px solid var(--line);line-height:1.45}
-#fresh span{display:block}#fresh b{color:var(--ink)}
-#empty{padding:8px 16px 16px}#empty p{margin:0 0 10px;color:var(--ink-2)}
-#map{flex:1;position:relative}
-.legend{position:absolute;left:10px;bottom:10px;background:#fffffff2;padding:10px 12px;border-radius:var(--r-m);font-size:13px;box-shadow:0 2px 10px #22303a24;z-index:1;display:grid;gap:4px}
+/* The map page runs dark: a night map with the yellow site notice as the one bright thing.
+   (The reading pages keep the light paper look from style.css.) */
+:root{--d-bg:#121619;--d-side:#171b1e;--d-panel:#1f2428;--d-panel-2:#262c31;--d-line:#2e353a;--d-text:#eef1f2;--d-muted:#a3aeb4;
+  --c-Undecided:#7fb3e8;--c-Permitted:#5fcf97;--c-Rejected:#f07c74;--c-Withdrawn:#a9b4ba;--c-Other:#d8b26a;
+  --ease-enter:cubic-bezier(.22,1,.36,1)}
+html,body{height:100%}
+body{background:var(--d-bg);color:var(--d-text)}
+a{color:#ffe17a}
+main{display:grid;grid-template-columns:400px 1fr;grid-template-rows:auto 1fr;grid-template-areas:"top stage" "side stage";height:100vh;height:100dvh}
+.top{grid-area:top;background:var(--d-side);padding:14px 16px 0;border-right:1px solid var(--d-line)}
+.brand{display:flex;align-items:center;gap:12px;min-height:48px}
+.brand .mark{display:flex;align-items:center;gap:12px;color:var(--d-text);text-decoration:none;font-weight:800;font-size:19px;flex:1;min-height:44px}
+.brand .logo{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
+.brand .mark:hover span{text-decoration:underline 2px var(--notice);text-underline-offset:5px}
+.iconbtn{min-width:44px;min-height:44px;display:inline-grid;place-items:center;border-radius:999px;color:var(--d-text);background:none;border:1px solid transparent;cursor:pointer;font:inherit;font-size:var(--t-s);text-decoration:none;padding:0 10px;transition:background var(--m-in) var(--ease),border-color var(--m-in) var(--ease)}
+.iconbtn:hover{background:var(--d-panel-2)}
+.iconbtn.lang{border-color:#ffffff40;padding:0 14px}
+.banner{background:var(--notice);color:var(--notice-ink);padding:6px 12px;font-size:var(--t-s);font-weight:700;border-radius:var(--r-s);margin-top:10px}.banner:empty{display:none}
+.side{grid-area:side;display:flex;flex-direction:column;min-height:0;background:var(--d-side);border-right:1px solid var(--d-line)}
+.find{padding:14px 16px 12px}
+.search{position:relative}
+.search svg{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--d-muted);pointer-events:none}
+#q{width:100%;min-height:54px;padding:0 48px 0 20px;font:inherit;font-size:17px;color:var(--d-text);background:var(--d-panel);border:1px solid var(--d-line);border-radius:16px;transition:border-color var(--m-in) var(--ease),background var(--m-in) var(--ease)}
+#q::placeholder{color:#8d989e}
+#q:hover{border-color:#47525a}
+#q:focus{background:var(--d-panel-2)}
+.hint{font-size:var(--t-s);color:var(--d-muted);margin:8px 2px 0}
+#pcmsg{font-size:var(--t-s);color:var(--c-Rejected);font-weight:700;margin-top:8px}#pcmsg:empty{display:none}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.ctl label{display:block;font-size:13px;color:var(--d-muted);margin:0 0 6px 2px}
+.ctl select{width:100%;min-height:44px;font:inherit;font-size:var(--t-s);color:var(--d-text);background:var(--d-panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23eef1f2' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--d-line);border-radius:12px;padding:0 30px 0 12px;appearance:none;cursor:pointer;transition:border-color var(--m-in) var(--ease)}
+.ctl select:hover{border-color:#47525a}
+.ctl select option{background:var(--d-panel);color:var(--d-text)}
+#count{padding:6px 18px 8px;font-weight:700;font-size:var(--t-s);color:var(--d-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:40px}
+.group{display:none;align-items:center;gap:6px;background:var(--d-panel-2);border-radius:999px;padding:2px 4px 2px 12px;color:var(--d-text);font-weight:700}
+.group.on{display:inline-flex}
+.group button{min-height:36px;padding:0 10px;border-radius:999px;border:0;background:none;color:#ffe17a;font:inherit;font-size:13px;cursor:pointer}
+.group button:hover{background:#ffffff14}
+#list{overflow:auto;flex:1;margin:0;padding:2px 10px 10px;list-style:none}
+#list li{margin:0 0 6px}
+.row{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;padding:12px;border-radius:16px;border:1.5px solid transparent;background:none;color:var(--d-text);font:inherit;cursor:pointer;transition:background var(--m-in) var(--ease),border-color var(--m-in) var(--ease),transform var(--m-in) var(--ease)}
+.row:hover{background:var(--d-panel)}
+.row:active{transform:scale(.99)}
+.row[aria-current=true]{background:var(--d-panel);border-color:var(--notice);box-shadow:0 0 0 4px #ffd43b1f,0 10px 30px #0006}
+.row:focus-visible{outline:3px solid var(--notice);outline-offset:2px;box-shadow:none}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--d-panel-2);color:#fff;box-shadow:inset 0 0 0 3px var(--ring,#555)}
+.row .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;line-height:1.3;font-size:var(--t-m)}
+.row .m{display:block;font-size:13px;color:var(--d-muted);margin-top:4px}
+.row .st{font-weight:700}
+.row .right{display:grid;justify-items:end;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.pill.open{background:var(--notice);color:var(--notice-ink)}
+#empty{padding:8px 18px 16px}#empty p{margin:0 0 10px;color:var(--d-muted)}
+#empty .btn.alt{background:var(--d-panel);color:var(--d-text);border-color:var(--d-line)}
+#fresh{padding:10px 18px 14px;font-size:12px;color:var(--d-muted);border-top:1px solid var(--d-line);line-height:1.45}
+#fresh span{display:block}#fresh b{color:var(--d-text)}
+/* Map stage */
+#stage{grid-area:stage;position:relative;min-height:0}
+#map{position:absolute;inset:0}
+#arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.arc{fill:none;stroke:#ffd43b;stroke-opacity:.7;stroke-width:2;filter:drop-shadow(0 0 3px #ffd43b80);stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s var(--ease-enter) forwards}
+.flow{fill:none;stroke:#ffe17a;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:2 22;opacity:0;animation:flow 3.2s linear .6s forwards}
+.lead{fill:none;stroke:var(--notice);stroke-width:2;filter:drop-shadow(0 0 4px #ffd43b99)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes flow{0%{stroke-dashoffset:0;opacity:0}15%,80%{opacity:.9}100%{stroke-dashoffset:-96;opacity:0}}
+/* Cluster badge: a ring split by status, the count in the middle, open-for-comment count beneath */
+.clu .badge,.pin .badge{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%)}
+.clu{display:grid;justify-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--d-text)}
+.clu .ring{width:var(--s);height:var(--s);border-radius:50%;padding:4px;background:var(--g);box-shadow:0 8px 24px #000a;transition:transform var(--m-in) var(--ease)}
+.clu .ring b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--d-panel);font-size:15px}
+.clu:hover .ring{transform:scale(1.07)}
+.clu.on .ring{box-shadow:0 0 0 3px var(--notice),0 8px 24px #000a}
+.badge{display:inline-flex;align-items:center;gap:5px;background:var(--d-panel);border:1px solid var(--d-line);border-radius:10px;padding:4px 8px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 6px 16px #0008}
+.badge.open{color:#ffe17a}
+.pin{display:grid;justify-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;color:#fff;font:inherit}
+.pin .av{width:44px;height:44px;box-shadow:inset 0 0 0 3px var(--ring),0 8px 20px #000a;transition:transform var(--m-in) var(--ease)}
+.pin:hover .av{transform:scale(1.08)}
+.pin.on .av{box-shadow:inset 0 0 0 3px var(--ring),0 0 0 3px var(--notice),0 8px 20px #000a}
+.pop{animation:pop .5s var(--ease-enter) backwards}
+@keyframes pop{from{opacity:0;scale:.6}}
+.locator{width:60px;height:60px;border-radius:50%;border:2px solid var(--notice);box-shadow:0 0 18px #ffd43b80,inset 0 0 12px #ffd43b40;pointer-events:none}
+.locator::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid var(--notice);animation:ping 1.4s ease-out 3}
+@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}
+/* The application card: the site notice, brought up over the map */
+#card{position:absolute;top:16px;right:16px;width:360px;max-height:calc(100% - 32px);overflow:auto;z-index:5;overscroll-behavior:contain;border-radius:var(--r-s)}
+#card .notice-card{box-shadow:0 24px 60px #000c}
+#card h3{font-size:19px;padding-right:36px}
+#card h3:focus-visible{outline:2px dashed var(--notice-ink);outline-offset:4px;box-shadow:none}
+#card .x{position:absolute;top:16px;right:4px;width:44px;height:44px;border:0;border-radius:var(--r-s);background:none;color:var(--notice-ink);font-size:26px;cursor:pointer;z-index:2}
+#card .x:hover{background:#0000001a}
+#card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#card .btn{min-height:44px;padding:0 14px;font-size:var(--t-s)}
+#card .btn.alt{border-color:var(--notice-ink);color:var(--notice-ink);background:#fff8}
+#card .tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.legend{position:absolute;left:12px;bottom:12px;background:#171b1ee6;backdrop-filter:blur(6px);color:var(--d-text);padding:10px 12px;border-radius:14px;border:1px solid var(--d-line);font-size:13px;z-index:1;display:grid;gap:4px}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
-/* Popup: the site notice */
-.maplibregl-popup-content{padding:0;background:none;box-shadow:none;border-radius:var(--r-s);font:inherit}
-.maplibregl-popup-tip{border-top-color:var(--notice)!important;border-bottom-color:var(--notice)!important}
-.maplibregl-popup-close-button{font-size:24px;width:44px;height:44px;top:18px;right:2px;color:var(--notice-ink);z-index:2;border-radius:var(--r-s)}
-.maplibregl-popup-close-button:hover{background:#0000001a}
-.maplibregl-popup .notice-card{overflow:auto;overscroll-behavior:contain}
-.maplibregl-popup .notice-card h3{padding-right:30px}
-.maplibregl-popup{max-width:340px!important}
-.notice-card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.notice-card .btn{min-height:40px;padding:0 14px;font-size:var(--t-s)}
-.notice-card .btn.alt{border-color:var(--notice-ink);color:var(--notice-ink);background:#fff8}
-.notice-card .tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+/* MapLibre controls, dark */
+.maplibregl-ctrl-group{background:var(--d-panel);border:1px solid var(--d-line)}
+.maplibregl-ctrl-group:not(:empty){box-shadow:0 8px 20px #0008}
+.maplibregl-ctrl-group button+button{border-top:1px solid var(--d-line)}
+.maplibregl-ctrl button .maplibregl-ctrl-icon{filter:invert(1)}
+.maplibregl-ctrl-group button:hover{background-color:var(--d-panel-2)!important}
+.maplibregl-ctrl-attrib.maplibregl-compact{background:var(--d-panel);color:var(--d-muted)}
+.maplibregl-ctrl-attrib a{color:#ffe17a}
+.maplibregl-ctrl-attrib-button{filter:invert(1)}
 @media(max-width:760px){
- body{height:auto;min-height:100dvh}
- main{flex-direction:column}
- #map{order:-1;flex:none;height:60vh;height:60svh}
- aside{width:100%;border-right:0;border-top:1px solid var(--line)}
+ main{display:flex;flex-direction:column;height:auto}
+ #stage{order:1}.side{order:2}
+ .top{padding:10px 12px 8px;border:0}
+ .brand .mark{font-size:16px}.brand .logo{width:40px;height:40px}
+ #stage{height:62vh;height:62svh}
+ .controls{grid-template-columns:1fr 1fr}
+ .ctl.council{grid-column:1/-1}
  #list{overflow:visible;flex:none}
  .legend{display:none}
- /* Map buttons at thumb size on phones */
+ #card{top:auto;bottom:8px;left:8px;right:8px;width:auto;max-height:calc(100% - 16px)}
+ #card h3{font-size:17px}
  .maplibregl-ctrl-group button{width:44px;height:44px}
  .maplibregl-ctrl-attrib.maplibregl-compact{min-height:44px;padding-right:44px}
  .maplibregl-ctrl-attrib-button{width:44px;height:44px;background-position:center;background-repeat:no-repeat}
- .bar .mark span{font-size:16px}
 }
-.maplibregl-popup .notice-card h3{font-size:18px}
-.maplibregl-popup{z-index:3}
-@media(max-width:760px){
- .maplibregl-popup .notice-card{padding:12px 14px 12px}
- .maplibregl-popup .notice-card h3{font-size:16px;margin-bottom:4px}
- .maplibregl-popup .notice-card .where,.maplibregl-popup .notice-card .tags{margin-bottom:6px;font-size:var(--t-s)}
- .maplibregl-popup .notice-card dl{font-size:13px}
- .maplibregl-popup .notice-card .acts{margin-top:8px}
-}
+@media (prefers-reduced-motion:reduce){.arc{stroke-dasharray:none;stroke-dashoffset:0}.flow,.locator::after{display:none}}
 </style></head><body>
 <a class="skip" href="#q" id="skip">Skip to search</a>
-<header class="bar">
- <a class="mark" href="./" id="home"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><rect x="12" y="10" width="2.5" height="18" rx="1" fill="#9fb0ba"/><rect x="2" y="1" width="22" height="15" rx="2" fill="#ffd43b"/><rect x="6" y="5" width="14" height="2" rx="1" fill="#1d1a05"/><rect x="6" y="9" width="9" height="2" rx="1" fill="#1d1a05"/></svg><span id="title"></span></a>
- <nav><a id="howto" href="guide.html"></a><button id="lang" class="lang" type="button"></button></nav>
+<main>
+<header class="top">
+ <div class="brand">
+  <a class="mark" href="./" id="home"><span class="logo"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><rect x="12" y="10" width="2.5" height="18" rx="1" fill="#9fb0ba"/><rect x="2" y="1" width="22" height="15" rx="2" fill="#ffd43b"/><rect x="6" y="5" width="14" height="2" rx="1" fill="#1d1a05"/><rect x="6" y="9" width="9" height="2" rx="1" fill="#1d1a05"/></svg></span><span id="title"></span></a>
+  <a class="iconbtn" id="howto" href="guide.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5"/></svg></a>
+  <button id="lang" class="iconbtn lang" type="button"></button>
+ </div>
+ <div class="banner" id="banner"></div>
 </header>
-<div class="banner" id="banner"></div>
-<main><aside>
+<aside class="side">
  <div class="find">
-  <label for="q" id="qlabel"></label>
-  <input id="q" type="search" autocomplete="postal-code">
+  <label for="q" class="sr" id="qlabel" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></label>
+  <div class="search"><input id="q" type="search" autocomplete="postal-code"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
   <p class="hint" id="qhint"></p>
   <div id="pcmsg" role="status" aria-live="polite"></div>
-  <div class="chips" id="chips" role="group"></div>
+  <div class="controls">
+   <div class="ctl"><label for="show" id="l_show"></label><select id="show"></select></div>
+   <div class="ctl"><label for="sort" id="l_sort"></label><select id="sort"></select></div>
+   <div class="ctl council"><label for="council" id="l_council"></label><select id="council"></select></div>
+  </div>
  </div>
- <div id="count" aria-live="polite"></div>
+ <div id="count" aria-live="polite"><span id="n"></span><span class="group" id="group"><span id="gtxt"></span><button type="button" id="gzoom"></button><button type="button" id="gclear"></button></span></div>
  <ul id="list"></ul>
  <div id="empty" hidden><p id="nonetxt"></p><button type="button" class="btn alt" id="clear"></button></div>
  <div id="fresh"></div>
-</aside><div id="map"><div class="legend" id="legend"></div></div></main>
+</aside>
+<div id="stage"><div id="map"></div><div class="legend" id="legend"></div><section id="card" hidden aria-live="polite"></section></div>
+</main>
 <script src="data.js"></script>
 <script>
-const COL={Undecided:"#2d5b8a",Permitted:"#2e7a4d",Rejected:"#b3261e",Withdrawn:"#6f7b83",Other:"#8a6a2f"};
-const NOTICE="#ffd43b",SLATE="#22303a";
-const STATES=Object.keys(COL);
+// Status colours on the dark map (lighter than the light-page tags so they read on dark).
+const STATES=["Undecided","Permitted","Rejected","Withdrawn","Other"];
+const CSSV=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COL=Object.fromEntries(STATES.map(s=>[s,CSSV("--c-"+s)]));
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const EASE="cubic-bezier(.22,1,.36,1)";
+// Line icons per PlanIt application type (24px grid, drawn with the current colour).
+const ICON={Full:'<path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1z"/>',
+ Outline:'<path stroke-dasharray="2.5 2.5" d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/>',
+ Conditions:'<path d="M10 6h10M10 12h10M10 18h10M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2L7.5 11M4 18l1.2 1.2L7.5 17"/>',
+ Heritage:'<path d="M3 9l9-5 9 5M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3 20h18"/>',
+ Amendment:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',
+ Trees:'<path d="M12 21v-5M12 3l-6 7h3.5L6 15h12l-3.5-5H18z"/>',
+ Advertising:'<path d="M4 5h16v9H4zM8 14v6M16 14v6M8 9.5h8"/>',
+ Telecoms:'<path d="M12 9v12M8.5 21L12 9l3.5 12M7.5 5.5a6.5 6.5 0 0 1 9 0M9.8 7.8a3.2 3.2 0 0 1 4.4 0"/>',
+ Other:'<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8.5"/>'};
+const ico=(type,size=24)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[type]||ICON.Other}</svg>`;
 const T={en:{title:"Wales planning tracker",sample:"Showing invented sample data, not real applications.",qlabel:"Find applications near you",q:"Postcode, place or reference",qhint:"Type a postcode and press Enter to go there, or type a word to filter the list.",
-  open:"Open for comment",all:"All",Undecided:"Undecided",Permitted:"Approved",Rejected:"Refused",Withdrawn:"Withdrawn",Other:"Other",n:"applications",n1:"application",filters:"Filter by status",
-  kicker:"Planning application",council:"Council",ref:"Reference",close:"Comments close",est:"Estimated. Check with the council.",recv:"Received",view:"View on council website",write:"Write a comment",howto:"How to comment",lang:"Cymraeg",skip:"Skip to search",guide:"Guide",none:"No applications match this search and these filters.",clear:"Clear search and filters",
+  show:"Show me",sort:"Sort by",council:"Council",allc:"All councils",all:"All",open:"Open for comment",newest:"Newest",closing:"Closing soonest",nearest:"Nearest",
+  Undecided:"Undecided",Permitted:"Approved",Rejected:"Refused",Withdrawn:"Withdrawn",Other:"Other",n:"applications",n1:"application",
+  types:{Full:"Full",Outline:"Outline",Conditions:"Conditions",Heritage:"Heritage",Amendment:"Amendment",Trees:"Trees",Advertising:"Advert",Telecoms:"Telecoms",Other:"Other"},
+  kicker:"Planning application",ref:"Reference",close:"Comments close",est:"Estimated. Check with the council.",recv:"Received",type:"Type",view:"View on council website",write:"Write a comment",howto:"How to comment",lang:"Cymraeg",skip:"Skip to search",
+  closeCard:"Close",days:n=>n<=0?"Closes today":n===1?"1 day left":n+" days left",closes:"Closes",
+  group:n=>n+" in this group",gzoom:"Zoom in",gclear:"Show all",clu:(n,o)=>`${n} applications${o?`, ${o} open for comment`:""}. Show them in the list.`,
   fresh:"Data last updated",approx:"Pins are approximate: some locations come from the postcode, not the exact property.",noloc:"applications have no map location and are not shown.",nopc:"Postcode not found",
-  credit:"Planning data from PlanIt, gathered from council registers."},
+  credit:"Planning data from PlanIt, gathered from council registers.",none:"No applications match this search and these filters.",clear:"Clear search and filters",km:"km"},
  cy:{title:"Traciwr cynllunio Cymru",sample:"Yn dangos data sampl ffug, nid ceisiadau go iawn.",qlabel:"Dod o hyd i geisiadau yn agos atoch",q:"Cod post, lle neu gyfeirnod",qhint:"Teipiwch god post a gwasgwch Enter i fynd yno, neu teipiwch air i hidlo'r rhestr.",
-  open:"Ar agor am sylwadau",all:"Pob un",Undecided:"Heb benderfynu",Permitted:"Cymeradwywyd",Rejected:"Gwrthodwyd",Withdrawn:"Tynnwyd yn ôl",Other:"Arall",n:"cais",n1:"cais",filters:"Hidlo yn ôl statws",
-  kicker:"Cais cynllunio",council:"Cyngor",ref:"Cyfeirnod",close:"Sylwadau'n cau",est:"Amcangyfrif. Gwiriwch gyda'r cyngor.",recv:"Derbyniwyd",view:"Gweld ar wefan y cyngor",write:"Ysgrifennu sylw",howto:"Sut i roi sylw",lang:"English",skip:"Neidio i'r chwilio",guide:"Canllaw",none:"Dim ceisiadau'n cyfateb i'r chwilio a'r hidlwyr hyn.",clear:"Clirio'r chwilio a'r hidlwyr",
+  show:"Dangos",sort:"Trefnu yn ôl",council:"Cyngor",allc:"Pob cyngor",all:"Pob un",open:"Ar agor am sylwadau",newest:"Mwyaf diweddar",closing:"Cau gyntaf",nearest:"Agosaf",
+  Undecided:"Heb benderfynu",Permitted:"Cymeradwywyd",Rejected:"Gwrthodwyd",Withdrawn:"Tynnwyd yn ôl",Other:"Arall",n:"cais",n1:"cais",
+  types:{Full:"Llawn",Outline:"Amlinellol",Conditions:"Amodau",Heritage:"Treftadaeth",Amendment:"Diwygiad",Trees:"Coed",Advertising:"Hysbyseb",Telecoms:"Telathrebu",Other:"Arall"},
+  kicker:"Cais cynllunio",ref:"Cyfeirnod",close:"Sylwadau'n cau",est:"Amcangyfrif. Gwiriwch gyda'r cyngor.",recv:"Derbyniwyd",type:"Math",view:"Gweld ar wefan y cyngor",write:"Ysgrifennu sylw",howto:"Sut i roi sylw",lang:"English",skip:"Neidio i'r chwilio",
+  closeCard:"Cau",days:n=>n<=0?"Yn cau heddiw":n===1?"1 diwrnod ar ôl":n+" diwrnod ar ôl",closes:"Yn cau",
+  group:n=>n+" yn y grŵp hwn",gzoom:"Chwyddo i mewn",gclear:"Dangos y cyfan",clu:(n,o)=>`${n} cais${o?`, ${o} ar agor am sylwadau`:""}. Dangos nhw yn y rhestr.`,
   fresh:"Diweddarwyd y data",approx:"Mae'r pinnau'n fras: daw rhai lleoliadau o'r cod post, nid o'r union eiddo.",noloc:"cais heb leoliad map ac nid ydynt yn cael eu dangos.",nopc:"Heb ganfod y cod post",
-  credit:"Data cynllunio gan PlanIt, wedi'i gasglu o gofrestrau cynghorau."}};
-let lang=new URLSearchParams(location.search).get("lang")==="cy"?"cy":"en",state="all",onlyOpen=false,text="",pcMarker=null,popup=null,sel=null,selFrom=null;
+  credit:"Data cynllunio gan PlanIt, wedi'i gasglu o gofrestrau cynghorau.",none:"Dim ceisiadau'n cyfateb i'r chwilio a'r hidlwyr hyn.",clear:"Clirio'r chwilio a'r hidlwyr",km:"km"}};
+Object.assign(T.en,{ring:"Rings show the mix of decisions in each group"});
+Object.assign(T.cy,{ring:"Mae'r cylchoedd yn dangos cymysgedd y penderfyniadau ym mhob grŵp"});
+let lang=new URLSearchParams(location.search).get("lang")==="cy"?"cy":"en";
+let show="all",sort="newest",council="all",text="",here=null,pcMarker=null;
+let groupIds=null,groupCid=null,groupLL=null,sel=null,selFrom=null,mapKey=null,first=true;
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 // Browsers have no Welsh month names, so Welsh dates are built by hand.
 const MIS=["Ion","Chwef","Maw","Ebr","Mai","Meh","Gorff","Awst","Medi","Hyd","Tach","Rhag"];
 const day=d=>{const x=d&&new Date(d+"T12:00:00");if(!x||isNaN(x))return d||"";
  return lang==="cy"?x.getDate()+" "+MIS[x.getMonth()]+" "+x.getFullYear():x.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});};
-const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/positron",bounds:[[-5.35,51.35],[-2.65,53.45]],fitBoundsOptions:{padding:12},
+const noon=new Date();noon.setHours(12,0,0,0);
+const daysLeft=p=>p.open&&p.close?Math.round((new Date(p.close+"T12:00:00")-noon)/864e5):null;
+const km=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b[1]-a[1])*r,dn=(b[0]-a[0])*r,x=Math.sin(dl/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x));};
+const CLOCK='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+
+// Tidy the data once: a known status and type on every record, the estimated-date flag as true/false.
+for(const f of DATA.features){const p=f.properties;
+ if(!STATES.includes(p.state))p.state="Other";
+ if(!ICON[p.type])p.type="Other";
+ p.close_estimated=p.close_estimated===true||p.close_estimated==="true";}
+const byId=new Map(DATA.features.map(f=>[f.properties.id,f]));
+const COUNCILS=[...new Set(DATA.features.map(f=>f.properties.auth))].sort();
+
+// What the map shows: status, council and search text. The list may narrow further to one map group.
+function onMap(){const q=text.toLowerCase();return DATA.features.filter(f=>{const p=f.properties;
+ return(show==="all"||(show==="open"?p.open:p.state===show))&&(council==="all"||p.auth===council)
+  &&(!q||(p.desc+" "+p.address+" "+p.town+" "+p.ref+" "+p.auth).toLowerCase().includes(q));});}
+function sorted(fs){const a=fs.slice();
+ if(sort==="nearest"&&here)a.sort((x,y)=>km(here,x.geometry.coordinates)-km(here,y.geometry.coordinates));
+ else if(sort==="closing")a.sort((x,y)=>(y.properties.open-x.properties.open)||(x.properties.open?x.properties.close.localeCompare(y.properties.close):y.properties.start.localeCompare(x.properties.start)));
+ else a.sort((x,y)=>y.properties.start.localeCompare(x.properties.start));return a;}
+const opts=(el,list,cur)=>{el.innerHTML=list.map(([v,l,dis])=>`<option value="${esc(v)}"${v===cur?" selected":""}${dis?" disabled":""}>${esc(l)}</option>`).join("");};
+function tags(p){const t=T[lang];return `<span class="tag st-${esc(p.state)}">${t[p.state]}</span>${p.open?`<span class="tag notice">${t.open}</span>`:""}`;}
+
+function row(f){const t=T[lang],p=f.properties,dl=daysLeft(p),c=COL[p.state];
+ const dist=here&&sort==="nearest"?` · ${km(here,f.geometry.coordinates).toFixed(1)} ${t.km}`:"";
+ return `<li><button type="button" class="row" data-id="${p.id}" aria-current="${p.id===sel}">
+  <span class="av" style="--ring:${c}">${ico(p.type)}</span>
+  <span><span class="t">${esc(p.desc)}</span><span class="m"><span class="st" style="color:${c}">${t[p.state]}</span> · ${t.types[p.type]} · ${esc(p.town||p.auth)} · ${esc(day(p.start))}${dist}</span></span>
+  <span class="right">${dl!==null?`<span class="pill open">${CLOCK}${esc(t.days(dl))}</span>`:""}</span></button></li>`;}
+
+function render(){const t=T[lang];document.documentElement.lang=lang;
+ $("title").textContent=t.title;$("banner").textContent=DATA.sample?t.sample:"";$("q").placeholder=t.q;$("qlabel").textContent=t.qlabel;$("qhint").textContent=t.qhint;
+ $("lang").textContent=t.lang;$("lang").lang=lang==="en"?"cy":"en";$("howto").href="guide.html?lang="+lang;$("howto").setAttribute("aria-label",t.howto);$("howto").title=t.howto;
+ $("skip").textContent=t.skip;$("home").href="./?lang="+lang;
+ $("l_show").textContent=t.show;$("l_sort").textContent=t.sort;$("l_council").textContent=t.council;
+ opts($("show"),[["all",t.all],["open",t.open],...STATES.map(s=>[s,t[s]])],show);
+ opts($("sort"),[["newest",t.newest],["closing",t.closing],["nearest",t.nearest,!here]],sort);
+ opts($("council"),[["all",t.allc],...COUNCILS.map(c=>[c,c])],council);
+ const mf=onMap(),key=show+"|"+council+"|"+text;
+ if(key!==mapKey&&map.getSource("apps")){mapKey=key;map.getSource("apps").setData({type:"FeatureCollection",features:mf});clearMarkers();}
+ const lf=groupIds?mf.filter(f=>groupIds.has(f.properties.id)):mf;
+ $("n").textContent=lf.length+" "+(lf.length===1?t.n1:t.n);
+ $("group").classList.toggle("on",!!groupIds);$("gtxt").textContent=groupIds?t.group(lf.length):"";$("gzoom").textContent=t.gzoom;$("gclear").textContent=t.gclear;
+ $("list").innerHTML=sorted(lf).slice(0,200).map(row).join("");
+ $("list").hidden=!lf.length;$("empty").hidden=lf.length>0;$("nonetxt").textContent=t.none;$("clear").textContent=t.clear;
+ $("fresh").innerHTML=(DATA.last_ok_run?`<span><b>${t.fresh}:</b> ${esc(DATA.last_ok_run)} UTC</span>`:"")+(DATA.without_location?`<span>${esc(DATA.without_location)} ${t.noloc}</span>`:"")+`<span>${t.approx}</span><span>${t.credit}</span>`;
+ $("legend").innerHTML=STATES.filter(s=>s!=="Other").map(s=>`<div><span class="dot" style="background:${COL[s]}"></span>${t[s]}</div>`).join("")
+  +`<div><span class="dot" style="background:var(--notice)"></span>${t.open}</div><div style="color:var(--d-muted);max-width:190px;margin-top:4px">${t.ring}</div>`;
+ $("card").setAttribute("aria-label",t.kicker);
+ if(sel&&!$("card").hidden)fillCard(byId.get(sel).properties);}
+const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/dark",bounds:[[-5.35,51.35],[-2.65,53.45]],fitBoundsOptions:{padding:24},
  attributionControl:{compact:true,customAttribution:'Planning data: <a href="https://www.planit.org.uk/" target="_blank" rel="noopener">PlanIt</a> from council registers. Postcodes: <a href="https://postcodes.io/" target="_blank" rel="noopener">Postcodes.io</a> (contains OS data © Crown copyright and database right; Royal Mail data © Royal Mail copyright and database right)'}});
-map.addControl(new maplibregl.NavigationControl(),"top-right");
-// Start the credits folded (the "i" button opens them) so they don't cover the map on phones.
-// MapLibre opens them when the map data first reports its sources, so fold once at that point.
+map.addControl(new maplibregl.NavigationControl(),"top-left");
+const geo=new maplibregl.GeolocateControl();map.addControl(geo,"top-left");
+geo.on("geolocate",e=>{here=[e.coords.longitude,e.coords.latitude];sort="nearest";render();});
+// Start the credits folded (the "i" button opens them); MapLibre opens them when the sources first report in.
 {let folded=false;const fold=()=>{const at=document.querySelector("details.maplibregl-ctrl-attrib.maplibregl-compact");
  if(!folded&&at&&at.hasAttribute("open")){at.removeAttribute("open");at.classList.remove("maplibregl-compact-show");folded=true;map.off("sourcedata",fold);}};
  map.on("sourcedata",fold);}
-map.addControl(new maplibregl.GeolocateControl(),"top-right");
-function filtered(){const q=text.toLowerCase();return DATA.features.filter(f=>{const p=f.properties;
-  return(state==="all"||p.state===state)&&(!onlyOpen||p.open)&&(!q||(p.desc+" "+p.address+" "+p.town+" "+p.ref+" "+p.auth).toLowerCase().includes(q));});}
-function tags(p){const t=T[lang];return `<span class="tag st-${esc(p.state)}">${t[p.state]}</span>${p.open?`<span class="tag notice">${t.open}</span>`:""}`;}
-function card(p){const t=T[lang];return `<article class="notice-card"><p class="kicker">${t.kicker}</p><h3>${esc(p.desc)}</h3>
- <p class="where">${esc(p.address||p.town)}</p><div class="tags">${tags(p)}</div>
- <dl><dt>${t.council}</dt><dd>${esc(p.auth)}</dd><dt>${t.ref}</dt><dd>${esc(p.ref)}</dd><dt>${t.recv}</dt><dd>${esc(day(p.start))}</dd>
- ${p.open?`<dt>${t.close}</dt><dd><span class="close">${esc(day(p.close))}</span>${p.close_estimated?`<br>${t.est}`:""}</dd>`:""}</dl>
- <div class="acts">${/^https?:\/\//i.test(p.url||"")?`<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">${t.view}</a>`:""}
- ${p.state==="Undecided"?`<a class="btn alt" href="comment.html?id=${encodeURIComponent(p.name)}&lang=${lang}">${t.write}</a>`:""}</div></article>`;}
-// Open the site notice for one application: the pin sits low in the map and the card stands above it,
-// so the whole card (and its buttons) is on screen. Only one card is open at a time.
-function show(f,from){if(!f)return;const p=typeof f.properties.close_estimated==="string"?{...f.properties,close_estimated:f.properties.close_estimated==="true"}:f.properties;
- const h=map.getContainer().clientHeight;
- if(popup)popup.remove();
- sel=p.id;selFrom=from||null;markSel();
- map.flyTo({center:f.geometry.coordinates,zoom:Math.max(map.getZoom(),14),offset:[0,Math.round(h/2-56)]});
- popup=new maplibregl.Popup({maxWidth:"340px",anchor:"bottom",offset:14}).setLngLat(f.geometry.coordinates).setHTML(card(p)).addTo(map);
- popup.getElement().querySelector(".notice-card").style.maxHeight=Math.max(200,h-84)+"px";
- popup.on("close",()=>{if(sel===p.id){sel=null;markSel();}});}
-function markSel(){for(const li of $("list").children)li.setAttribute("aria-current",li.dataset.id==sel?"true":"false");
- if(map.getLayer("sel"))map.setFilter("sel",["==",["get","id"],sel??-1]);}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&popup&&popup.isOpen()){const back=selFrom;popup.remove();popup=null;if(back&&back.isConnected)back.focus();}});
-function render(){const t=T[lang],fs=filtered();document.documentElement.lang=lang;
- $("title").textContent=t.title;$("banner").textContent=DATA.sample?t.sample:"";$("q").placeholder=t.q;$("qlabel").textContent=t.qlabel;$("qhint").textContent=t.qhint;
- $("lang").textContent=t.lang;$("lang").lang=lang==="en"?"cy":"en";$("howto").innerHTML=`<span class="long">${t.howto}</span><span class="short">${t.guide}</span>`;$("howto").href="guide.html?lang="+lang;$("skip").textContent=t.skip;$("home").href="./?lang="+lang;
- $("chips").setAttribute("aria-label",t.filters);
- $("chips").innerHTML=["all",...STATES].map(s=>`<button type="button" class="chip" data-s="${s}" aria-pressed="${state===s}">${s==="all"?"":`<span class="sw" style="background:${COL[s]}"></span>`}${t[s]}</button>`).join("")
-   +`<button type="button" class="chip open-chip" data-o="1" aria-pressed="${onlyOpen}">${t.open}</button>`;
- $("count").textContent=fs.length+" "+(fs.length===1?t.n1:t.n);
- $("fresh").innerHTML=(DATA.last_ok_run?`<span><b>${t.fresh}:</b> ${esc(DATA.last_ok_run)} UTC</span>`:"")+(DATA.without_location?`<span>${esc(DATA.without_location)} ${t.noloc}</span>`:"")+`<span>${t.approx}</span><span>${t.credit}</span>`;
- $("empty").hidden=fs.length>0;$("list").hidden=!fs.length;$("nonetxt").textContent=t.none;$("clear").textContent=t.clear;
- $("legend").innerHTML=STATES.map(s=>`<div><span class="dot" style="background:${COL[s]}"></span>${t[s]}</div>`).join("")+`<div><span class="dot" style="background:#fff;box-shadow:inset 0 0 0 3px ${NOTICE}"></span>${t.open}</div>`;
- $("list").innerHTML=fs.slice().sort((a,b)=>b.properties.start.localeCompare(a.properties.start)).slice(0,200).map(f=>{const p=f.properties;
-   return `<li tabindex="0" data-id="${p.id}" aria-current="${p.id==sel}"><span class="tags">${tags(p)}</span><span class="t">${esc(p.desc)}</span><span class="a">${esc(p.address||p.town)}</span><span class="a">${esc(p.auth)}, ${t.recv.toLowerCase()} ${esc(day(p.start))}</span></li>`}).join("");
- if(map.getSource("apps"))map.getSource("apps").setData({type:"FeatureCollection",features:fs});}
-$("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.o)onlyOpen=!onlyOpen;else state=b.dataset.s;render();};
+
+// ---- Markers: built from the clustered source as HTML, so they can carry rings, icons and badges ----
+const mk=new Map();
+function clearMarkers(){for(const m of mk.values())m.remove();mk.clear();}
+function clusterEl(p,ll){const n=p.point_count,s=Math.round(46+Math.min(30,Math.sqrt(n)*3));let acc=0;
+ const stops=STATES.filter(st=>p[st]).map(st=>{const a=acc;acc+=p[st]/n*100;return `${COL[st]} ${a.toFixed(1)}% ${acc.toFixed(1)}%`;}).join(",");
+ const el=document.createElement("button");el.type="button";el.className="clu";el.style.setProperty("--s",s+"px");el.style.setProperty("--g",`conic-gradient(${stops})`);
+ el.setAttribute("aria-label",T[lang].clu(n,p.open));
+ el.innerHTML=`<span class="ring"><b>${esc(p.point_count_abbreviated)}</b></span>${p.open?`<span class="badge open">${CLOCK}${p.open}</span>`:""}`;
+ if(groupCid===p.cluster_id)el.classList.add("on");
+ el.onclick=e=>{e.stopPropagation();showGroup(p.cluster_id,ll);};return el;}
+function pointEl(p){const t=T[lang],dl=daysLeft(p),el=document.createElement("button");el.type="button";el.className="pin"+(p.id===sel?" on":"");
+ el.setAttribute("aria-label",`${p.desc}. ${t[p.state]}${dl!==null?". "+t.days(dl):""}`);
+ el.innerHTML=`<span class="av" style="--ring:${COL[p.state]}">${ico(p.type,22)}</span>${dl!==null?`<span class="badge open">${CLOCK}${dl<=0?0:dl}</span>`:""}`;
+ el.onclick=e=>{e.stopPropagation();openApp(p.id,{from:el,keyboard:e.detail===0});};return el;}
+function syncMarkers(){if(!map.getSource("apps")||!map.isSourceLoaded("apps"))return;
+ const seen=new Set(),clusters=[];let i=0;
+ for(const f of map.querySourceFeatures("apps")){const p=f.properties,key=p.cluster?"c"+p.cluster_id:"p"+p.id;if(seen.has(key))continue;seen.add(key);
+  const ll=f.geometry.coordinates;if(p.cluster)clusters.push({id:p.cluster_id,ll});
+  if(!mk.has(key)){const el=p.cluster?clusterEl(p,ll):pointEl(p);
+   // Pop the marker's inner parts, never the marker box itself: MapLibre places markers with transform.
+   if(!RM){const d=(first?300+Math.min(i++*35,700):0)+"ms";for(const c of el.children){c.classList.add("pop");c.style.animationDelay=d;}}
+   mk.set(key,new maplibregl.Marker({element:el,anchor:"center"}).setLngLat(ll).addTo(map));}}
+ for(const[k,m]of mk)if(!seen.has(k)){m.remove();mk.delete(k);}
+ const ek=clusters.map(c=>c.id).sort().join(",");
+ if(ek!==edgeKey){edgeKey=ek;edges=mst(clusters);buildArcs();}
+ first=false;}
+let syncQueued=false;const queueSync=()=>{if(syncQueued)return;syncQueued=true;setTimeout(()=>{syncQueued=false;syncMarkers();},30);};
+
+// ---- Arcs: the groups joined by curved lines (a shortest-path tree), fading out as you zoom in ----
+const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");svg.id="arcs";svg.setAttribute("aria-hidden","true");
+const arcG=document.createElementNS(NS,"g"),lead=document.createElementNS(NS,"path");lead.setAttribute("class","lead");svg.append(arcG,lead);
+let edges=[],arcEls=[],edgeKey="";
+function mst(pts){const n=pts.length;if(n<2||n>90)return[];const P=pts.map(p=>map.project(p.ll)),inT=Array(n).fill(false),best=Array(n).fill(Infinity),par=Array(n).fill(-1),E=[];best[0]=0;
+ for(let k=0;k<n;k++){let u=-1;for(let i=0;i<n;i++)if(!inT[i]&&(u<0||best[i]<best[u]))u=i;inT[u]=true;if(par[u]>=0)E.push([pts[par[u]].ll,pts[u].ll]);
+  for(let v=0;v<n;v++)if(!inT[v]){const d=Math.hypot(P[u].x-P[v].x,P[u].y-P[v].y);if(d<best[v]){best[v]=d;par[v]=u;}}}return E;}
+const arcPath=(a,b,bend=.2)=>{const dx=b.x-a.x,dy=b.y-a.y;return `M${a.x.toFixed(1)},${a.y.toFixed(1)} Q${((a.x+b.x)/2-dy*bend).toFixed(1)},${((a.y+b.y)/2+dx*bend).toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}`;};
+function buildArcs(){arcG.innerHTML="";arcEls=edges.map(()=>{const a=document.createElementNS(NS,"path"),f=document.createElementNS(NS,"path");
+ a.setAttribute("class","arc");a.setAttribute("pathLength","1");f.setAttribute("class","flow");arcG.append(a,f);return[a,f];});placeArcs();}
+function placeArcs(){arcG.style.opacity=Math.max(0,Math.min(1,(12.4-map.getZoom())/1.4));
+ edges.forEach(([A,B],i)=>{const d=arcPath(map.project(A),map.project(B));arcEls[i][0].setAttribute("d",d);arcEls[i][1].setAttribute("d",d);});placeLead();}
+// The leader line from the chosen application to its card.
+function placeLead(){const card=$("card");if(!sel||card.hidden){lead.setAttribute("d","");return;}
+ const p=map.project(byId.get(sel).geometry.coordinates),mr=map.getContainer().getBoundingClientRect(),cr=card.getBoundingClientRect();
+ const L=cr.left-mr.left,R=cr.right-mr.left,Tp=cr.top-mr.top,B=cr.bottom-mr.top;
+ if(p.x>=L&&p.x<=R&&p.y>=Tp&&p.y<=B){lead.setAttribute("d","");return;}
+ const phone=cr.width>mr.width*.8,tgt=phone?{x:Math.max(L+20,Math.min(R-20,p.x)),y:Tp}:{x:L,y:Math.max(Tp+24,Math.min(B-24,p.y))};
+ lead.setAttribute("d",arcPath(p,tgt,.12));}
+// ---- The application card: brought up with a short rise, its lines following one after another ----
+const locEl=document.createElement("div");locEl.className="locator";
+const locator=new maplibregl.Marker({element:locEl,anchor:"center"});
+function fillCard(p){const t=T[lang],dl=daysLeft(p);
+ $("card").innerHTML=`<article class="notice-card"><button class="x" type="button" aria-label="${t.closeCard}">×</button>
+ <p class="kicker anim">${t.kicker}</p><h3 class="anim" id="cardh" tabindex="-1">${esc(p.desc)}</h3>
+ <p class="where anim">${esc(p.address||p.town)}</p><div class="tags anim">${tags(p)}</div>
+ <dl class="anim"><dt>${t.council}</dt><dd>${esc(p.auth)}</dd><dt>${t.ref}</dt><dd>${esc(p.ref)}</dd><dt>${t.type}</dt><dd>${t.types[p.type]}</dd><dt>${t.recv}</dt><dd>${esc(day(p.start))}</dd>
+ ${p.open?`<dt>${t.close}</dt><dd><span class="close">${esc(day(p.close))}</span>${dl!==null?` · ${esc(t.days(dl))}`:""}${p.close_estimated?`<br>${t.est}`:""}</dd>`:""}</dl>
+ <div class="acts anim">${/^https?:\/\//i.test(p.url||"")?`<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">${t.view}</a>`:""}
+ ${p.state==="Undecided"?`<a class="btn alt" href="comment.html?id=${encodeURIComponent(p.name)}&lang=${lang}">${t.write}</a>`:""}</div></article>`;
+ $("card").setAttribute("aria-labelledby","cardh");$("card").querySelector(".x").onclick=closeCard;}
+function openApp(id,{from,keyboard}={}){const f=byId.get(id);if(!f)return;const card=$("card"),was=!card.hidden;
+ sel=id;selFrom=from||null;fillCard(f.properties);card.hidden=false;
+ locator.setLngLat(f.geometry.coordinates).addTo(map);markSel();ensureVisible(f.geometry.coordinates);placeLead();
+ if(!RM){if(!was)card.animate([{opacity:0,transform:"translateY(22px) scale(.96)"},{opacity:1,transform:"none"}],{duration:460,easing:EASE});
+  card.querySelectorAll(".anim").forEach((el,i)=>el.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:380,delay:(was?0:120)+i*55,easing:EASE,fill:"backwards"}));
+  lead.animate([{strokeDasharray:"1 1",strokeDashoffset:1},{strokeDasharray:"1 1",strokeDashoffset:0}],{duration:600,delay:180,easing:EASE,fill:"backwards"});}
+ lead.setAttribute("pathLength","1");
+ if(keyboard)$("cardh").focus();}
+function closeCard(){const card=$("card");if(card.hidden)return;const back=selFrom,done=()=>{card.hidden=true;placeLead();};
+ sel=null;locator.remove();markSel();lead.setAttribute("d","");
+ if(RM)done();else card.animate([{opacity:1,transform:"none"},{opacity:0,transform:"translateY(14px) scale(.98)"}],{duration:180,easing:"ease-in"}).onfinish=done;
+ if(back&&back.isConnected)back.focus();}
+// Pan (never zoom) only when the chosen application is hidden behind the card or off the map.
+function ensureVisible(ll){const c=map.getContainer(),W=c.clientWidth,H=c.clientHeight,mr=c.getBoundingClientRect(),cr=$("card").getBoundingClientRect(),p=map.project(ll);
+ const phone=cr.width>W*.8,free=phone?{x0:0,y0:0,x1:W,y1:cr.top-mr.top}:{x0:0,y0:0,x1:cr.left-mr.left,y1:H},pad=56;
+ if(p.x<free.x0+pad||p.x>free.x1-pad||p.y<free.y0+pad||p.y>free.y1-pad)
+  map.easeTo({center:ll,offset:[(free.x0+free.x1)/2-W/2,(free.y0+free.y1)/2-H/2],duration:RM?0:700});}
+function markSel(){for(const b of $("list").querySelectorAll(".row"))b.setAttribute("aria-current",String(+b.dataset.id===sel));
+ for(const[k,m]of mk)if(k[0]==="p")m.getElement().classList.toggle("on",k==="p"+sel);}
+
+// ---- A map group: clicking it lists its applications (it doesn't zoom unless you ask) ----
+async function showGroup(cid,ll){const leaves=await map.getSource("apps").getClusterLeaves(cid,Infinity,0);
+ groupIds=new Set(leaves.map(l=>l.properties.id));groupCid=cid;groupLL=ll;
+ for(const[k,m]of mk)if(k[0]==="c")m.getElement().classList.toggle("on",k==="c"+cid);
+ render();$("list").scrollTop=0;
+ if(matchMedia("(max-width:760px)").matches)$("count").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});}
+function clearGroup(){groupIds=null;groupCid=null;for(const[k,m]of mk)if(k[0]==="c")m.getElement().classList.remove("on");render();}
+$("gclear").onclick=clearGroup;
+$("gzoom").onclick=async()=>{if(groupCid===null)return;const z=await map.getSource("apps").getClusterExpansionZoom(groupCid);map.easeTo({center:groupLL,zoom:z,duration:RM?0:800});};
+
+// ---- Controls ----
+$("show").onchange=e=>{show=e.target.value;groupIds=null;groupCid=null;render();};
+$("sort").onchange=e=>{sort=e.target.value;render();};
+$("council").onchange=e=>{council=e.target.value;groupIds=null;groupCid=null;render();};
 $("q").oninput=e=>{text=e.target.value;render();};
-$("lang").onclick=()=>{lang=lang==="en"?"cy":"en";render();};
-// On a phone the map sits above the list, so bring it into view before opening the notice.
-const pick=e=>{const li=e.target.closest("li");if(!li)return;
- if(matchMedia("(max-width:760px)").matches)$("map").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
- show(DATA.features.find(f=>f.properties.id==li.dataset.id),li);};
-$("clear").onclick=()=>{state="all";onlyOpen=false;text="";$("q").value="";render();$("q").focus();};
-$("list").onclick=pick;$("list").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e);}};
+$("lang").onclick=()=>{lang=lang==="en"?"cy":"en";clearMarkers();edgeKey="";render();queueSync();};
+$("clear").onclick=()=>{show="all";council="all";text="";groupIds=null;groupCid=null;$("q").value="";render();$("q").focus();};
+$("list").onclick=e=>{const b=e.target.closest(".row");if(!b)return;
+ if(matchMedia("(max-width:760px)").matches)$("stage").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});
+ openApp(+b.dataset.id,{from:b,keyboard:e.detail===0});};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("card").hidden)closeCard();});
 const PC=/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
 $("q").addEventListener("keydown",async e=>{const v=e.target.value.trim();if(e.key!=="Enter"||!PC.test(v))return;
  try{const r=await fetch("https://api.postcodes.io/postcodes/"+encodeURIComponent(v));if(!r.ok)throw 0;
-  const {longitude,latitude}=(await r.json()).result;text="";e.target.value="";render();
-  if(pcMarker)pcMarker.remove();pcMarker=new maplibregl.Marker({color:SLATE}).setLngLat([longitude,latitude]).addTo(map);
-  map.flyTo({center:[longitude,latitude],zoom:14});$("pcmsg").textContent="";}catch(_){$("pcmsg").textContent=T[lang].nopc+": "+v;}});
+  const {longitude,latitude}=(await r.json()).result;text="";e.target.value="";here=[longitude,latitude];sort="nearest";render();
+  if(pcMarker)pcMarker.remove();pcMarker=new maplibregl.Marker({color:"#ffd43b"}).setLngLat(here).addTo(map);
+  map.flyTo({center:here,zoom:13,duration:RM?0:1600});$("pcmsg").textContent="";}catch(_){$("pcmsg").textContent=T[lang].nopc+": "+v;}});
+
+// ---- Start ----
 map.on("load",()=>{
- map.addSource("apps",{type:"geojson",data:DATA,cluster:true,clusterMaxZoom:12,clusterRadius:45});
- map.addLayer({id:"clusters",type:"circle",source:"apps",filter:["has","point_count"],paint:{"circle-color":SLATE,"circle-opacity":.92,
-   "circle-radius":["step",["get","point_count"],17,10,22,30,28],"circle-stroke-width":3,"circle-stroke-color":"#fff"}});
- map.addLayer({id:"count",type:"symbol",source:"apps",filter:["has","point_count"],layout:{"text-field":["get","point_count_abbreviated"],"text-font":["Noto Sans Bold"],"text-size":13},paint:{"text-color":"#fff"}});
- map.addLayer({id:"pts",type:"circle",source:"apps",filter:["!",["has","point_count"]],paint:{
-   "circle-color":["match",["get","state"],"Permitted",COL.Permitted,"Rejected",COL.Rejected,"Withdrawn",COL.Withdrawn,"Other",COL.Other,COL.Undecided],
-   "circle-radius":["case",["==",["get","size"],"Large"],10,7],
-   "circle-stroke-width":["case",["==",["get","open"],1],4,2],"circle-stroke-color":["case",["==",["get","open"],1],NOTICE,"#fff"]}});
- // A slate ring round the application whose notice is open.
- map.addLayer({id:"sel",type:"circle",source:"apps",filter:["==",["get","id"],sel??-1],paint:{"circle-radius":15,"circle-color":"transparent","circle-stroke-width":3,"circle-stroke-color":SLATE}},"pts");
- map.on("click","clusters",async e=>{const f=e.features[0];const z=await map.getSource("apps").getClusterExpansionZoom(f.properties.cluster_id);map.easeTo({center:f.geometry.coordinates,zoom:z});});
- map.on("click","pts",e=>show(e.features[0]));
- for(const l of["clusters","pts"]){map.on("mouseenter",l,()=>map.getCanvas().style.cursor="pointer");map.on("mouseleave",l,()=>map.getCanvas().style.cursor="");}
- render();});
+ map.getCanvasContainer().insertBefore(svg,map.getCanvas().nextSibling);
+ map.addSource("apps",{type:"geojson",data:{type:"FeatureCollection",features:onMap()},cluster:true,clusterMaxZoom:12,clusterRadius:60,
+  clusterProperties:Object.fromEntries([...STATES.map(s=>[s,["+",["case",["==",["get","state"],s],1,0]]]),["open",["+",["case",["==",["get","open"],1],1,0]]]])});
+ mapKey=show+"|"+council+"|"+text;
+ // An invisible layer keeps the source's tiles loaded so the HTML markers can be read from it.
+ map.addLayer({id:"apps-src",type:"circle",source:"apps",paint:{"circle-radius":1,"circle-opacity":0}});
+ map.on("sourcedata",e=>{if(e.sourceId==="apps")queueSync();});
+ map.on("moveend",queueSync);map.on("idle",queueSync);map.on("move",placeArcs);map.on("resize",placeArcs);
+});
 render();
+// The page arrives once: the sidebar rises in, then the first rows, then the map fades up.
+if(!RM){const up=[{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}];
+ [".top",".find","#count"].forEach((s,i)=>document.querySelector(s).animate(up,{duration:620,delay:i*90,easing:EASE,fill:"backwards"}));
+ [...$("list").children].slice(0,10).forEach((li,i)=>li.animate(up,{duration:520,delay:260+i*45,easing:EASE,fill:"backwards"}));
+ $("stage").animate([{opacity:0},{opacity:1}],{duration:900,easing:"ease-out"});}
 </script></body></html>
