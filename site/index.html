@@ -598,7 +598,6 @@ function fillCard(p){const t=T[lang],dl=daysLeft(p);
  <dl class="anim"><dt>${t.council}</dt><dd>${esc(p.auth)}</dd><dt>${t.ref}</dt><dd>${esc(p.ref)}</dd><dt>${t.type}</dt><dd>${t.types[p.type]}</dd><dt>${t.recv}</dt><dd>${esc(day(p.start))}</dd>
  ${p.open?`<dt>${t.close}</dt><dd><span class="close">${esc(day(p.close))}</span>${dl!==null?` · ${esc(t.days(dl))}`:""}${p.close_estimated?`<br>${t.est}`:""}</dd>`:""}</dl>
  <div class="acts anim">${/^https?:\/\//i.test(p.url||"")?`<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">${t.view}</a>`:""}
- ${p.state==="Undecided"?`<a class="btn alt" href="/comment?id=${encodeURIComponent(p.name)}&lang=${lang}">${t.write}</a>`:""}
  ${p.state==="Undecided"&&OBJECT_ON?`<a class="btn alt" href="${esc(objectUrl(p))}">${t.object}</a>`:""}</div>
  ${p.state==="Undecided"&&OBJECT_ON?`<p class="objnote anim">${t.objectNote}</p>`:""}</article>`;
  $("card").setAttribute("aria-labelledby","cardh");$("card").querySelector(".x").onclick=closeCard;}
