@@ -18,6 +18,38 @@ Read `AGENT_PROMPT.md` first: its rules on PlanIt, councils, personal data and d
 - `icon.svg` is the favicon (the notice on its post); `share.jpg` (1200x630 screenshot of the map)
   is the link-preview picture, referenced by absolute URL from `index.html`.
 
+## Splash, how-to and layout pass (10 December 2026, branch `design/splash-and-layout`)
+All in `site/index.html` unless noted. Checked with Playwright at 1366x768, 1440x900, 1920x1080,
+768x1024 and 375x812, both languages, keyboard, reduced motion; no console errors.
+- Header: one row across the full width (list toggle, logo and name, Help, How to comment, language).
+  The name no longer wraps at desktop widths.
+- Splash (`#splash`): Wales outline draws in, about 14 real applications drop onto it as pins, the
+  yellow notice unfolds and the title reveals; about 3 s, then it fades. "Open the map", Escape or a
+  click skips it; "How to use the map" opens the how-to. Once per browser tab session
+  (`sessionStorage` key `pmc-splash`); `?intro=1` or "Play the intro again" in Help shows it again;
+  `?intro=0` never. Off under reduced motion. The map loads behind it. The outline is simplified
+  from ONS local authority boundaries (martinjc/UK-GeoJSON; OGL, contains OS data).
+- How to use the map (`<dialog id="help">`): six steps, Back/Next, arrow keys, Escape, focus returns
+  to the button that opened it. Step 6 links to `guide.html`.
+- Sidebar folds away on wide screens (header button, `aria-expanded`, state in `localStorage`
+  `pmc-side`, `inert` while folded, `map.resize()` when the slide ends).
+- Filters fold up under the search box (button beside it, `localStorage` `pmc-find`; shut by default
+  on phones). When shut, a yellow badge counts filters that are not on their default.
+- Up to 900px wide the list is a bottom sheet over a full-screen map: peek (search and count),
+  half and full; drag the bar, or press it (Arrow Up/Down too). Opening a card drops it to peek;
+  a search goes to half; focusing the search box goes to full. No more page scroll under the map.
+- Key (legend) is a fold-out strip; open by default on screens 900px tall or more. Data notes fold
+  under "Updated <date>" at the foot of the list; open by default on screens 1000px tall or more.
+- Sidebar 360px (to 1279px), 380px, 420px (from 1600px). List rows a little tighter.
+- Logo and title font: new mark (the notice on a post whose foot is a map pin, on a Planning Help
+  green tile) in `icon.svg` and every page header. Site name in Figtree 800, self-hosted in
+  `site/fonts/` with its OFL licence; Lexend and Barlow Condensed are there too as the other two
+  options (see the comment at the top of `style.css` to switch). Body text is still Atkinson.
+- New Welsh strings for review: Cuddio'r rhestr, Dangos y rhestr, Cuddio'r hidlwyr, Dangos yr
+  hidlwyr, "N hidlydd ymlaen", Cymorth, Allwedd, Diweddarwyd, Dangos mwy/llai o'r rhestr, Map am
+  ddim o geisiadau cynllunio, the splash line, Agor y map, Sut i ddefnyddio'r map, Cam N o 6,
+  Yn ôl, Nesaf, Gorffen, Chwarae'r cyflwyniad eto, and the six how-to steps.
+
 ## Map redesign (10 December 2026)
 Oliver asked for a more contemporary map; the map page now departs from the light paper look
 (guide, letter and privacy pages keep it). All of it lives in `site/index.html`.

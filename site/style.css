@@ -2,7 +2,11 @@
    Idea: the planning site notice, the yellow sheet tied to a lamppost, is the one
    bold element. Everything else is quiet slate on cool paper.
    Colour: slate ink, cool paper, notice yellow, status colours (contrast-checked).
-   Type: Atkinson Hyperlegible Next (legible, has Welsh ŵ and ŷ), one family. */
+   Type: Atkinson Hyperlegible Next (legible, has Welsh ŵ and ŷ) for text; Figtree 800 for the
+   site name only (the Planning Help brand face, self-hosted in fonts/, SIL OFL; has ŵ ŷ).
+   To try another title face, point --brand at "Lexend" or "Barlow Condensed" and swap the
+   @font-face below for fonts/lexend-700.woff2 or fonts/barlow-condensed-700.woff2. */
+@font-face{font-family:"Figtree";src:url(fonts/figtree-800.woff2) format("woff2");font-weight:800;font-display:swap}
 :root{
   --ink:#22303a; --ink-2:#4b5a64; --paper:#f3f5f4; --surface:#fff; --line:#d6dcdf;
   --slate:#22303a; --slate-2:#2f4250;
@@ -11,6 +15,7 @@
   --focus:#ffd43b;
   --r-s:6px; --r-m:10px;
   --font:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif;
+  --brand:"Figtree";
   --t-s:14px; --t-m:16px; --t-l:20px; --t-xl:clamp(28px,4vw,40px);
   --ease:cubic-bezier(.2,.8,.2,1); --m-in:150ms;
 }
@@ -25,7 +30,7 @@ a:hover{text-decoration-thickness:2px}
 
 /* Top bar */
 .bar{display:flex;align-items:center;gap:16px;min-height:56px;padding:0 16px;background:var(--slate);color:#fff}
-.bar .mark{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:.01em;flex:1}
+.bar .mark{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--brand),var(--font);font-weight:800;font-size:18px;flex:1}
 .bar .mark svg{flex:none}
 .bar .mark{min-height:44px}
 .bar .mark span{text-decoration:underline 2px transparent;text-underline-offset:4px;transition:text-decoration-color var(--m-in) var(--ease)}
