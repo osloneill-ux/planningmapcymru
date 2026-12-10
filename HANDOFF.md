@@ -17,6 +17,29 @@ Read `AGENT_PROMPT.md` first: its rules on PlanIt, councils, personal data and d
 - `icon.svg` is the favicon (the notice on its post); `share.jpg` (1200x630 screenshot of the map)
   is the link-preview picture, referenced by absolute URL from `index.html`.
 
+## Map redesign (10 December 2026)
+Oliver asked for a more contemporary map; the map page now departs from the light paper look
+(guide, letter and privacy pages keep it). All of it lives in `site/index.html`.
+- Dark: OpenFreeMap "dark" basemap, dark sidebar, pill search and selects (Show me / Sort by /
+  Council). The yellow site notice stays the one bright element: accent, selected row, the card.
+- Rows and pins carry a line icon for the PlanIt `type` (Full, Outline, Conditions, Heritage,
+  Amendment, Trees, Advertising, Telecoms, Other), ringed in the status colour, plus a
+  "N days left" badge when open for comment. Sort by newest, closing soonest or nearest (after a
+  postcode or "locate me").
+- Groups (clusters) are HTML markers: a ring split by status (`clusterProperties` counts per
+  status), the count inside, open-for-comment count beneath. Groups are joined by curved yellow
+  arcs (a minimum spanning tree, drawn in an SVG over the map) that fade out from zoom 11 to 12.4.
+- No automatic zoom. Clicking a group lists its applications ("Zoom in" is a button); clicking an
+  application brings up the yellow card with a rise-and-stagger animation and a glowing leader
+  line to the pin; the map only pans if the pin would be hidden. Postcode search still flies to
+  zoom 13 because that is the point of a postcode search.
+- Animations: page entrance once on load, markers pop in, arcs draw in with one travelling pulse,
+  card in/out. All off under reduced motion; nothing loops.
+- Gotchas: never animate `transform` on a MapLibre marker element (it positions markers with
+  transform; animate its children); markers are re-read from the source on `idle` as well as
+  `moveend`, because the last `sourcedata` event can arrive before the source reports loaded.
+- `share.jpg` retaken from the dark design.
+
 ## Frontend pass (9 December 2026, commit 6ff9c78)
 Checked by hand in a browser at desktop and phone width, in both languages and by keyboard.
 - Map card (popup): the pin now sits low in the map with the card above it, so the whole card
@@ -61,7 +84,10 @@ screen, no street addresses) that don't fit a map tool. Node 22 for those script
 - Fluent-speaker review of all Welsh text, including the guide and AI Welsh letters. New since
   6ff9c78: "Canllaw", "Dim ceisiadau'n cyfateb i'r chwilio a'r hidlwyr hyn.", "Clirio'r chwilio
   a'r hidlwyr", and the month names (Ion, Chwef, Maw... and Ionawr, Chwefror... in letters).
-- On phones the longest descriptions still scroll a little inside the map card.
+- New Welsh strings from the map redesign: Dangos, Trefnu yn ôl, Pob cyngor, Mwyaf diweddar,
+  Cau gyntaf, Agosaf, the type names (Llawn, Amlinellol, Amodau, Treftadaeth, Diwygiad, Coed,
+  Hysbyseb, Telathrebu), "N diwrnod ar ôl", "yn y grŵp hwn", Chwyddo i mewn, Dangos y cyfan,
+  and the legend note about rings.
 - `share.jpg` is a one-off screenshot; retake it if the design changes.
 - This Mac has no git (Xcode command line tools not installed); the 6ff9c78 changes were
   uploaded through GitHub's web upload page.
