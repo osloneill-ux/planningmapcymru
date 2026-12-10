@@ -147,6 +147,11 @@ html.still .lob,html.still .swirl{animation-play-state:paused}
 @keyframes pop{from{opacity:0;scale:.4}}
 .bye{animation:bye .24s ease-in forwards}
 @keyframes bye{to{opacity:0;scale:.5}}
+/* A group bursting into the groups or pins it splits into: it swells and fades, droplets fly out */
+.burst{animation:burst .32s ease-out forwards}
+@keyframes burst{to{opacity:0;scale:1.4}}
+.splash{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2}
+.splash i{position:absolute;left:0;top:0;width:var(--r);height:var(--r);margin:calc(var(--r)/-2) 0 0 calc(var(--r)/-2);border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
 /* Place names view: names brighter and bigger on the map, applications faded and softened */
 .clu,.pin{transition:opacity .5s var(--ease),filter .5s var(--ease)}
 #stage.places .clu,#stage.places .pin{opacity:.22;filter:blur(2.5px) grayscale(.6)}
@@ -480,7 +485,7 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.ti
  opts($("sort"),[["newest",t.newest],["closing",t.closing],["nearest",t.nearest,!here]],sort);
  opts($("council"),[["all",t.allc],...[...COUNCILS].sort((a,b)=>dname(a).localeCompare(dname(b),lang)).map(c=>[c,cname(c)])],council);
  const mf=onMap(),key=show+"|"+type+"|"+council+"|"+text;
- if(key!==mapKey&&map.getSource("apps")){mapKey=key;map.getSource("apps").setData({type:"FeatureCollection",features:mf});clearMarkers();}
+ if(key!==mapKey&&map.getSource("apps")){mapKey=key;map.getSource("apps").setData({type:"FeatureCollection",features:mf});KIDS.clear();clearMarkers();}
  const ids=groupIds||(area&&area.ids),lf=ids?mf.filter(f=>ids.has(f.properties.id)):mf;
  setCount(lf.length,lf.length===1?t.n1:t.n);
  $("group").classList.toggle("on",!!(groupIds||area));$("gzoom").hidden=!groupIds;$("gzoom").textContent=t.gzoom;
@@ -531,8 +536,8 @@ geo.on("geolocate",e=>{here=[e.coords.longitude,e.coords.latitude];sort="nearest
 // ---- Markers: built from the clustered source as HTML, so they can carry rings, icons and badges ----
 const mk=new Map();
 // A marker leaves with a short shrink, so groups splitting and merging read as one movement.
-function bye(m){const el=m.getElement();if(RM||document.hidden){m.remove();return;}el.style.pointerEvents="none";
- for(const c of el.children){c.style.animationDelay="";c.classList.remove("pop");c.classList.add("bye");}setTimeout(()=>m.remove(),250);}
+function bye(m,burst){const el=m.getElement();if(RM||document.hidden){m.remove();return;}el.style.pointerEvents="none";
+ for(const c of el.children){c.style.animationDelay="";c.classList.remove("pop");c.classList.add(burst?"burst":"bye");}setTimeout(()=>m.remove(),340);}
 function clearMarkers(){for(const m of mk.values())bye(m);mk.clear();}
 // A group's blob: one soft lobe per decision, sized by its share, merged by the "goo" filter, each drifting on its own clock.
 function blob(p){const n=p.point_count;let seed=(p.cluster_id%2147483646)+1;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -542,9 +547,9 @@ function blob(p){const n=p.point_count;let seed=(p.cluster_id%2147483646)+1;cons
  // Two extra lobes of the main colour keep the outline irregular.
  for(let i=0;i<2;i++){const a=a0+i*3.4+rnd();out+=lob(Math.cos(a)*22,Math.sin(a)*22,20+rnd()*6,COL[parts[0].s]);}
  parts.forEach((q,i)=>{const a=a0+1.3+i*2.1,d=i===0?6:16+(1-q.w)*20,r=15+30*Math.sqrt(q.w);out+=lob(Math.cos(a)*d,Math.sin(a)*d,r,COL[q.s]);});
- return `<svg class="blob" viewBox="-80 -80 160 160" aria-hidden="true"><g filter="url(#goo)"><g class="swirl">${out}</g></g></svg>`;}
+ return `<svg class="blob" viewBox="-80 -80 160 160" aria-hidden="true"><g filter="url(#goo)"><g class="reach"></g><g class="swirl">${out}</g></g></svg>`;}
 function clusterEl(p,ll){const n=p.point_count,s=Math.round(44+Math.min(34,Math.sqrt(n)*3.2));
- const el=document.createElement("button");el.type="button";el.className="clu";el.style.setProperty("--s",s+"px");
+ const el=document.createElement("button");el.type="button";el.className="clu";el.style.setProperty("--s",s+"px");el.dataset.s=s;
  el.setAttribute("aria-label",T[lang].clu(n,p.open));
  el.innerHTML=`${blob(p)}<b class="num">${esc(p.point_count_abbreviated)}</b>${p.open?`<span class="badge open">${CLOCK}${p.open}</span>`:""}`;
  if(groupCid===p.cluster_id)el.classList.add("on");
@@ -554,15 +559,55 @@ function pointEl(p){const t=T[lang],dl=daysLeft(p),el=document.createElement("bu
  el.innerHTML=`<span class="av" style="--ring:${COL[p.state]}">${ico(p.type,22)}</span>${dl!==null?`<span class="badge open">${CLOCK}${dl<=0?0:dl}</span>`:""}`;
  el.onclick=e=>{e.stopPropagation();openApp(p.id,{from:el,keyboard:e.detail===0});};return el;}
 function syncMarkers(){if(!map.getSource("apps")||!map.isSourceLoaded("apps"))return;
- const seen=new Set();let i=0;
+ const seen=new Set(),feats=[];let i=0;
  for(const f of map.querySourceFeatures("apps")){const p=f.properties,key=p.cluster?"c"+p.cluster_id:"p"+p.id;if(seen.has(key))continue;seen.add(key);
-  const ll=f.geometry.coordinates;
+  feats.push([key,p,f.geometry.coordinates]);}
+ // Groups that are splitting: their children start from the group's centre and fly out to their own places.
+ const from=new Map(),bursting=new Set();
+ if(!RM&&!first)for(const[k,m]of mk){if(seen.has(k)||k[0]!=="c")continue;const info=KIDS.get(+k.slice(1));
+  if(!info||!info.kids.some(q=>seen.has(q.key)&&!mk.has(q.key)))continue;
+  const ll=m.getLngLat();bursting.add(k);for(const q of info.kids)from.set(q.key,ll);splash(ll,info.kids);}
+ for(const[key,p,ll]of feats){
   if(!mk.has(key)){const el=p.cluster?clusterEl(p,ll):pointEl(p);
+   const m=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat(ll).addTo(map);mk.set(key,m);
+   if(from.has(key))fly(el,from.get(key),ll);
    // Pop the marker's inner parts, never the marker box itself: MapLibre places markers with transform.
-   if(!RM){const d=(first?300+Math.min(i*45,800):Math.min(i*25,300))+"ms";i++;for(const c of el.children){c.classList.add("pop");c.style.animationDelay=d;}}
-   mk.set(key,new maplibregl.Marker({element:el,anchor:"center"}).setLngLat(ll).addTo(map));}}
- for(const[k,m]of mk)if(!seen.has(k)){mk.delete(k);bye(m);}
- first=false;}
+   else if(!RM){const d=(first?300+Math.min(i*45,800):Math.min(i*25,300))+"ms";i++;for(const c of el.children){c.classList.add("pop");c.style.animationDelay=d;}}}}
+ for(const[k,m]of mk)if(!seen.has(k)){mk.delete(k);bye(m,bursting.has(k));}
+ first=false;queueStretch();}
+// ---- Stretch and burst: zooming in, a group reaches out towards the groups or pins it is about to
+// split into (over the last zoom level before it splits), then bursts and they fly out to their places ----
+const KIDS=new Map();   // cluster id -> {z: zoom where it splits, kids: [{key, ll, c, n}]}, or null while loading
+const domCol=p=>p.cluster?COL[STATES.filter(s=>p[s]).sort((a,b)=>p[b]-p[a])[0]||"Other"]:COL[p.state]||COL.Other;
+function kidsOf(cid){if(KIDS.has(cid))return KIDS.get(cid);KIDS.set(cid,null);const src=map.getSource("apps");
+ Promise.all([src.getClusterExpansionZoom(cid),src.getClusterChildren(cid)]).then(([z,ch])=>{
+  KIDS.set(cid,{z,kids:ch.map(f=>{const p=f.properties;return{key:p.cluster?"c"+p.cluster_id:"p"+p.id,ll:f.geometry.coordinates,c:domCol(p),n:p.cluster?p.point_count:1};})});
+  queueStretch();}).catch(()=>{});return null;}
+let stretchQ=false;const queueStretch=()=>{if(stretchQ||RM)return;stretchQ=true;requestAnimationFrame(stretch);};
+function stretch(){stretchQ=false;const zm=map.getZoom();
+ for(const[k,m]of mk){if(k[0]!=="c")continue;const el=m.getElement(),g=el.querySelector(".reach");if(!g)continue;
+  const info=kidsOf(+k.slice(1));let out="";
+  // t: 0 one zoom level before the split, 1 at the split.
+  const t=info?Math.max(0,Math.min(1,zm-(info.z-1))):0;
+  if(t>.04){const e=t*t*(3-2*t),s=+el.dataset.s,u=160/(s*1.6),c0=map.project(m.getLngLat());
+   for(const q of info.kids){const p=map.project(q.ll);let dx=(p.x-c0.x)*u,dy=(p.y-c0.y)*u;const d=Math.hypot(dx,dy);if(d<6)continue;
+    const f=Math.min(1,150/d);dx*=f*e*.9;dy*=f*e*.9;const L=Math.hypot(dx,dy),nb=Math.max(2,Math.ceil(L/10));
+    // A strand of beads from inside the blob to a round tip; the neck thins as the split gets close.
+    for(let j=1;j<=nb;j++){const a=j/nb,x=dx*(.18+.82*a),y=dy*(.18+.82*a),
+      r=a===1?11+Math.min(6,Math.sqrt(q.n)*1.6):13-4*a-5*e*Math.sin(a*Math.PI);
+     out+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${Math.max(5,r).toFixed(1)}" fill="${q.c}"/>`;}}}
+  if(g.innerHTML!==out)g.innerHTML=out;}}
+// A child flies from the group's centre to its own place, with a little overshoot. The badge waits, then fades in
+// (it is centred with transform, so it is not moved).
+function fly(el,a,b){const p=map.project(a),q=map.project(b),dx=p.x-q.x,dy=p.y-q.y;
+ for(const c of el.children){if(c.classList.contains("badge")){c.animate([{opacity:0},{opacity:1}],{duration:260,delay:380,easing:"ease-out",fill:"backwards"});continue;}
+  c.animate([{transform:`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(.45)`,opacity:.6},{transform:"none",opacity:1}],{duration:560,easing:"cubic-bezier(.34,1.56,.64,1)"});}}
+// Droplets in the children's colours, thrown out from the group's centre as it bursts.
+function splash(ll,kids){const p=map.project(ll),box=document.createElement("div");box.className="splash";box.style.translate=`${p.x}px ${p.y}px`;
+ const n=Math.min(12,6+kids.length*2);for(let i=0;i<n;i++){const d=document.createElement("i"),a=i/n*6.283+Math.random()*.5,r=22+Math.random()*26;
+  d.style.setProperty("--c",kids[i%kids.length].c);d.style.setProperty("--r",(4+Math.random()*5).toFixed(1)+"px");box.append(d);
+  d.animate([{transform:"translate(0,0) scale(1)",opacity:.95},{transform:`translate(${(Math.cos(a)*r).toFixed(1)}px,${(Math.sin(a)*r).toFixed(1)}px) scale(.2)`,opacity:0}],{duration:420+Math.random()*160,easing:"cubic-bezier(.2,.7,.3,1)",fill:"forwards"});}
+ map.getContainer().append(box);setTimeout(()=>box.remove(),650);}
 let syncQueued=false;const queueSync=()=>{if(syncQueued)return;syncQueued=true;setTimeout(()=>{syncQueued=false;syncMarkers();},30);};
 
 // ---- Overlay: the searched area and the leader line, drawn in an SVG over the map ----
@@ -828,7 +873,7 @@ map.on("load",()=>{
  // An invisible layer keeps the source's tiles loaded so the HTML markers can be read from it.
  map.addLayer({id:"apps-src",type:"circle",source:"apps",paint:{"circle-radius":1,"circle-opacity":0}});
  map.on("sourcedata",e=>{if(e.sourceId==="apps")queueSync();});
- map.on("moveend",queueSync);map.on("idle",queueSync);map.on("move",placeOverlay);map.on("resize",placeOverlay);
+ map.on("moveend",queueSync);map.on("idle",queueSync);map.on("move",placeOverlay);map.on("move",queueStretch);map.on("resize",placeOverlay);
 });
 render();setStill(false);
 // The page arrives once: the header and sidebar rise in, then the first rows, then the map fades up.
