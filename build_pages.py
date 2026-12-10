@@ -491,23 +491,48 @@ def councils_page(lang, live, all_feats, areas, run, updated):
     ds = dataset(lang, dname, desc, url, all_feats, "Wales" if lang == "en" else "Cymru", bbox(all_feats), updated)
     ld = graph({"@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc,
                 "inLanguage": lang, "isPartOf": SITE_REF, "publisher": {"@id": ORG["@id"]}, "breadcrumb": bc}, ds)
+    # Counts per authority for the table: last 12 months, open for comment now, and the newest date.
+    stats = {}
+    for f in all_feats:
+        pr = f["properties"]
+        st = stats.setdefault(pr["auth"], {"n": 0, "open": 0, "latest": ""})
+        st["n"] += 1
+        st["open"] += 1 if pr.get("open") else 0
+        st["latest"] = max(st["latest"], pr.get("start") or "")
+    if lang == "en":
+        more = ("Each council decides planning applications in its own area, except inside the three national parks, "
+                "where the national park authority decides them. Pick an authority to see its latest applications, "
+                "the ones open for comment and its towns, or search a postcode on the map.")
+        cols = ("Planning authority", "Last 12 months", "Open for comment", "Latest received")
+        open_note = "Open for comment counts use estimated closing dates. Always check the date on the council's website."
+        links = (f'<p><a class="btn" href="/">Search the map</a> <a class="btn alt" href="/guide">How to comment</a></p>\n')
+    else:
+        more = ("Mae pob cyngor yn penderfynu ceisiadau cynllunio yn ei ardal ei hun, ac eithrio yn y tri pharc cenedlaethol, "
+                "lle mae awdurdod y parc cenedlaethol yn eu penderfynu. Dewiswch awdurdod i weld ei geisiadau diweddaraf, "
+                "y rhai sydd ar agor am sylwadau a'i drefi, neu chwiliwch am god post ar y map.")
+        cols = ("Awdurdod cynllunio", "12 mis diwethaf", "Ar agor am sylwadau", "Derbyniwyd ddiwethaf")
+        open_note = ("Mae'r niferoedd sydd ar agor am sylwadau yn defnyddio dyddiadau cau amcangyfrifedig. "
+                     "Gwiriwch y dyddiad ar wefan y cyngor bob amser.")
+        links = (f'<p><a class="btn" href="/?lang=cy">Chwilio\'r map</a> <a class="btn alt" href="/guide?lang=cy">Sut i roi sylw</a></p>\n')
     out = [head(lang, "councils", title, desc, ld), nav, f'<h1>{e(h1)}</h1>\n<p class="lede">{e(intro)}</p>\n',
-           updated_line(lang, run)]
+           f'<p>{e(more)}</p>\n', links, updated_line(lang, run)]
     for kind in ("council", "park"):
-        if kind == "park":
-            out.append(f'<h2>{e(parks_h)}</h2>\n')
-        out.append('<ul class="councils">\n')
+        out.append(f'<h2>{e(parks_h if kind == "park" else t["councils"])}</h2>\n')
+        out.append('<div class="table-wrap"><table class="auth-table">\n<thead><tr>'
+                   + "".join(f'<th scope="col">{e(c)}</th>' for c in cols) + '</tr></thead>\n<tbody>\n')
         rows = sorted((a for a in wales.AUTH.values() if a["kind"] == kind), key=lambda a: name_of(a, lang))
         for a in rows:
-            n = live.get(a["planit"], 0)
-            note = n_apps(n, lang) if n else ("no applications yet" if lang == "en" else "dim ceisiadau eto")
+            st = stats.get(a["planit"], {"n": 0, "open": 0, "latest": ""})
+            n = live.get(a["planit"], st["n"])
             ar = areas.get(a["planit"], {})
+            latest = fmt_day(st["latest"], lang) if st["latest"] else "–"
             if ar.get("stale"):
-                note += " · " + (T[lang]["regto"].format(date=fmt_day(ar["reg_latest"], lang)) if ar.get("reg_latest")
-                                 else T[lang]["datato"].format(date=fmt_day(ar.get("max_date") or "", lang)))
-            out.append(f'<li><a href="{path_for(a["slug"], lang)}"><b>{e(name_of(a, lang))}</b></a> '
-                       f'<span class="muted">{e(note)}</span></li>\n')
-        out.append("</ul>\n")
+                latest += " · " + (T[lang]["regto"].format(date=fmt_day(ar["reg_latest"], lang)) if ar.get("reg_latest")
+                                   else T[lang]["datato"].format(date=fmt_day(ar.get("max_date") or "", lang)))
+            out.append(f'<tr><th scope="row"><a href="{path_for(a["slug"], lang)}">{e(name_of(a, lang))}</a></th>'
+                       f'<td>{n:,}</td><td>{st["open"]:,}</td><td>{e(latest)}</td></tr>\n')
+        out.append("</tbody></table></div>\n")
+    out.append(f'<p class="muted">{e(open_note)}</p>\n')
     out.append(f'<p class="muted">{e(t["how"])}</p>\n')
     out.append(foot(lang))
     return "".join(out)
