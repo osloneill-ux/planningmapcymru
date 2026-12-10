@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-cy="Map Cynllunio Cymru: ceisiadau cynllunio yng Nghymru ar fap">Planning Map Cymru: planning applications in Wales on a map</title>
+<title data-cy="Ceisiadau cynllunio yng Nghymru: map am ddim i bob cyngor | Map Cynllunio Cymru">Planning applications in Wales: free map for every council | Planning Map Cymru</title>
 <meta name="description" data-cy="Map am ddim o geisiadau cynllunio yng Nghymru, yn Gymraeg ac yn Saesneg. Chwiliwch am god post, gwelwch beth sydd ar agor am sylwadau a rhowch sylw ar wefan y cyngor." content="A free map of planning applications in Wales, in Welsh and English. Search by postcode, see what's open for comment and comment on the council's website.">
 <meta name="theme-color" content="#14181b">
-<meta property="og:type" content="website"><meta property="og:title" data-cy="Map Cynllunio Cymru: ceisiadau cynllunio yng Nghymru ar fap" content="Planning Map Cymru: planning applications in Wales on a map">
+<meta property="og:type" content="website"><meta property="og:title" data-cy="Ceisiadau cynllunio yng Nghymru: map am ddim i bob cyngor | Map Cynllunio Cymru" content="Planning applications in Wales: free map for every council | Planning Map Cymru">
 <meta property="og:description" data-cy="Map am ddim o geisiadau cynllunio yng Nghymru, yn Gymraeg ac yn Saesneg. Chwiliwch am god post, gwelwch beth sydd ar agor am sylwadau a rhowch sylw ar wefan y cyngor." content="A free map of planning applications in Wales, in Welsh and English. Search by postcode, see what's open for comment and comment on the council's website.">
 <meta property="og:image" content="https://map.planninghelp.cymru/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://map.planninghelp.cymru/"><meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="cy_GB">
@@ -46,6 +46,10 @@ main.folded{--sw:0px}
 .iconbtn.sq{padding:0;border-radius:12px}
 #sidebtn svg{transition:rotate .32s var(--ease-enter)}
 main.folded #sidebtn svg{rotate:180deg}
+.intro{padding:14px 16px 0}
+.intro h1{font-family:var(--brand),var(--font);font-size:20px;line-height:1.15;margin:0 0 4px;font-weight:800}
+.intro p{margin:0;font-size:var(--t-s);color:var(--d-muted,#b8c2c7);line-height:1.45}
+.intro a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .banner{background:var(--notice);color:var(--notice-ink);padding:6px 12px;font-size:var(--t-s);font-weight:700;border-radius:var(--r-s);margin:10px 16px 0}.banner:empty{display:none}
 .side{grid-area:side;display:flex;flex-direction:column;min-height:0;overflow:hidden;background:var(--d-side);border-right:1px solid var(--d-line)}
 .side-in{display:flex;flex-direction:column;min-height:0;flex:1;width:var(--sw-open,380px)}
@@ -207,6 +211,7 @@ html.still .lob,html.still .swirl{animation-play-state:paused}
  #count{padding:2px 14px 6px}
  #list{overscroll-behavior:contain}
  .banner{margin:0 12px 6px}
+ .intro{padding:0 14px 6px}.intro h1{font-size:16px;margin:0}.intro p{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
  .tools{left:62px}
  .tool{min-height:44px}.tool.icon{width:44px}
  .legend{left:auto;right:10px;top:64px;bottom:auto}
@@ -242,7 +247,7 @@ html.still .lob,html.still .swirl{animation-play-state:paused}
 @keyframes spunfold{from{opacity:0;transform:rotateX(-92deg) scaleY(.4)}60%{opacity:1}to{transform:none}}
 .sp-notice .notice-card{padding:18px 22px 16px;box-shadow:0 30px 70px #000d}
 .sp-notice .kicker{padding:0 14px}
-.sp-notice h1{font-family:var(--brand),var(--font);font-weight:800;font-size:clamp(26px,7vw,34px);line-height:1.05;margin:2px 0 6px;letter-spacing:-.01em;clip-path:inset(0 100% 0 0);animation:spreveal .7s cubic-bezier(.65,0,.35,1) 1.15s forwards}
+.sp-notice h2{font-family:var(--brand),var(--font);font-weight:800;font-size:clamp(26px,7vw,34px);line-height:1.05;margin:2px 0 6px;letter-spacing:-.01em;clip-path:inset(0 100% 0 0);animation:spreveal .7s cubic-bezier(.65,0,.35,1) 1.15s forwards}
 @keyframes spreveal{to{clip-path:inset(0 -10% 0 0)}}
 .sp-notice .other,.sp-notice .what{margin:0;opacity:0;animation:spfade .5s ease-out forwards}
 .sp-notice .other{font-weight:700;animation-delay:1.45s}.sp-notice .what{font-size:var(--t-s);margin-top:6px;animation-delay:1.6s}
@@ -284,6 +289,7 @@ html.still .lob,html.still .swirl{animation-play-state:paused}
 <aside class="side" id="side">
  <div class="side-in">
  <button type="button" class="grab" id="grab"><span></span></button>
+ <div class="intro" id="intro"><h1 id="h1">Planning applications in Wales</h1><p id="introtxt">A free map of planning applications from all 22 councils and 3 national parks in Wales. Search a postcode or place, see what is open for comment, and comment on the council's website. <a href="/councils" id="introall">Browse by council</a>.</p></div>
  <div class="banner" id="banner"></div>
  <div class="find" id="find">
   <label for="q" class="sr" id="qlabel" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></label>
@@ -315,7 +321,7 @@ html.still .lob,html.still .swirl{animation-play-state:paused}
 <div id="splash" role="dialog" aria-modal="true" aria-labelledby="sptitle" hidden>
  <div class="sp-in">
   <svg class="sp-map" viewBox="0 0 300 341" aria-hidden="true"><path class="sp-wales" pathLength="1" d="M38,256L39,252L41,251L39,250L40,248L49,245L50,242L61,239L61,236L60,235L62,233L61,232L62,229L70,230L72,232L70,233L72,234L77,232L78,228L85,231L84,228L85,226L90,224L95,215L99,218L99,213L116,213L129,200L134,200L145,192L152,183L157,171L158,164L160,158L160,150L164,151L171,147L159,149L153,138L156,129L160,126L160,123L161,121L161,123L170,116L160,121L151,107L154,101L151,93L157,92L157,90L158,91L158,90L160,89L160,89L158,89L155,91L153,89L150,92L143,90L135,91L134,94L128,93L127,95L121,98L120,101L117,104L119,109L115,112L113,110L114,108L107,104L103,108L96,108L95,111L92,109L96,102L96,100L101,96L103,91L111,85L115,86L123,77L126,77L131,71L133,64L132,59L135,57L134,59L135,61L135,56L145,48L145,44L148,42L146,43L145,44L144,48L138,52L133,53L132,55L134,57L127,54L125,56L125,51L128,50L128,47L123,52L121,48L117,47L117,43L115,40L107,38L105,34L106,33L100,32L100,29L98,28L100,26L106,24L103,26L106,27L110,31L111,30L109,25L112,18L110,13L119,10L122,11L124,9L138,11L140,14L139,17L143,20L143,23L146,27L145,30L154,26L162,28L157,35L151,40L150,42L148,42L148,42L150,42L154,39L162,39L180,30L183,32L180,26L177,24L178,23L183,26L187,25L193,30L202,31L232,20L232,24L236,25L250,37L254,40L252,37L253,36L252,34L266,43L269,49L262,52L267,57L273,57L271,62L273,64L275,68L275,73L277,77L288,79L288,89L281,93L277,86L272,84L268,86L264,82L258,88L252,88L251,93L247,94L249,95L247,96L249,98L246,100L246,109L250,111L253,109L254,113L260,113L260,116L265,119L265,121L259,121L257,125L257,132L254,133L256,135L253,140L248,142L251,149L249,151L261,144L262,147L261,152L259,152L259,155L243,159L239,164L240,168L256,179L266,179L265,182L261,184L260,190L266,192L258,194L257,197L254,197L255,201L252,202L252,205L250,208L255,210L248,214L251,216L249,222L253,226L252,231L261,245L264,245L264,249L273,244L276,246L275,248L277,247L284,253L283,255L287,260L288,258L295,261L292,265L292,270L294,273L292,277L293,280L292,281L294,285L292,287L294,287L292,290L294,294L289,300L271,308L263,306L265,304L263,302L264,301L264,301L264,301L264,301L263,302L264,304L261,308L250,314L246,321L244,319L246,322L245,328L235,331L223,332L208,329L199,317L192,316L180,294L167,296L165,300L168,303L159,304L152,302L150,304L151,307L147,305L146,307L136,303L137,300L135,296L138,294L142,289L143,289L143,292L145,290L149,293L158,288L151,289L145,284L138,287L134,285L129,277L134,277L129,274L130,268L133,266L130,267L126,273L122,270L123,269L121,267L122,271L125,274L123,276L112,275L100,277L98,280L100,282L97,289L93,289L90,292L83,290L79,293L79,296L74,298L64,294L64,291L63,287L57,286L57,284L59,282L65,285L64,282L67,282L71,283L71,285L75,285L71,283L76,280L78,282L80,280L81,276L79,275L79,273L80,271L81,270L82,269L82,268L78,270L79,271L79,275L80,276L79,280L73,280L71,282L61,281L60,278L59,278L58,280L53,278L55,281L52,285L51,280L47,279L45,275L49,276L50,272L59,269L59,264L57,257L48,254L38,256Z"/><g id="sppins"></g></svg>
-  <div class="sp-notice"><div class="notice-card"><p class="kicker" id="spkick"></p><h1 id="sptitle"></h1><p class="other" id="spother" lang="cy"></p><p class="what" id="spwhat"></p></div></div>
+  <div class="sp-notice"><div class="notice-card"><p class="kicker" id="spkick"></p><h2 id="sptitle"></h2><p class="other" id="spother" lang="cy"></p><p class="what" id="spwhat"></p></div></div>
   <div class="sp-acts"><button type="button" class="dbtn pri" id="spskip"></button><button type="button" class="dbtn" id="sphelp"></button></div>
  </div>
 </div>
@@ -348,7 +354,7 @@ const ICON={Full:'<path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1
  Telecoms:'<path d="M12 9v12M8.5 21L12 9l3.5 12M7.5 5.5a6.5 6.5 0 0 1 9 0M9.8 7.8a3.2 3.2 0 0 1 4.4 0"/>',
  Other:'<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8.5"/>'};
 const ico=(type,size=24)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[type]||ICON.Other}</svg>`;
-const T={en:{title:"Planning Map Cymru",doctitle:"Planning Map Cymru: planning applications in Wales on a map",about:"Planning Map Cymru is a free map of planning applications in Wales, in Welsh and English. It covers Wales, with data from PlanIt: the map shows the last 12 months, and older applications have their own pages. Search a postcode or place, see what is open for comment, and follow the link to comment on the council's website.",bycouncil:"Applications by council",allwales:"All councils in Wales",sample:"Showing invented sample data, not real applications.",qlabel:"Find applications near you",q:"Postcode, place or reference",qhint:"Type a postcode and press Enter to go there, or type a word to filter the list.",
+const T={en:{title:"Planning Map Cymru",h1:"Planning applications in Wales",introtxt:"A free map of planning applications from all 22 councils and 3 national parks in Wales. Search a postcode or place, see what is open for comment, and comment on the council's website.",introall:"Browse by council",doctitle:"Planning applications in Wales: free map for every council | Planning Map Cymru",about:"Planning Map Cymru is a free map of planning applications in Wales, in Welsh and English. It covers Wales, with data from PlanIt: the map shows the last 12 months, and older applications have their own pages. Search a postcode or place, see what is open for comment, and follow the link to comment on the council's website.",bycouncil:"Applications by council",allwales:"All councils in Wales",sample:"Showing invented sample data, not real applications.",qlabel:"Find applications near you",q:"Postcode, place or reference",qhint:"Type a postcode and press Enter to go there, or type a word to filter the list.",
   show:"Show me",sort:"Sort by",council:"Council",allc:"All councils",all:"All",open:"Open for comment",newest:"Newest",closing:"Closing soonest",nearest:"Nearest",
   Undecided:"Undecided",Permitted:"Approved",Rejected:"Refused",Withdrawn:"Withdrawn",Other:"Other",n:"applications",n1:"application",
   types:{Full:"Full",Outline:"Outline",Conditions:"Conditions",Heritage:"Heritage",Amendment:"Amendment",Trees:"Trees",Advertising:"Advert",Telecoms:"Telecoms",Other:"Other"},
@@ -357,7 +363,7 @@ const T={en:{title:"Planning Map Cymru",doctitle:"Planning Map Cymru: planning a
   group:n=>n+" in this group",gzoom:"Zoom in",gclear:"Show all",clu:(n,o)=>`${n} applications${o?`, ${o} open for comment`:""}. Show them in the list.`,
   fresh:"Data last updated",approx:"Pins are approximate: some locations come from the postcode, not the exact property.",noloc:"applications have no map location and are not shown.",nopc:"Postcode not found",
   credit:"Planning data from PlanIt, gathered from council registers.",none:"No applications match this search and these filters.",clear:"Clear search and filters",km:"km"},
- cy:{title:"Map Cynllunio Cymru",doctitle:"Map Cynllunio Cymru: ceisiadau cynllunio yng Nghymru ar fap",about:"Map am ddim o geisiadau cynllunio yng Nghymru, yn Gymraeg ac yn Saesneg, yw Map Cynllunio Cymru. Mae'n cwmpasu Cymru, gyda data gan PlanIt: mae'r map yn dangos y 12 mis diwethaf, ac mae gan geisiadau hŷn eu tudalennau eu hunain. Chwiliwch am god post neu le, gwelwch beth sydd ar agor am sylwadau, a dilynwch y ddolen i roi sylw ar wefan y cyngor.",bycouncil:"Ceisiadau fesul cyngor",allwales:"Pob cyngor yng Nghymru",sample:"Yn dangos data sampl ffug, nid ceisiadau go iawn.",qlabel:"Dod o hyd i geisiadau yn agos atoch",q:"Cod post, lle neu gyfeirnod",qhint:"Teipiwch god post a gwasgwch Enter i fynd yno, neu teipiwch air i hidlo'r rhestr.",
+ cy:{title:"Map Cynllunio Cymru",h1:"Ceisiadau cynllunio yng Nghymru",introtxt:"Map am ddim o geisiadau cynllunio gan bob un o'r 22 cyngor a'r 3 pharc cenedlaethol yng Nghymru. Chwiliwch am god post neu le, gwelwch beth sydd ar agor am sylwadau, a rhowch sylw ar wefan y cyngor.",introall:"Pori fesul cyngor",doctitle:"Ceisiadau cynllunio yng Nghymru: map am ddim i bob cyngor | Map Cynllunio Cymru",about:"Map am ddim o geisiadau cynllunio yng Nghymru, yn Gymraeg ac yn Saesneg, yw Map Cynllunio Cymru. Mae'n cwmpasu Cymru, gyda data gan PlanIt: mae'r map yn dangos y 12 mis diwethaf, ac mae gan geisiadau hŷn eu tudalennau eu hunain. Chwiliwch am god post neu le, gwelwch beth sydd ar agor am sylwadau, a dilynwch y ddolen i roi sylw ar wefan y cyngor.",bycouncil:"Ceisiadau fesul cyngor",allwales:"Pob cyngor yng Nghymru",sample:"Yn dangos data sampl ffug, nid ceisiadau go iawn.",qlabel:"Dod o hyd i geisiadau yn agos atoch",q:"Cod post, lle neu gyfeirnod",qhint:"Teipiwch god post a gwasgwch Enter i fynd yno, neu teipiwch air i hidlo'r rhestr.",
   show:"Dangos",sort:"Trefnu yn ôl",council:"Cyngor",allc:"Pob cyngor",all:"Pob un",open:"Ar agor am sylwadau",newest:"Mwyaf diweddar",closing:"Cau gyntaf",nearest:"Agosaf",
   Undecided:"Heb benderfynu",Permitted:"Cymeradwywyd",Rejected:"Gwrthodwyd",Withdrawn:"Tynnwyd yn ôl",Other:"Arall",n:"cais",n1:"cais",
   types:{Full:"Llawn",Outline:"Amlinellol",Conditions:"Amodau",Heritage:"Treftadaeth",Amendment:"Diwygiad",Trees:"Coed",Advertising:"Hysbyseb",Telecoms:"Telathrebu",Other:"Arall"},
@@ -382,6 +388,7 @@ Object.assign(T.en,{side:"Hide the list",sideOpen:"Show the list",findHide:"Hide
   ["Filter the list",["Use Show me, Type, Sort by and Council to choose what you see. The filters button next to the search box folds them away.","Click a group on the map to list only its applications."]],
   ["Open an application",["Click a pin or a row in the list. A yellow notice opens with the reference, the dates and the type of application.","To read the plans and documents, follow the link to the council's website."]],
   ["Map tools",["Place names makes town and village names larger, so you can find your way. The pause button stops the groups moving.","On a computer, the list button at the top left hides the list to give the map more room. On a phone, drag the bar at the top of the list up or down."]],
+  ["Save applications",["Press the bookmark on a row in the list, or on an application's notice, to save it. The Saved button above the list shows only the ones you have saved.","Sign in with Google or an email code to keep your list on any device. If you don't sign in, your saves stay on this device only."]],
   ["Comment on an application",["You comment on the council's website, not here. Do it before the closing date.","Some closing dates are estimates. Check the date with the council."],"Read the guide to commenting"]]});
 Object.assign(T.cy,{side:"Cuddio'r rhestr",sideOpen:"Dangos y rhestr",findHide:"Cuddio'r hidlwyr",findShow:"Dangos yr hidlwyr",nf:n=>n+" hidlydd ymlaen",
  help:"Cymorth",helpFull:"Sut i ddefnyddio'r map",key:"Allwedd",updated:"Diweddarwyd",sheetMore:"Dangos mwy o'r rhestr",sheetLess:"Dangos llai o'r rhestr",
@@ -392,6 +399,7 @@ Object.assign(T.cy,{side:"Cuddio'r rhestr",sideOpen:"Dangos y rhestr",findHide:"
   ["Hidlo'r rhestr",["Defnyddiwch Dangos, Math, Trefnu yn ôl a Cyngor i ddewis beth a welwch. Mae botwm yr hidlwyr wrth ymyl y blwch chwilio yn eu cuddio.","Cliciwch ar grŵp ar y map i restru ei geisiadau yn unig."]],
   ["Agor cais",["Cliciwch ar bin neu ar res yn y rhestr. Mae hysbysiad melyn yn agor gyda'r cyfeirnod, y dyddiadau a'r math o gais.","I ddarllen y cynlluniau a'r dogfennau, dilynwch y ddolen i wefan y cyngor."]],
   ["Offer y map",["Mae Enwau lleoedd yn gwneud enwau trefi a phentrefi yn fwy, er mwyn i chi gael hyd i'ch ffordd. Mae'r botwm oedi yn atal y grwpiau rhag symud.","Ar gyfrifiadur, mae botwm y rhestr ar y chwith uchaf yn cuddio'r rhestr i roi mwy o le i'r map. Ar ffôn, llusgwch y bar ar frig y rhestr i fyny neu i lawr."]],
+  ["Cadw ceisiadau",["Pwyswch y nod tudalen ar res yn y rhestr, neu ar hysbysiad cais, i'w gadw. Mae'r botwm Wedi'u cadw uwchben y rhestr yn dangos dim ond y rhai rydych wedi'u cadw.","Mewngofnodwch gyda Google neu god e-bost i gadw eich rhestr ar unrhyw ddyfais. Os na fyddwch yn mewngofnodi, dim ond ar y ddyfais hon y bydd eich ceisiadau wedi'u cadw."]],
   ["Rhoi sylw ar gais",["Rydych chi'n rhoi sylw ar wefan y cyngor, nid yma. Gwnewch hynny cyn y dyddiad cau.","Amcangyfrif yw rhai dyddiadau cau. Gwiriwch y dyddiad gyda'r cyngor."],"Darllenwch y canllaw i roi sylwadau"]]});
 let lang=new URLSearchParams(location.search).get("lang")==="cy"?"cy":"en";
 const QS=new URLSearchParams(location.search);
@@ -456,6 +464,7 @@ function setCount(n,word){const el=$("n");cancelAnimationFrame(countRaf);
  const step=now=>{const k=Math.min(1,(now-t0)/450),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(n-from)*e)+" "+word;if(k<1)countRaf=requestAnimationFrame(step);};
  countRaf=requestAnimationFrame(step);}
 function render(){const t=T[lang];document.documentElement.lang=lang;document.title=t.doctitle;
+ {const a=$("introall");$("h1").textContent=t.h1;$("introtxt").textContent=t.introtxt+" ";a.textContent=t.introall;a.href=lang==="cy"?"/cy/councils":"/councils";$("introtxt").append(a,".");}
  $("title").textContent=t.title;$("banner").textContent=DATA.sample?t.sample:"";$("q").placeholder=t.q;$("qlabel").textContent=t.qlabel;$("qhint").textContent=t.qhint;
  $("abouttxt").textContent=t.about;$("bycouncil").textContent=t.bycouncil;$("a-all").textContent=t.allwales;{const c=lang==="cy"?"/cy/":"/";$("a-powys").href=c+"powys";$("a-cere").href=c+"ceredigion";$("a-all").href=c+"councils";}
  $("lang").textContent=t.lang;$("lang").lang=lang==="en"?"cy":"en";$("howto").href="/guide?lang="+lang;$("howto").textContent=t.howto;
@@ -736,13 +745,14 @@ function onLayout(){if(isSheet()){$("side").inert=false;setSheet(sheetAt);}else{
 SHEETQ.addEventListener("change",()=>{onLayout();map.resize();});
 addEventListener("resize",()=>{if(isSheet())setSheet(sheetAt);});
 
-// ---- How to use the map: six short steps in a dialog ----
+// ---- How to use the map: seven short steps in a dialog ----
 const HILL=[
  '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8M10.5 7.5c-1.7 0-3 1.3-3 3 0 2.2 3 4.5 3 4.5s3-2.3 3-4.5c0-1.7-1.3-3-3-3z"/></svg>',
  '<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="11.5" r="6" fill="#7fb3e8"/><circle cx="15" cy="9.5" r="4.5" fill="#5fcf97"/><circle cx="14.5" cy="15" r="3.8" fill="#f07c74"/><rect x="7.5" y="10" width="7" height="4" rx="2" fill="#0f1316"/></svg>',
  '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>',
  '<svg width="40" height="40" viewBox="0 0 32 32"><path d="M14 17.6h4L16.6 29a.6.6 0 0 1-1.2 0z" fill="#d7e3df"/><rect x="4.5" y="3.2" width="23" height="15.2" rx="2.6" fill="#ffd43b"/><rect x="8.5" y="7.3" width="15" height="2.4" rx="1.2" fill="#1d1a05"/><rect x="8.5" y="11.7" width="9.5" height="2.4" rx="1.2" fill="#1d1a05"/></svg>',
  '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg>',
+ '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg>',
  '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg>'];
 let hi=0,helpFrom=null;
 function drawStep(){const t=T[lang],st=t.steps,[h,ps,link]=st[hi],last=hi===st.length-1;

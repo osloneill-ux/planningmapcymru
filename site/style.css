@@ -120,3 +120,12 @@ a:hover{text-decoration-thickness:2px}
 .years a,.years b{display:inline-flex;align-items:center;min-height:36px}
 .pager{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:12px 0}
 @media (max-width:480px){.facts{grid-template-columns:1fr;gap:0}.facts dd{margin:0 0 8px}.app-page .acts .btn{width:100%}}
+/* Wales index: one row per planning authority */
+.table-wrap{overflow-x:auto;margin:8px 0 20px}
+.auth-table{width:100%;border-collapse:collapse;font-size:var(--t-s)}
+.auth-table th,.auth-table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.auth-table thead th{font-weight:700;border-bottom:2px solid var(--line);white-space:nowrap}
+.auth-table td:nth-child(2),.auth-table td:nth-child(3){text-align:right;white-space:nowrap}
+.auth-table thead th:nth-child(2),.auth-table thead th:nth-child(3){text-align:right}
+.auth-table tbody th{font-weight:700}
+.auth-table a{display:inline-flex;align-items:center;min-height:32px}
