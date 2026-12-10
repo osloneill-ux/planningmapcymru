@@ -55,6 +55,11 @@ SCOPE = os.environ.get("PLANIT_SCOPE", "Wales")   # PlanIt area that covers ever
 # useful to residents, and keeps the site's data files at the sizes measured in the pull request.
 # Set the BACKFILL_FROM repository variable to an earlier date (PlanIt goes back to 1999) to go further.
 BACKFILL_FROM = os.environ.get("BACKFILL_FROM", "").strip() or "2015-01-01"
+# A slow backfill: at most this many requests a night go on older applications (500 records each),
+# so most nights use well under PlanIt's allowance. Newest months come first, so the last year or
+# two arrive within a few nights and older years trickle in after. Set the BACKFILL_PER_NIGHT
+# repository variable to change it (the 250-a-night cap and the 10 spare always apply).
+BACKFILL_PER_NIGHT = int(os.environ.get("BACKFILL_PER_NIGHT", "").strip() or "40")
 USE_SELECT = True        # set False if PlanIt rejects the select/alias syntax
 
 FIELDS = ["name", "area_name", "uid", "reference", "address", "postcode", "description",
@@ -387,7 +392,7 @@ def backfill(db, client, floor=BACKFILL_FROM, scope=SCOPE, today=None, reserve=S
 
 # ---- command line ----
 
-def nightly(db, client, days, backfill_on, floor):
+def nightly(db, client, days, backfill_on, floor, per_night=BACKFILL_PER_NIGHT):
     print(f"Update: applications changed in the last {days} days, all of Wales")
     update_done = update(db, client, days=days)
     if not update_done:
@@ -399,9 +404,12 @@ def nightly(db, client, days, backfill_on, floor):
     except (OutOfRoom, BadRequest) as e:
         print(f"Area check skipped: {e}")
     if backfill_on:
-        print(f"Backfill: all of Wales, newest month first, back to {floor}")
+        # Leave unused whatever is beyond tonight's backfill share (and always the 10 spare).
+        reserve = max(SAFETY, client.max - client.made - max(0, per_night))
+        print(f"Backfill: all of Wales, newest month first, back to {floor}, "
+              f"up to {max(0, client.max - client.made - reserve)} requests tonight")
         try:
-            print(backfill(db, client, floor=floor))
+            print(backfill(db, client, floor=floor, reserve=reserve))
         except BadRequest as e:
             print(f"Backfill stopped: {e}")
     else:
@@ -427,6 +435,8 @@ def main():
     p.add_argument("--nightly", action="store_true", help="update, area check, then backfill (the nightly job)")
     p.add_argument("--backfill", choices=["on", "off"], default=os.environ.get("BACKFILL", "on").strip() or "on")
     p.add_argument("--backfill-from", default=BACKFILL_FROM)
+    p.add_argument("--backfill-per-night", type=int, default=BACKFILL_PER_NIGHT,
+                   help="most requests the backfill may use tonight (default 40)")
     p.add_argument("--max-minutes", type=int, default=int(os.environ.get("MAX_MINUTES", "0") or 0),
                    help="stop asking PlanIt after this many minutes (keeps inside the job's time limit)")
     p.add_argument("--auth", help="one-off: PlanIt area name, or several separated by commas")
@@ -450,7 +460,7 @@ def main():
             return areas_report(client)
         db = connect()
         if a.nightly or not a.auth:
-            ok = nightly(db, client, a.days, a.backfill == "on", a.backfill_from)
+            ok = nightly(db, client, a.days, a.backfill == "on", a.backfill_from, a.backfill_per_night)
         else:
             filters = ({k: v for k, v in (("start_date", a.start), ("end_date", a.end)) if v}
                        if (a.start or a.end) else {"different": a.days})

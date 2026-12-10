@@ -206,17 +206,20 @@ screen, no street addresses) that don't fit a map tool. Node 22 for those script
 ## All of Wales, backfill and application pages (10 December 2026, branch `feature/wales-backfill-and-app-pages`)
 
 - `wales.py`: the 25 Welsh planning authorities (PlanIt name, address slug, English and Welsh
-  names, official council names), slugs, dates, the 21-day closing-date estimate.
+  names, official council names), slugs, dates, the 21-day closing-date estimate. Every closing
+  date is flagged as estimated, including consultation end dates.
 - `planit_update.py --nightly` (what the workflow runs): (1) update: `different=3` for the PlanIt
   region `Wales` (falls back to the 25 authorities one by one if PlanIt refuses the region),
   always first, with the whole budget available; (2) area check, 2 requests, saved in the `areas`
-  table with PlanIt's "stale" flag; (3) backfill with what is left, keeping 10 spare: whole
+  table with PlanIt's "stale" flag; (3) a slow backfill: at most `BACKFILL_PER_NIGHT` requests (default 40, about 20,000
+  records), never past the 10 spare: whole
   calendar months for all of Wales together, newest first, back to `BACKFILL_FROM` (default
   2015-01-01). The cursor is the one row in the `backfill` table (`done_to` = oldest date fully
   done, plus the month and page in progress). Stops 30 minutes before 06:00 UK, at 250 requests,
   at `--max-minutes`, on a 403, CAPTCHA or repeated 429. Tests: `test/test_planit_update.py`
   (pretend PlanIt and clock; no requests).
-- Repository variables: `BACKFILL` (`on`/`off`, default on) and `BACKFILL_FROM`. The manual run
+- Repository variables: `BACKFILL` (`on`/`off`, default on), `BACKFILL_FROM` and
+  `BACKFILL_PER_NIGHT` (default 40; about 2 nights for the last 12 months, 24 back to 2015). The manual run
   also has a backfill on/off choice.
 - `planning.db` is on the `data` release as `planning.db.gz`, downloaded and uploaded each night
   (the first run takes the last copy from git history). The job stops rather than start from an
@@ -240,3 +243,31 @@ screen, no street addresses) that don't fit a map tool. Node 22 for those script
   the stale-council note), the Welsh council names and "ym Mhowys"-style phrases in `wales.py`,
   the page description sentence in `worker/pages.js`, and in `index.html` "Tudalen y cais hwn",
   "data hyd at" and the new about sentence.
+
+## Council register records (10 December 2026, same branch)
+
+PlanIt has had no new applications since June or July 2026 from Ceredigion, Gwynedd, Denbighshire
+and Blaenau Gwent (PlanIt marks them "stale"). Recent applications for some of them were copied by
+hand from the council's own register (no personal names) into `data/council_records/`.
+
+- `import_council_records.py` runs every night after `planit_update.py` and before the export. It
+  adds each record to `planning.db` like a PlanIt record, marked `"source": "council-register"`.
+  PlanIt always wins: a record PlanIt already has is never changed, and when PlanIt later sends an
+  application we copied, PlanIt's copy replaces ours (its page address stays the same).
+- Where a council is stale but has register records newer than PlanIt's last date, the council
+  page, its application pages and the map's data notes say the newest applications were copied
+  from the council's register on the collection date, and give the latest date. Each such
+  application page also says "Source: council register (copied on ...)".
+
+To add a new file of council records:
+1. Name it `data/council_records/council_records_YYYY-MM-DD.json` (the date you collected it). It
+   is a JSON list; each item has at least `name` ("<PlanIt area name>/<reference>", e.g.
+   "Gwynedd/C26/0123/16/LL"), `area_name` (the PlanIt name, e.g. "Gwynedd", "Blaenau Gwent"),
+   `uid`, `reference`, `address`, `postcode`, `description`, `app_type` and `app_state` in PlanIt's
+   words (Full, Outline, ...; Undecided, Permitted, ...), `start_date`, `decided_date`, `lat`,
+   `lng`, `council_url` (the application's page on the council's site), `"source":
+   "council-register"` and `collected` (YYYY-MM-DD). No personal names: no applicant or agent.
+2. A newer file can repeat records from an older one; the newest file (by name) wins. Old files can
+   stay, or be deleted once PlanIt has those applications.
+3. Check it locally: `python import_council_records.py && python build_pages.py`, or just commit it;
+   the next nightly run adds it. Tests: `test/test_import_council_records.py`.

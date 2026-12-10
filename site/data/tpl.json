@@ -354,6 +354,11 @@
 "next": "Older",
 "none": "No applications found.",
 "staleh": "PlanIt has had no new applications from {council} since {date}, so recent ones may be missing.",
+"regh": "PlanIt has had no new applications from {council} since {date}. The newest applications here were copied from the council's own register on {collected}; the latest is from {latest}.",
+"source": "Source: council register (copied on {date}).",
+"datato": "data to {date}",
+"regto": "data to {date}, from the council's register",
+"eryri": "Parts of Gwynedd inside Eryri National Park are decided by the national park authority, so they are on its page.",
 "notfound": "Application not found",
 "notfoundp": "We could not find that application. It may have moved, or the address may be mistyped.",
 "oldnote": "Older application: it is not in the map's list, but you can see where it is."
@@ -433,6 +438,11 @@
 "next": "Hŷn",
 "none": "Heb ganfod ceisiadau.",
 "staleh": "Nid yw PlanIt wedi cael ceisiadau newydd gan {council} ers {date}, felly efallai fod rhai diweddar ar goll.",
+"regh": "Nid yw PlanIt wedi cael ceisiadau newydd gan {council} ers {date}. Cafodd y ceisiadau mwyaf diweddar yma eu copïo o gofrestr y cyngor ei hun ar {collected}; mae'r diweddaraf yn dyddio o {latest}.",
+"source": "Ffynhonnell: cofrestr y cyngor (copïwyd ar {date}).",
+"datato": "data hyd at {date}",
+"regto": "data hyd at {date}, o gofrestr y cyngor",
+"eryri": "Mae rhannau o Wynedd o fewn Parc Cenedlaethol Eryri yn cael eu penderfynu gan awdurdod y parc cenedlaethol, felly maen nhw ar ei dudalen ef.",
 "notfound": "Heb ganfod y cais",
 "notfoundp": "Ni allem ddod o hyd i'r cais hwnnw. Efallai ei fod wedi symud, neu fod camgymeriad yn y cyfeiriad.",
 "oldnote": "Cais hŷn: nid yw yn rhestr y map, ond gallwch weld ble mae."

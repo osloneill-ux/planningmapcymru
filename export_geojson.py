@@ -56,6 +56,7 @@ def areas_info(db):
         r = rows.get(name)
         out[name] = {"slug": a["slug"], "en": a["en"], "cy": a["cy"],
                      "max_date": (r["max_date"] if r else None), "stale": bool(r and r["stale"])}
+    wales.with_register(out, wales.register_info(db))     # adds reg_latest and reg_collected
     return out
 
 

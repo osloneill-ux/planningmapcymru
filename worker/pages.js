@@ -172,7 +172,7 @@ function appPage(tpl, lang, council, found) {
 <p class="tags">${tags}</p>
 <dl class="facts">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>
 <p class="acts">${acts.join(" ")}</p>
-${rec.la == null ? `<p class="callout">${esc(t.noloc)}</p>\n` : ""}${meta.stale ? `<p class="callout">${esc(t.staleh.replace("{council}", lang === "cy" ? a.official_cy : a.official_en).replace("{date}", day(meta.max_date, lang, tpl)))}</p>\n` : ""}<p class="muted">${esc(t.how)}</p>
+${rec.la == null ? `<p class="callout">${esc(t.noloc)}</p>\n` : ""}${rec.src != null ? `<p class="muted source">${esc(t.source.replace("{date}", day(rec.src, lang, tpl)))}</p>\n` : ""}${meta.stale ? `<p class="callout">${esc((meta.reg_latest ? t.regh.replace("{collected}", day(meta.reg_collected, lang, tpl)).replace("{latest}", day(meta.reg_latest, lang, tpl)) : t.staleh).replace("{council}", lang === "cy" ? a.soft_cy : a.official_en).replace("{date}", day(meta.max_date, lang, tpl)))}</p>\n` : ""}<p class="muted">${esc(t.how)}</p>
 </article>
 ${near.length ? `<h2>${esc(rec.t && near.every((r) => r.t === rec.t) ? t.intown.replace("{town}", town) : t.nearby)}</h2>\n<ul class="near">${list}</ul>\n` : ""}<p>${tl ? `<a href="${esc(tl)}">${esc(town)}</a> · ` : ""}<a href="${pathFor(council, lang)}">${esc(lang === "cy" ? "Pob cais cynllunio " + a.in_cy : "All planning applications in " + a.en)}</a></p>
 `;
