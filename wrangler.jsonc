@@ -27,6 +27,11 @@
   // Secrets (set in the Cloudflare dashboard, never in this file): GOOGLE_CLIENT_ID,
   // GOOGLE_CLIENT_SECRET, SESSION_SECRET.
   "vars": { "DAILY_CAP": "60", "USER_DAILY_CAP": "5" },
-  // Free address: https://planningmapcymru.<your-subdomain>.workers.dev
+  // Main address: https://map.planninghelp.cymru (planninghelp.cymru DNS is on this
+  // Cloudflare account, so the deploy creates the DNS record and certificate itself).
+  "routes": [
+    { "pattern": "map.planninghelp.cymru", "custom_domain": true }
+  ],
+  // Old free address kept working so earlier links don't break.
   "workers_dev": true
 }

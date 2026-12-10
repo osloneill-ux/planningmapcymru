@@ -3,7 +3,8 @@
 Read `AGENT_PROMPT.md` first: its rules on PlanIt, councils, personal data and documents still apply.
 
 ## Live
-- Site: https://planningmapcymru.osl-oneill-492.workers.dev/ (Cloudflare Worker `planningmapcymru`,
+- Site: https://map.planninghelp.cymru/ (custom domain set in `wrangler.jsonc`; the old
+  https://planningmapcymru.osl-oneill-492.workers.dev/ still works. Cloudflare Worker `planningmapcymru`,
   deployed by Workers Builds on every push to `main`; `wrangler.jsonc` publishes `site/` and runs
   `worker/` for `/api/*` and `/auth/*`).
 - Data: nightly GitHub Action at 19:07 UTC, pilot authorities Powys and Ceredigion
