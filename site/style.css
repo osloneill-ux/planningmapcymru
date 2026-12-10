@@ -89,3 +89,21 @@ a:hover{text-decoration-thickness:2px}
 .foot{border-top:1px solid var(--line);margin-top:40px;padding-top:16px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Council and town pages (built by build_pages.py) */
+.crumbs{margin:4px 0 0}.crumbs a{color:inherit}
+.kicker-line{margin:16px 0 0;font-weight:700}
+.counts{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;padding:0!important;margin:8px 0}
+.counts li{display:flex;align-items:center;gap:6px;margin:0}
+.apps{list-style:none;padding:0!important;margin:8px 0 0}
+.apps .app{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:14px 16px;margin:0 0 10px;max-width:none}
+.apps h3{font-size:var(--t-m);line-height:1.35;margin:0 0 4px}
+.apps .where{margin:0 0 6px;color:var(--ink-2);font-size:var(--t-s)}
+.apps .tags{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px}
+.apps dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0 0 8px;font-size:var(--t-s)}
+.apps dt{font-weight:700}.apps dd{margin:0}
+.apps .acts{margin:0;font-size:var(--t-s)}
+.apps .acts a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.towns,.councils{columns:2 220px;column-gap:24px}
+.towns li,.councils li{break-inside:avoid}
+.towns a,.councils a{display:inline-flex;align-items:center;min-height:32px}

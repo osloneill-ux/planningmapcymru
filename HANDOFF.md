@@ -18,6 +18,23 @@ Read `AGENT_PROMPT.md` first: its rules on PlanIt, councils, personal data and d
 - `icon.svg` is the favicon (the notice on its post); `share.jpg` (1200x630 screenshot of the map)
   is the link-preview picture, referenced by absolute URL from `index.html`.
 
+## Search and SEO (10 December 2026, branch `seo/map-pages`)
+- `build_pages.py` (plain Python, no libraries) reads `site/applications.geojson` and writes
+  `site/councils.html`, `site/powys.html`, `site/powys/<town>.html` for every town or community with
+  5 or more applications, the same under `site/cy/` in Welsh, and `site/sitemap.xml`. It runs nightly
+  after the export; the workflow commits `site/` with `git add -A`, so pages for towns that drop
+  below 5 are removed. Generated files carry `<meta name="generator" content="build_pages.py">`;
+  never edit them by hand. Ceredigion has no applications, so its page is `noindex` and not in the sitemap.
+- Hand-written pages (map, guide, privacy, comment) keep `?lang=cy` as their Welsh address. A small
+  script in each `<head>` sets `lang`, the Welsh title and description and the canonical link; the
+  hreflang links and JSON-LD are static. Links between pages now use clean URLs (`/guide`).
+- Map: `?app=<PlanIt name or id>` opens that application at zoom 14 and skips the splash;
+  `?council=Powys` picks the council filter. A short about text and links to the council pages sit in
+  the data notes under "Updated" (static HTML, so crawlable), plus a `<noscript>` note.
+- `site/robots.txt` allows everything and points to the sitemap. Cloudflare prepends its managed
+  content-signals comments when that setting is on.
+- Per-application pages were left out on purpose (see the pull request for how to add them).
+
 ## Name and first view (10 December 2026, same branch)
 
 - The site is now called "Planning Map Cymru" (Welsh "Map Cynllunio Cymru"), matching how Olly's other sites link to it. It replaces "Wales planning tracker" / "Traciwr cynllunio Cymru" in the header, splash, `<title>` (now also set per language), og/meta, and the headers and titles of comment, guide and privacy pages. `share.jpg` was retaken. There is no web manifest. Code comments and AGENT_PROMPT.md still use the old name.

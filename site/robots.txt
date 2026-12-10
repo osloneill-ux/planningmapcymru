@@ -1,0 +1,6 @@
+# Planning Map Cymru. Every crawler is welcome; nothing is blocked.
+# Cloudflare may add its managed "content signals" comments above these lines.
+User-agent: *
+Allow: /
+
+Sitemap: https://map.planninghelp.cymru/sitemap.xml
