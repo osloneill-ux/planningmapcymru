@@ -1,11 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Planning Map Cymru</title>
-<meta name="description" content="Planning applications across Wales on a map, in Welsh and English. Search by postcode, see what's open for comment and go to the council's page to comment.">
+<title data-cy="Map Cynllunio Cymru: ceisiadau cynllunio yng Nghymru ar fap">Planning Map Cymru: planning applications in Wales on a map</title>
+<meta name="description" data-cy="Map am ddim o geisiadau cynllunio yng Nghymru, yn Gymraeg ac yn Saesneg, gan ddechrau gyda Phowys a Cheredigion. Chwiliwch am god post, gwelwch beth sydd ar agor am sylwadau a rhowch sylw ar wefan y cyngor." content="A free map of planning applications in Wales, in Welsh and English, starting with Powys and Ceredigion. Search by postcode, see what's open for comment and comment on the council's website.">
 <meta name="theme-color" content="#14181b">
-<meta property="og:type" content="website"><meta property="og:title" content="Planning Map Cymru">
-<meta property="og:description" content="Planning applications across Wales on a map, in Welsh and English. Search by postcode and see what's open for comment.">
+<meta property="og:type" content="website"><meta property="og:title" data-cy="Map Cynllunio Cymru: ceisiadau cynllunio yng Nghymru ar fap" content="Planning Map Cymru: planning applications in Wales on a map">
+<meta property="og:description" data-cy="Map am ddim o geisiadau cynllunio yng Nghymru, yn Gymraeg ac yn Saesneg, gan ddechrau gyda Phowys a Cheredigion. Chwiliwch am god post, gwelwch beth sydd ar agor am sylwadau a rhowch sylw ar wefan y cyngor." content="A free map of planning applications in Wales, in Welsh and English, starting with Powys and Ceredigion. Search by postcode, see what's open for comment and comment on the council's website.">
 <meta property="og:image" content="https://map.planninghelp.cymru/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://map.planninghelp.cymru/"><meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="cy_GB">
+<link rel="alternate" hreflang="en" href="https://map.planninghelp.cymru/">
+<link rel="alternate" hreflang="cy" href="https://map.planninghelp.cymru/?lang=cy">
+<link rel="alternate" hreflang="x-default" href="https://map.planninghelp.cymru/">
+<script>/* The Welsh version is this page with ?lang=cy: set its language, title, description and canonical before the page draws. */
+{const cy=new URLSearchParams(location.search).get("lang")==="cy",d=document;if(cy){d.documentElement.lang="cy";for(const m of d.querySelectorAll("[data-cy]"))if(m.tagName==="TITLE")d.title=m.dataset.cy;else m.content=m.dataset.cy;}
+ const c=d.createElement("link");c.rel="canonical";c.href=d.querySelector('link[hreflang="'+(cy?"cy":"en")+'"]').href;d.head.append(c);}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://planninghelp.cymru/#organization","name":"Planning Help","url":"https://planninghelp.cymru/"},{"@type":"WebSite","@id":"https://map.planninghelp.cymru/#website","url":"https://map.planninghelp.cymru/","name":"Planning Map Cymru","alternateName":"Map Cynllunio Cymru","inLanguage":["en","cy"],"publisher":{"@id":"https://planninghelp.cymru/#organization"}},{"@type":"WebApplication","@id":"https://map.planninghelp.cymru/#map","url":"https://map.planninghelp.cymru/","name":"Planning Map Cymru","alternateName":"Map Cynllunio Cymru","description":"A free map of planning applications in Wales, in Welsh and English, starting with Powys and Ceredigion. Search by postcode, see what's open for comment and comment on the council's website.","applicationCategory":"ReferenceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["en","cy"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"isPartOf":{"@id":"https://map.planninghelp.cymru/#website"},"publisher":{"@id":"https://planninghelp.cymru/#organization"},"screenshot":"https://map.planninghelp.cymru/share.jpg","spatialCoverage":{"@type":"Place","name":"Wales"}}]}</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" media="print" onload="this.media='all'">
@@ -97,6 +105,8 @@ main.folded .side{border-right-color:transparent}
 #fresh summary .chev{margin-left:auto;transition:rotate .25s var(--ease-enter)}
 #fresh[open] summary .chev{rotate:180deg}
 #freshbody{padding:0 18px 12px}
+#about{padding:0 18px 12px}#about p{margin:0 0 8px}#about a{color:var(--d-text)}
+.nojs{position:absolute;inset:auto 16px 16px 16px;z-index:5;background:var(--d-panel);color:var(--d-text);border:1px solid var(--d-line);border-radius:14px;padding:12px 16px}.nojs a{color:#ffe17a}
 #freshbody span{display:block}#fresh b{color:var(--d-text)}
 /* Map stage */
 #stage{grid-area:stage;position:relative;min-height:0}
@@ -267,7 +277,7 @@ html.still .lob,html.still .swirl{animation-play-state:paused}
  <button type="button" class="iconbtn sq" id="sidebtn" aria-controls="side" aria-expanded="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9 4.5v15M15.5 10l-2 2 2 2"/></svg></button>
  <a class="mark" href="./" id="home"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#31594f"/><path d="M14 17.6h4L16.6 29a.6.6 0 0 1-1.2 0z" fill="#d7e3df"/><ellipse cx="16" cy="29.2" rx="4.6" ry="1.5" fill="none" stroke="#ffd43b" stroke-width="1.2"/><rect x="4.5" y="3.2" width="23" height="15.2" rx="2.6" fill="#ffd43b"/><rect x="8.5" y="7.3" width="15" height="2.4" rx="1.2" fill="#1d1a05"/><rect x="8.5" y="11.7" width="9.5" height="2.4" rx="1.2" fill="#1d1a05"/></svg><span id="title"></span></a>
  <button type="button" class="iconbtn" id="helpbtn" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2 1-1.2 1.9v.4M12 17v.3"/></svg><span class="long" id="helptxt"></span></button>
- <a class="iconbtn long" id="howto" href="guide.html"></a>
+ <a class="iconbtn long" id="howto" href="/guide"></a>
  <button id="lang" class="iconbtn lang" type="button"></button>
 </header>
 <aside class="side" id="side">
@@ -292,10 +302,12 @@ html.still .lob,html.still .swirl{animation-play-state:paused}
  <div id="count" aria-live="polite"><span id="n"></span><span class="group" id="group"><span id="gtxt"></span><button type="button" id="gzoom"></button><button type="button" id="gclear"></button></span></div>
  <ul id="list"></ul>
  <div id="empty" hidden><p id="nonetxt"></p><button type="button" class="btn alt" id="clear"></button></div>
- <details id="fresh"><summary><span id="freshsum"></span><svg class="chev" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></summary><div id="freshbody"></div></details>
+ <details id="fresh"><summary><span id="freshsum"></span><svg class="chev" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></summary><div id="freshbody"></div>
+ <div id="about"><p id="abouttxt">Planning Map Cymru is a free map of planning applications in Wales, in Welsh and English. It covers Powys and Ceredigion for now, with the last 12 months of applications from PlanIt. Search a postcode or place, see what is open for comment, and follow the link to comment on the council's website.</p><p><span id="bycouncil">Applications by council</span>: <a href="/powys" id="a-powys">Powys</a> · <a href="/ceredigion" id="a-cere">Ceredigion</a> · <a href="/councils" id="a-all">All councils in Wales</a></p></div></details>
  </div>
 </aside>
 <div id="stage"><div id="map"></div>
+ <noscript><div class="nojs"><p>This map needs JavaScript. You can still read the lists of planning applications: <a href="/councils">by council</a>, <a href="/powys">Powys</a>.</p><p lang="cy">Mae angen JavaScript ar y map hwn. Gallwch ddal i ddarllen y rhestrau o geisiadau cynllunio: <a href="/cy/councils">fesul cyngor</a>, <a href="/cy/powys">Powys</a>.</p></div></noscript>
  <div class="tools"><button type="button" class="tool" id="places" aria-pressed="false"><span class="sw" aria-hidden="true"></span><span id="placestxt"></span></button><button type="button" class="tool icon" id="pause" aria-pressed="false"></button></div><details class="legend" id="legend"><summary><span class="dots" id="legdots"></span><span id="legsum"></span><svg class="chev" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 6.5l5-5 5 5"/></svg></summary><div id="legbody"></div></details><section id="card" hidden aria-live="polite"></section></div>
 </main>
 
@@ -334,7 +346,7 @@ const ICON={Full:'<path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1
  Telecoms:'<path d="M12 9v12M8.5 21L12 9l3.5 12M7.5 5.5a6.5 6.5 0 0 1 9 0M9.8 7.8a3.2 3.2 0 0 1 4.4 0"/>',
  Other:'<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8.5"/>'};
 const ico=(type,size=24)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[type]||ICON.Other}</svg>`;
-const T={en:{title:"Planning Map Cymru",sample:"Showing invented sample data, not real applications.",qlabel:"Find applications near you",q:"Postcode, place or reference",qhint:"Type a postcode and press Enter to go there, or type a word to filter the list.",
+const T={en:{title:"Planning Map Cymru",doctitle:"Planning Map Cymru: planning applications in Wales on a map",about:"Planning Map Cymru is a free map of planning applications in Wales, in Welsh and English. It covers Powys and Ceredigion for now, with the last 12 months of applications from PlanIt. Search a postcode or place, see what is open for comment, and follow the link to comment on the council's website.",bycouncil:"Applications by council",allwales:"All councils in Wales",sample:"Showing invented sample data, not real applications.",qlabel:"Find applications near you",q:"Postcode, place or reference",qhint:"Type a postcode and press Enter to go there, or type a word to filter the list.",
   show:"Show me",sort:"Sort by",council:"Council",allc:"All councils",all:"All",open:"Open for comment",newest:"Newest",closing:"Closing soonest",nearest:"Nearest",
   Undecided:"Undecided",Permitted:"Approved",Rejected:"Refused",Withdrawn:"Withdrawn",Other:"Other",n:"applications",n1:"application",
   types:{Full:"Full",Outline:"Outline",Conditions:"Conditions",Heritage:"Heritage",Amendment:"Amendment",Trees:"Trees",Advertising:"Advert",Telecoms:"Telecoms",Other:"Other"},
@@ -343,7 +355,7 @@ const T={en:{title:"Planning Map Cymru",sample:"Showing invented sample data, no
   group:n=>n+" in this group",gzoom:"Zoom in",gclear:"Show all",clu:(n,o)=>`${n} applications${o?`, ${o} open for comment`:""}. Show them in the list.`,
   fresh:"Data last updated",approx:"Pins are approximate: some locations come from the postcode, not the exact property.",noloc:"applications have no map location and are not shown.",nopc:"Postcode not found",
   credit:"Planning data from PlanIt, gathered from council registers.",none:"No applications match this search and these filters.",clear:"Clear search and filters",km:"km"},
- cy:{title:"Map Cynllunio Cymru",sample:"Yn dangos data sampl ffug, nid ceisiadau go iawn.",qlabel:"Dod o hyd i geisiadau yn agos atoch",q:"Cod post, lle neu gyfeirnod",qhint:"Teipiwch god post a gwasgwch Enter i fynd yno, neu teipiwch air i hidlo'r rhestr.",
+ cy:{title:"Map Cynllunio Cymru",doctitle:"Map Cynllunio Cymru: ceisiadau cynllunio yng Nghymru ar fap",about:"Map am ddim o geisiadau cynllunio yng Nghymru, yn Gymraeg ac yn Saesneg, yw Map Cynllunio Cymru. Mae'n cwmpasu Powys a Cheredigion am y tro, gyda cheisiadau'r 12 mis diwethaf gan PlanIt. Chwiliwch am god post neu le, gwelwch beth sydd ar agor am sylwadau, a dilynwch y ddolen i roi sylw ar wefan y cyngor.",bycouncil:"Ceisiadau fesul cyngor",allwales:"Pob cyngor yng Nghymru",sample:"Yn dangos data sampl ffug, nid ceisiadau go iawn.",qlabel:"Dod o hyd i geisiadau yn agos atoch",q:"Cod post, lle neu gyfeirnod",qhint:"Teipiwch god post a gwasgwch Enter i fynd yno, neu teipiwch air i hidlo'r rhestr.",
   show:"Dangos",sort:"Trefnu yn ôl",council:"Cyngor",allc:"Pob cyngor",all:"Pob un",open:"Ar agor am sylwadau",newest:"Mwyaf diweddar",closing:"Cau gyntaf",nearest:"Agosaf",
   Undecided:"Heb benderfynu",Permitted:"Cymeradwywyd",Rejected:"Gwrthodwyd",Withdrawn:"Tynnwyd yn ôl",Other:"Arall",n:"cais",n1:"cais",
   types:{Full:"Llawn",Outline:"Amlinellol",Conditions:"Amodau",Heritage:"Treftadaeth",Amendment:"Diwygiad",Trees:"Coed",Advertising:"Hysbyseb",Telecoms:"Telathrebu",Other:"Arall"},
@@ -380,6 +392,7 @@ Object.assign(T.cy,{side:"Cuddio'r rhestr",sideOpen:"Dangos y rhestr",findHide:"
   ["Offer y map",["Mae Enwau lleoedd yn gwneud enwau trefi a phentrefi yn fwy, er mwyn i chi gael hyd i'ch ffordd. Mae'r botwm oedi yn atal y grwpiau rhag symud.","Ar gyfrifiadur, mae botwm y rhestr ar y chwith uchaf yn cuddio'r rhestr i roi mwy o le i'r map. Ar ffôn, llusgwch y bar ar frig y rhestr i fyny neu i lawr."]],
   ["Rhoi sylw ar gais",["Rydych chi'n rhoi sylw ar wefan y cyngor, nid yma. Gwnewch hynny cyn y dyddiad cau.","Amcangyfrif yw rhai dyddiadau cau. Gwiriwch y dyddiad gyda'r cyngor."],"Darllenwch y canllaw i roi sylwadau"]]});
 let lang=new URLSearchParams(location.search).get("lang")==="cy"?"cy":"en";
+const QS=new URLSearchParams(location.search);
 let still=false,show="all",type="all",sort="newest",council="all",area=null,text="",here=null,pcMarker=null;
 let groupIds=null,groupCid=null,groupLL=null,sel=null,selFrom=null,mapKey=null,first=true;
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -399,6 +412,9 @@ for(const f of DATA.features){const p=f.properties;
  p.close_estimated=p.close_estimated===true||p.close_estimated==="true";}
 const byId=new Map(DATA.features.map(f=>[f.properties.id,f]));
 const COUNCILS=[...new Set(DATA.features.map(f=>f.properties.auth))].sort();
+// Links from the council and town pages: ?council=Powys picks the council, ?app=<PlanIt name or id> opens one application.
+if(COUNCILS.includes(QS.get("council")))council=QS.get("council");
+const LINKED=(v=>v?DATA.features.find(f=>f.geometry&&(f.properties.name===v||String(f.properties.id)===v)):null)(QS.get("app"));
 const TYPEN={};for(const f of DATA.features)TYPEN[f.properties.type]=(TYPEN[f.properties.type]||0)+1;
 const TYPES=Object.keys(TYPEN).sort((a,b)=>(a==="Other")-(b==="Other")||TYPEN[b]-TYPEN[a]);
 
@@ -427,9 +443,10 @@ function setCount(n,word){const el=$("n");cancelAnimationFrame(countRaf);
  const from=shownN,t0=performance.now();shownN=n;
  const step=now=>{const k=Math.min(1,(now-t0)/450),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(n-from)*e)+" "+word;if(k<1)countRaf=requestAnimationFrame(step);};
  countRaf=requestAnimationFrame(step);}
-function render(){const t=T[lang];document.documentElement.lang=lang;document.title=t.title;
+function render(){const t=T[lang];document.documentElement.lang=lang;document.title=t.doctitle;
  $("title").textContent=t.title;$("banner").textContent=DATA.sample?t.sample:"";$("q").placeholder=t.q;$("qlabel").textContent=t.qlabel;$("qhint").textContent=t.qhint;
- $("lang").textContent=t.lang;$("lang").lang=lang==="en"?"cy":"en";$("howto").href="guide.html?lang="+lang;$("howto").textContent=t.howto;
+ $("abouttxt").textContent=t.about;$("bycouncil").textContent=t.bycouncil;$("a-all").textContent=t.allwales;{const c=lang==="cy"?"/cy/":"/";$("a-powys").href=c+"powys";$("a-cere").href=c+"ceredigion";$("a-all").href=c+"councils";}
+ $("lang").textContent=t.lang;$("lang").lang=lang==="en"?"cy":"en";$("howto").href="/guide?lang="+lang;$("howto").textContent=t.howto;
  $("helptxt").textContent=t.help;$("helpbtn").setAttribute("aria-label",t.helpFull);$("helpbtn").title=t.helpFull;
  const folded=$("main").classList.contains("folded");$("sidebtn").setAttribute("aria-label",folded?t.sideOpen:t.side);$("sidebtn").title=folded?t.sideOpen:t.side;
  const fshut=$("find").classList.contains("shut"),nf=(show!=="all")+(type!=="all")+(council!=="all")+(sort!=="newest");
@@ -581,7 +598,7 @@ function fillCard(p){const t=T[lang],dl=daysLeft(p);
  <dl class="anim"><dt>${t.council}</dt><dd>${esc(p.auth)}</dd><dt>${t.ref}</dt><dd>${esc(p.ref)}</dd><dt>${t.type}</dt><dd>${t.types[p.type]}</dd><dt>${t.recv}</dt><dd>${esc(day(p.start))}</dd>
  ${p.open?`<dt>${t.close}</dt><dd><span class="close">${esc(day(p.close))}</span>${dl!==null?` · ${esc(t.days(dl))}`:""}${p.close_estimated?`<br>${t.est}`:""}</dd>`:""}</dl>
  <div class="acts anim">${/^https?:\/\//i.test(p.url||"")?`<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">${t.view}</a>`:""}
- ${p.state==="Undecided"?`<a class="btn alt" href="comment.html?id=${encodeURIComponent(p.name)}&lang=${lang}">${t.write}</a>`:""}
+ ${p.state==="Undecided"?`<a class="btn alt" href="/comment?id=${encodeURIComponent(p.name)}&lang=${lang}">${t.write}</a>`:""}
  ${p.state==="Undecided"&&OBJECT_ON?`<a class="btn alt" href="${esc(objectUrl(p))}">${t.object}</a>`:""}</div>
  ${p.state==="Undecided"&&OBJECT_ON?`<p class="objnote anim">${t.objectNote}</p>`:""}</article>`;
  $("card").setAttribute("aria-labelledby","cardh");$("card").querySelector(".x").onclick=closeCard;}
@@ -719,7 +736,7 @@ let hi=0,helpFrom=null;
 function drawStep(){const t=T[lang],st=t.steps,[h,ps,link]=st[hi],last=hi===st.length-1;
  $("htitle").textContent=t.helpFull;$("hclose").setAttribute("aria-label",t.closeCard);$("hclose").title=t.closeCard;
  const key=hi===1?`<div class="h-key">${STATES.filter(s=>s!=="Other").map(s=>`<span><span class="dot" style="background:${COL[s]}"></span>${t[s]}</span>`).join("")}</div>`:"";
- $("hstep").innerHTML=`<div class="h-step"><div class="h-ill" aria-hidden="true">${HILL[hi]}</div><div><p class="h-n">${t.step(hi+1,st.length)}</p><h3>${esc(h)}</h3>${ps.map(p=>`<p>${esc(p)}</p>`).join("")}${key}${link?`<p><a href="guide.html?lang=${lang}">${esc(link)}</a></p>`:""}</div></div>`;
+ $("hstep").innerHTML=`<div class="h-step"><div class="h-ill" aria-hidden="true">${HILL[hi]}</div><div><p class="h-n">${t.step(hi+1,st.length)}</p><h3>${esc(h)}</h3>${ps.map(p=>`<p>${esc(p)}</p>`).join("")}${key}${link?`<p><a href="/guide?lang=${lang}">${esc(link)}</a></p>`:""}</div></div>`;
  $("hdots").innerHTML=st.map((_,i)=>`<i class="${i===hi?"on":""}"></i>`).join("");
  $("hback").textContent=t.back;$("hback").style.visibility=hi?"visible":"hidden";$("hnext").textContent=last?t.done:t.next;$("hagain").textContent=t.again;$("hagain").hidden=RM;}
 function goStep(d){const n=T[lang].steps.length;if(hi+d>=n){$("help").close();return;}if(hi+d<0)return;hi+=d;drawStep();
@@ -778,6 +795,8 @@ map.on("load",()=>{
  map.addSource("apps",{type:"geojson",data:{type:"FeatureCollection",features:onMap()},cluster:true,clusterMaxZoom:12,clusterRadius:60,
   clusterProperties:Object.fromEntries([...STATES.map(s=>[s,["+",["case",["==",["get","state"],s],1,0]]]),["open",["+",["case",["==",["get","open"],1],1,0]]]])});
  mapKey=show+"|"+council+"|"+text;
+ // A linked application: go close enough to see its own pin, then open its card once the pins are drawn.
+ if(LINKED){map.jumpTo({center:LINKED.geometry.coordinates,zoom:14});map.once("idle",()=>openApp(LINKED.properties.id));}
  // An invisible layer keeps the source's tiles loaded so the HTML markers can be read from it.
  map.addLayer({id:"apps-src",type:"circle",source:"apps",paint:{"circle-radius":1,"circle-opacity":0}});
  map.on("sourcedata",e=>{if(e.sourceId==="apps")queueSync();});
@@ -790,5 +809,6 @@ function entrance(){if(RM)return;const up=[{opacity:0,transform:"translateY(12px
  [".top",".find","#count",".tools"].forEach((s,i)=>document.querySelector(s).animate(up,{duration:620,delay:i*90,easing:EASE,fill:"backwards"}));
  [...$("list").children].slice(0,10).forEach((li,i)=>li.animate(up,{duration:520,delay:260+i*45,easing:EASE,fill:"backwards"}));
  $("stage").animate([{opacity:0},{opacity:1}],{duration:900,easing:"ease-out"});}
-if(!startSplash())entrance();
+// No splash when arriving from a link to one application.
+if(LINKED||!startSplash())entrance();
 </script></body></html>

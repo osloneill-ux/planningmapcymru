@@ -41,12 +41,17 @@ jobs:
       - name: Export GeoJSON for the map
         if: always() && hashFiles('planning.db') != ''
         run: cd site && python ../export_geojson.py --db ../planning.db --days 365
+      - name: Build council and town pages and the sitemap
+        if: always() && hashFiles('site/applications.geojson') != ''
+        run: python build_pages.py
       - name: Save data to the repository
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in planning.db site/data.js site/applications.geojson; do [ -e "$f" ] && git add "$f"; done
+          # Pages written by build_pages.py (-A also records pages it removed, e.g. a town that dropped below 5).
+          git add -A site/
           git diff --cached --quiet || git commit -m "PlanIt update $(date -u +%F)"
           # Pick up any code pushed while this job was running, then push.
           git pull --rebase --autostash origin main
