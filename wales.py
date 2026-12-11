@@ -77,6 +77,19 @@ for _a in AUTH.values():
 
 STATE = {"Undecided": "Undecided", "Permitted": "Permitted", "Conditions": "Permitted",
          "Rejected": "Rejected", "Withdrawn": "Withdrawn"}      # anything else -> "Other"
+# PlanIt reports some authorities' new applications as "Permitted" while they have no decision date
+# (checked December 2026: Eryri/Snowdonia, 111 of 112 such rows are undecided). For these
+# authorities a "Permitted" with no decided_date is shown as Undecided.
+STATE_UNRELIABLE = {"Snowdonia"}
+
+
+def state_of(app_state, decided_date, area_name):
+    """Map state shown on the map and the pages (shared by export_geojson.py and build_pages.py)."""
+    if area_name in STATE_UNRELIABLE and app_state in ("Permitted", "Conditions") and not decided_date:
+        return "Undecided"
+    return STATE.get(app_state, "Other")
+
+
 TYPES = {"Full", "Outline", "Conditions", "Heritage", "Amendment", "Trees", "Advertising", "Telecoms"}
 COMMENT_DAYS = 21      # indicative; used only when no consultation end date is published
 

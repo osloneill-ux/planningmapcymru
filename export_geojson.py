@@ -18,7 +18,7 @@ DESC_MAX = 300        # characters of description kept for the map card (the ful
 
 def props(r, today):
     """Map properties for one database row (shared with build_pages.py)."""
-    state = wales.STATE.get(r["app_state"], "Other")
+    state = wales.state_of(r["app_state"], r["decided_date"], r["area_name"])
     close, estimated = wales.closing(r["start_date"], r["consulted_date"])
     a = wales.AUTH.get(r["area_name"])
     desc = r["description"] or ""

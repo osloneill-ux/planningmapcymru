@@ -125,7 +125,25 @@ function townLink(council, meta, rec, lang) {
   return rec.sd ? pathFor(`${council}/applications/${rec.sd.slice(0, 4)}/${ts}`, lang) : null;
 }
 
-function appPage(tpl, lang, council, found) {
+// "Lodge a planning objection" is shown once the letter is on sale (same test as the map's card).
+let OBJ = { at: 0, on: false };
+async function objectionOn(env) {
+  if (Date.now() - OBJ.at < 300000) return OBJ.on;
+  OBJ.at = Date.now();
+  try {
+    const r = await fetch("https://app.planninghelp.cymru/api/products", { signal: AbortSignal.timeout(2500) });
+    const j = await r.json();
+    OBJ.on = (j.products || []).some((x) => x.id === "objection" && x.payReady);
+  } catch { /* keep the last answer */ }
+  return OBJ.on;
+}
+function objectUrl(rec, a) {
+  const q = new URLSearchParams({ ref: rec.r || "", council: a.planit || a.en || "", address: (rec.a || rec.t || "").slice(0, 300), desc: (rec.d || "").slice(0, 600) });
+  if (isUrl(rec.u)) q.set("url", rec.u);
+  return "https://objection.planninghelp.cymru/?" + q;
+}
+
+function appPage(tpl, lang, council, found, objectOn) {
   const { rec, meta } = found, t = tpl[lang].t, a = tpl.auth[council];
   const shard = found.shard.concat(found.more || []);
   const auth = lang === "cy" ? a.cy : a.en, today = todayIso(), open = isOpen(rec, today);
@@ -156,6 +174,7 @@ function appPage(tpl, lang, council, found) {
   const q = lang === "cy" ? "&lang=cy" : "";
   const acts = [];
   if (isUrl(rec.u)) acts.push(`<a class="btn" href="${esc(rec.u)}" rel="noopener" target="_blank">${esc(t.docs)}</a>`);
+  if (objectOn && rec.st === "Undecided") acts.push(`<a class="btn alt" href="${esc(objectUrl(rec, a))}">${esc(t.object)}</a>`);
   if (rec.la != null) acts.push(`<a class="btn alt" href="/?app=${encodeURIComponent(key)}${q}">${esc(t.onmap)}</a>`);
   // Other applications: the same town first, then the nearest, from the same month's file.
   const others = shard.filter((r) => r.s !== rec.s);
@@ -172,7 +191,7 @@ function appPage(tpl, lang, council, found) {
 <p class="tags">${tags}</p>
 <dl class="facts">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>
 <p class="acts">${acts.join(" ")}</p>
-${rec.la == null ? `<p class="callout">${esc(t.noloc)}</p>\n` : ""}${rec.src != null ? `<p class="muted source">${esc(t.source.replace("{date}", day(rec.src, lang, tpl)))}</p>\n` : ""}${meta.stale ? `<p class="callout">${esc((meta.reg_latest ? t.regh.replace("{collected}", day(meta.reg_collected, lang, tpl)).replace("{latest}", day(meta.reg_latest, lang, tpl)) : t.staleh).replace("{council}", lang === "cy" ? a.soft_cy : a.official_en).replace("{date}", day(meta.max_date, lang, tpl)))}</p>\n` : ""}<p class="muted">${esc(t.how)}</p>
+${objectOn && rec.st === "Undecided" ? `<p class="muted">${esc(t.objnote)}</p>\n` : ""}${rec.la == null ? `<p class="callout">${esc(t.noloc)}</p>\n` : ""}${rec.src != null ? `<p class="muted source">${esc(t.source.replace("{date}", day(rec.src, lang, tpl)))}</p>\n` : ""}${meta.stale ? `<p class="callout">${esc((meta.reg_latest ? t.regh.replace("{collected}", day(meta.reg_collected, lang, tpl)).replace("{latest}", day(meta.reg_latest, lang, tpl)) : t.staleh).replace("{council}", lang === "cy" ? a.soft_cy : a.official_en).replace("{date}", day(meta.max_date, lang, tpl)))}</p>\n` : ""}<p class="muted">${esc(t.how)}</p>
 </article>
 ${near.length ? `<h2>${esc(rec.t && near.every((r) => r.t === rec.t) ? t.intown.replace("{town}", town) : t.nearby)}</h2>\n<ul class="near">${list}</ul>\n` : ""}<p>${tl ? `<a href="${esc(tl)}">${esc(town)}</a> · ` : ""}<a href="${pathFor(council, lang)}">${esc(lang === "cy" ? "Pob cais cynllunio " + a.in_cy : "All planning applications in " + a.en)}</a></p>
 `;
@@ -295,5 +314,5 @@ async function draw(request, env, url) {
   if (sub) return notFound(tpl, lang, `${council}/applications/${what}`);
   const found = await findApp(env, council, what);
   if (!found) return notFound(tpl, lang, `${council}/applications/${what}`);
-  return appPage(tpl, lang, council, found);
+  return appPage(tpl, lang, council, found, await objectionOn(env));
 }
