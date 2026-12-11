@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="preload" href="fonts/figtree-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="constraints.css">
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <style>
 /* The map page runs dark: a night map with the yellow site notice as the one bright thing.
@@ -732,7 +733,7 @@ $("q").addEventListener("keydown",async e=>{const v=e.target.value.trim(),t=T[la
   if(PC.test(v)){const r=await fetch("https://api.postcodes.io/postcodes/"+encodeURIComponent(v));if(!r.ok)throw 0;
    const{longitude,latitude,postcode}=(await r.json()).result;text="";e.target.value="";here=[longitude,latitude];sort="nearest";
    if(pcMarker)pcMarker.remove();pcMarker=new maplibregl.Marker({color:"#ffd43b"}).setLngLat(here).addTo(map);
-   setArea(circle(here,1),postcode,false);map.flyTo({center:here,zoom:13,padding:isSheet()?{bottom:sheetPx()}:{},duration:RM?0:1600});if(isSheet())setSheet("half");}
+   setArea(circle(here,1),postcode,false);window.consFound?.(here,postcode);map.flyTo({center:here,zoom:13,padding:isSheet()?{bottom:sheetPx()}:{},duration:RM?0:1600});if(isSheet())setSheet("half");}
   else{
    // Words that already match applications (a reference, a street) stay a list filter; otherwise look for the place.
    if(/\d/.test(v)&&onMap().length){busy=false;return;}
@@ -905,4 +906,5 @@ function entrance(){if(RM)return;const up=[{opacity:0,transform:"translateY(12px
  $("stage").animate([{opacity:0},{opacity:1}],{duration:900,easing:"ease-out"});}
 // No splash when arriving from a link to one application.
 if(LINKED||QS.get("app")||!startSplash())entrance();
-</script></body></html>
+</script>
+<script src="constraints.js"></script></body></html>
