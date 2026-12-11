@@ -6,7 +6,7 @@
 // applies at that exact spot, and offers the planning report.
 // This file runs after the main script and uses its globals (map, lang, $, esc, RM, isSheet, sheetPx, placesOn).
 (()=>{
-const REPORT_URL="https://planninghelp.cymru/report"; // the £9 planning report (built separately)
+const REPORT_URL = "https://app.planninghelp.cymru/report/"; // the £9 planning report (built separately)
 const WFS="https://datamap.gov.wales/geoserver/ows";
 const WMS=l=>`${WFS}?service=WMS&request=GetMap&version=1.1.1&layers=${l}&styles=&format=image/png&transparent=true&srs=EPSG:3857&bbox={bbox-epsg-3857}&width=256&height=256`;
 const G={ // groups: colour, English, Welsh
