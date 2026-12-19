@@ -48,7 +48,10 @@ export async function stripe(env, method, path, params = {}, fetchImpl = fetch) 
     headers: { authorization: "Bearer " + env.STRIPE_SECRET_KEY, "stripe-version": API_VERSION, "content-type": "application/x-www-form-urlencoded" },
     body: get ? undefined : form,
   });
-  if (!r.ok) throw new Error(`Stripe ${method} ${path.split("/")[0]}: ${r.status}`);
+  if (!r.ok) {
+    const why = await r.json().then((j) => j.error.message, () => "");
+    throw new Error(`Stripe ${method} ${path.split("/")[0]}: ${r.status} ${why}`);
+  }
   return r.json();
 }
 

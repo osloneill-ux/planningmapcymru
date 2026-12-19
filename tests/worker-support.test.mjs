@@ -127,3 +127,8 @@ test("bad signatures are refused and failures are retried", async () => {
   env.USAGE.put = async () => { throw new Error("kv"); };
   assert.equal((await handleWebhook(webhook("checkout.session.completed", yearSession()), env, fakeStripe({ "GET checkout/sessions/cs_1": yearSession() }))).status, 500);
 });
+
+test("a refusal from Stripe says why, so a key missing a permission can be found", async () => {
+  const f = async () => Response.json({ error: { message: "The provided key does not have the required permissions" } }, { status: 403 });
+  await assert.rejects(stripe(fakeEnv({ STRIPE_SECRET_KEY: "rk_live_x" }), "GET", "customers", {}, f), /403.*required permissions/);
+});
