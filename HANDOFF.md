@@ -271,3 +271,16 @@ To add a new file of council records:
    stay, or be deleted once PlanIt has those applications.
 3. Check it locally: `python import_council_records.py && python build_pages.py`, or just commit it;
    the next nightly run adds it. Tests: `test/test_import_council_records.py`.
+
+## Supporters (19 December 2026, branch `feature/supporters`)
+- Oliver asked for a thank-you after 15 applications and a paywall after 30, on the link to the
+  council's site only. The map stays free. £6 a month or £50 for 12 months. README "Supporters" has the setup.
+- The council link carries `data-council-link` in three places: the map card, the application pages
+  (`worker/pages.js`) and the council and town pages (`build_pages.py`, so they change at the next nightly run).
+- The count is per browser and never resets. The wall is a nudge: the data is public.
+- If supporter status can't be checked, the link works. Never change that to block people.
+- Links on applications open for comment are included in the wall. To leave those free, change
+  `councilClick` in `site/support.js`.
+- KV `supporter:<id>`: Stripe customer, subscription and payment numbers, and paid-until dates.
+- New Welsh for a fluent speaker to check: the `cy` strings in `site/support.js`; `whySupport`, `supporter`,
+  `manage`, `delSupport` and `support_failed` in `site/account.js`; "Cefnogi'r map" in `site/privacy.html`.

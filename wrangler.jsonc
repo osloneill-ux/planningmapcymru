@@ -84,7 +84,8 @@
   // USER_DAILY_CAP: letters per signed-in person per day.
   // Secrets (set in the Cloudflare dashboard, never in this file): GOOGLE_CLIENT_ID,
   // GOOGLE_CLIENT_SECRET, SESSION_SECRET, and RESEND_API_KEY (for "Email me a code"; without it
-  // only Google sign-in is offered).
+  // only Google sign-in is offered). STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET switch on asking
+  // for support (README, "Supporters"); without both, nothing is asked for or limited.
   // EMAIL_FROM: who sign-in and update emails come from (planninghelp.cymru is verified in Resend).
   // ALERTS: "true" offers people email updates about their saved applications and lets the
   // scheduled run send them. Leave it "false" until you are ready, then also add the cron below.

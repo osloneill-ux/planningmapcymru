@@ -57,6 +57,34 @@ Setup (once):
 3. Email codes: add a fourth secret, `RESEND_API_KEY`, from resend.com (an API key with sending
    access for planninghelp.cymru). Without it the email option is hidden and only Google shows.
 
+## Supporters (Stripe)
+
+After 15 different applications a visitor sees a thank-you with two ways to support the map: £6 a
+month, or £50 once for 12 months. After 30, the link to the council's site asks for support, for
+applications beyond the first 30. Everything else stays free. `site/support.js` counts (in the
+visitor's browser only) and shows the notices; `worker/support.js` talks to Stripe.
+
+It is off until both secrets below exist. To switch it off again, delete either secret.
+
+1. Stripe dashboard > Settings > Billing > Customer portal: allow customers to cancel, at the end of
+   the billing period, then save. Turn off changing plans. "Manage support" needs this.
+2. Stripe dashboard > Settings > Billing > Subscriptions and emails: if all retries for a failed
+   payment fail, cancel the subscription. Turn on emails for successful payments and renewals.
+3. Stripe dashboard > Webhooks: add the endpoint `https://map.planninghelp.cymru/api/stripe/webhook`
+   with the events `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
+   `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`
+   and `charge.refunded`. Copy its signing secret.
+4. Cloudflare dashboard > Workers & Pages > planningmapcymru > Settings > Variables and Secrets: add
+   `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`, both of type "Secret".
+
+Refunds are made in Stripe. A full refund of the £50 ends that person's support. For a monthly
+supporter, cancel the subscription as well as refunding.
+
+Prices and limits: `PLANS` in `worker/support.js`; `OFFER_AT` and `WALL_AT` in `site/support.js`. The
+wording in `site/support.js` also mentions the prices and the 30.
+
+Tests: `node --test tests/*.test.mjs` and `python3 -m unittest discover tests`.
+
 ## Saved applications and email updates
 
 - `site/account.js` and `site/account.css` add the Account button, the sign-in dialog, a bookmark
