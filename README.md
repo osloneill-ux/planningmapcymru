@@ -64,18 +64,24 @@ month, or £50 once for 12 months. After 30, the link to the council's site asks
 applications beyond the first 30. Everything else stays free. `site/support.js` counts (in the
 visitor's browser only) and shows the notices; `worker/support.js` talks to Stripe.
 
-It is off until both secrets below exist. To switch it off again, delete either secret.
+It is off until both secrets below exist. To switch it off again, first cancel the monthly
+subscriptions in Stripe (deleting a secret does not stop Stripe taking payments), then delete either secret.
 
 1. Stripe dashboard > Settings > Billing > Customer portal: allow customers to cancel, at the end of
    the billing period, then save. Turn off changing plans. "Manage support" needs this.
-2. Stripe dashboard > Settings > Billing > Subscriptions and emails: if all retries for a failed
-   payment fail, cancel the subscription. Turn on emails for successful payments and renewals.
-3. Stripe dashboard > Webhooks: add the endpoint `https://map.planninghelp.cymru/api/stripe/webhook`
+2. Stripe dashboard > Billing > Revenue recovery > Retries: if all retries for a failed payment fail,
+   cancel the subscription.
+3. Stripe dashboard > Workbench > Webhooks > Create an event destination: your account, payload format
+   **Snapshot** (not Thin), API version `2026-12-16.endive`, webhook endpoint `https://map.planninghelp.cymru/api/stripe/webhook`
    with the events `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
    `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`
    and `charge.refunded`. Copy its signing secret.
 4. Cloudflare dashboard > Workers & Pages > planningmapcymru > Settings > Variables and Secrets: add
    `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`, both of type "Secret".
+
+To try it with Stripe's test cards first, run `npx wrangler deploy --env test`. That makes a separate
+copy, `planningmapcymru-test`, with its own store and secrets (`SESSION_SECRET`, `RESEND_API_KEY` and
+the two Stripe secrets from a Stripe sandbox). Never put test keys on the live Worker.
 
 Refunds are made in Stripe. A full refund of the £50 ends that person's support. For a monthly
 supporter, cancel the subscription as well as refunding.

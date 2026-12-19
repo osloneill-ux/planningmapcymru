@@ -676,7 +676,7 @@ function fillCard(p){const t=T[lang],dl=daysLeft(p);
  ${p.page?`<p class="pagelink anim"><a href="${esc((lang==="cy"?"/cy/":"/")+p.page)}">${t.pagelink}</a></p>`:""}</article>`;
  $("card").setAttribute("aria-labelledby","cardh");$("card").querySelector(".x").onclick=closeCard;}
 function openApp(id,{from,keyboard}={}){const f=byId.get(id);if(!f)return;const card=$("card"),was=!card.hidden;if(isSheet()&&sheetAt!=="peek")setSheet("peek");
- sel=id;selFrom=from||null;Support.viewed(f.properties.page||f.properties.name);fillCard(f.properties);card.hidden=false;
+ sel=id;selFrom=from||null;window.Support?.viewed(f.properties.page||f.properties.name);fillCard(f.properties);card.hidden=false;
  locator.setLngLat(f.geometry.coordinates).addTo(map);markSel();
  const pm=mk.get("p"+id);if(pm&&!RM)pm.getElement().querySelector(".av").animate([{scale:1},{scale:1.3},{scale:1}],{duration:480,easing:"cubic-bezier(.34,1.56,.64,1)"});ensureVisible(f.geometry.coordinates);placeLead();
  if(!RM){if(!was)card.animate([{opacity:0,transform:"translateY(22px) scale(.96)"},{opacity:1,transform:"none"}],{duration:460,easing:EASE});
@@ -688,7 +688,7 @@ function closeCard(){const card=$("card");if(card.hidden)return;const back=selFr
  sel=null;locator.remove();markSel();lead.setAttribute("d","");
  if(RM)done();else card.animate([{opacity:1,transform:"none"},{opacity:0,transform:"translateY(14px) scale(.98)"}],{duration:180,easing:"ease-in"}).onfinish=done;
  if(back&&back.isConnected)back.focus();
- Support.offer();}
+ window.Support?.offer();}
 // Pan (never zoom) only when the chosen application is hidden behind the card or off the map.
 function ensureVisible(ll){const c=map.getContainer(),W=c.clientWidth,H=c.clientHeight,mr=c.getBoundingClientRect(),cr=$("card").getBoundingClientRect(),p=map.project(ll);
  const phone=cr.width>W*.8,free=phone?{x0:0,y0:40,x1:W,y1:cr.top-mr.top}:{x0:0,y0:0,x1:cr.left-mr.left,y1:H},pad=phone?40:56;

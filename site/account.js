@@ -297,6 +297,7 @@ async function signedIn(account, to) {
  await mergeLocal();
  if (to) { location.href = to; return; }
  const r = await api("/api/account"); supporter = r.ok && r.j.supporter === true;
+ window.Support?.refresh();
  paint();
  toast(s().toastSignedIn(me.email));
 }
@@ -336,7 +337,7 @@ function wire() {
  });
  on("asignout", "click", async () => {
   await api("/api/account/signout", {});
-  me = null; supporter = false; saved = store.get(); $("acctdlg").close(); paint(); toast(a.toastSignedOut);
+  me = null; supporter = false; saved = store.get(); window.Support?.refresh(); $("acctdlg").close(); paint(); toast(a.toastSignedOut);
  });
  on("adelete", "click", () => go("confirm"));
  on("adelno", "click", () => go("account"));
@@ -345,7 +346,7 @@ function wire() {
   const r = await api("/api/account/delete", {});
   busy = false;
   if (!r.ok) { err = a.err[r.j.error] || a.err.failed; drawDialog(); return; }
-  me = null; supporter = false; saved = []; store.set([]); $("acctdlg").close(); paint(); toast(a.deleted);
+  me = null; supporter = false; saved = []; store.set([]); window.Support?.refresh(); $("acctdlg").close(); paint(); toast(a.deleted);
  });
 }
 

@@ -61,8 +61,12 @@ const paidUntil = (rec) => Math.max(rec.year_until || 0, rec.sub_until || 0);
 export const isActive = (rec, now = nowS()) => !!rec && paidUntil(rec) > now;
 
 async function update(env, id, changes) {
-  const rec = { customer: null, year_until: 0, year_pi: null, sub_id: null, sub_until: 0, ...(await getSupporter(env, id)), ...changes };
-  await env.USAGE.put(key(id), JSON.stringify(rec), { expiration: Math.max(paidUntil(rec), nowS()) + KEEP });
+  const old = await getSupporter(env, id);
+  const rec = { customer: null, year_until: 0, year_pi: null, sub_id: null, sub_until: 0, ...old, ...changes };
+  // Several messages arrive at once for one payment, and KV allows one write a second per key.
+  if (JSON.stringify(rec) === JSON.stringify(old)) return rec;
+  try { await env.USAGE.put(key(id), JSON.stringify(rec), { expiration: Math.max(paidUntil(rec), nowS()) + KEEP }); }
+  catch (e) { throw Object.assign(e, { record: rec }); } // the return page can still trust what Stripe said
   return rec;
 }
 
@@ -144,14 +148,26 @@ export async function supportStatus(request, env, id) {
   catch { return { payments: true }; } // unknown: the page then asks for nothing
 }
 
-// Before an account is deleted: stop its monthly payment, then delete the supporter record.
-export async function endSupport(env, id, fetchImpl = fetch) {
-  const rec = await getSupporter(env, id);
-  if (!rec) return;
-  if (rec.sub_id) {
-    const sub = await stripe(env, "GET", "subscriptions/" + rec.sub_id, {}, fetchImpl);
-    if (sub.status !== "canceled" && sub.status !== "incomplete_expired") await stripe(env, "DELETE", "subscriptions/" + rec.sub_id, {}, fetchImpl);
+// This account's subscriptions that haven't ended, straight from Stripe: our own record can be
+// missing or out of date for a while. Checkout always uses the account's email address.
+async function liveSubscriptions(env, email, id, rec, fetchImpl) {
+  const { data } = await stripe(env, "GET", "customers", { email, limit: 100 }, fetchImpl);
+  const customers = new Set(data.map((c) => c.id));
+  if (rec && rec.customer) customers.add(rec.customer);
+  const found = [];
+  for (const customer of customers) {
+    const subs = await stripe(env, "GET", "subscriptions", { customer, limit: 100 }, fetchImpl);
+    found.push(...subs.data.filter((s) => ours(s) && s.metadata.account === id));
   }
+  return found;
+}
+
+// Before an account is deleted: stop every monthly payment, then delete the supporter record.
+// Throws if that can't be confirmed, and then nothing must be deleted.
+export async function endSupport(env, email, id, fetchImpl = fetch) {
+  const rec = await getSupporter(env, id);
+  if (!paymentsOn(env) && !(rec && rec.sub_id)) { if (rec) await env.USAGE.delete(key(id)); return; }
+  for (const s of await liveSubscriptions(env, email, id, rec, fetchImpl)) await stripe(env, "DELETE", "subscriptions/" + s.id, {}, fetchImpl);
   await env.USAGE.delete(key(id));
 }
 
@@ -205,17 +221,17 @@ export async function handleSupport(request, env, url = new URL(request.url), fe
   const id = await accountId(user.email);
 
   if (action === "return") {
+    const thanks = async () => back("thanks", [setCookie(COOKIE, await sign({ supporter: id, exp: nowS() + 600 }, env.SESSION_SECRET), 600)]);
     try {
       const session = q.get("session_id") || "";
       if (!/^cs_[A-Za-z0-9_]+$/.test(session)) return back("pending");
       const s = await stripe(env, "GET", "checkout/sessions/" + session, {}, fetchImpl);
       if (!ours(s) || s.metadata.account !== id) return back("pending");
       if (!isActive(await applySession(env, s, fetchImpl))) return back("pending");
-      const token = await sign({ supporter: id, exp: nowS() + 600 }, env.SESSION_SECRET);
-      return back("thanks", [setCookie(COOKIE, token, 600)]);
+      return await thanks();
     } catch (e) {
-      console.error("Return from Stripe failed:", e.message);
-      return back("pending"); // Stripe's own message will still record the payment
+      console.error("Return from Stripe failed:", e.message); // Stripe's own message will still record the payment
+      return isActive(e.record) ? thanks() : back("pending");
     }
   }
 
@@ -227,6 +243,8 @@ export async function handleSupport(request, env, url = new URL(request.url), fe
     }
     if ((await supportStatus(request, env, id)).supporter) return back("already");
     if (env.LIMITER && !(await env.LIMITER.limit({ key: "support:" + id })).success) return back("failed");
+    // Never start a second monthly payment because a message from Stripe went missing.
+    for (const s of await liveSubscriptions(env, user.email, id, rec, fetchImpl)) if (isActive(await applySubscription(env, s))) return back("already");
     return redirect((await stripe(env, "POST", "checkout/sessions", checkout(plan, user, id, rec && rec.customer, url.origin, next), fetchImpl)).url);
   } catch (e) {
     console.error("Support page failed:", e.message);

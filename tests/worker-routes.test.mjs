@@ -15,7 +15,10 @@ async function go(path, { env = fakeEnv(), f = fakeStripe({}), cookie = "", meth
   return { r, to: r && r.headers.get("location") && new URL(r.headers.get("location"), O) };
 }
 const account = async (env, cookie) => (await handleAccount(new Request(O + "/api/account", { headers: { cookie } }), env)).json();
-const CHECKOUT = { "POST checkout/sessions": { url: "https://checkout.stripe.com/pay" } };
+const subs = (...data) => ({ "GET customers": { data: data.length ? [{ id: "cus_1" }] : [] }, "GET subscriptions": { data } });
+const CHECKOUT = { ...subs(), "POST checkout/sessions": { url: "https://checkout.stripe.com/pay" } };
+const form = (f) => Object.fromEntries(f.calls.find((c) => c.key === "POST checkout/sessions").form);
+const keys = (f) => f.calls.map((c) => c.key);
 
 test("other addresses are left alone", async () => assert.equal((await go("/api/draft")).r, null));
 
@@ -28,27 +31,27 @@ test("paying while signed out goes to sign-in and remembers the choice", async (
 test("£6 a month renews", async () => {
   const f = fakeStripe(CHECKOUT), { to } = await go("/api/support/start?plan=month&next=/%3Fapp%3Dx", { f, cookie: await login() });
   assert.equal(to.href, "https://checkout.stripe.com/pay");
-  const form = Object.fromEntries(f.calls[0].form);
-  assert.equal(form.mode, "subscription");
-  assert.equal(form["line_items[0][price_data][unit_amount]"], "600");
-  assert.equal(form["line_items[0][price_data][currency]"], "gbp");
-  assert.equal(form["line_items[0][price_data][recurring][interval]"], "month");
-  assert.equal(form["metadata[account]"], ID);
-  assert.equal(form["subscription_data[metadata][account]"], ID);
-  assert.equal(form.customer_creation, undefined);
-  assert.equal(form.success_url, O + "/api/support/return?session_id={CHECKOUT_SESSION_ID}&next=%2F%3Fapp%3Dx");
-  assert.equal(form.cancel_url, O + "/?app=x");
+  const sent = form(f);
+  assert.equal(sent.mode, "subscription");
+  assert.equal(sent["line_items[0][price_data][unit_amount]"], "600");
+  assert.equal(sent["line_items[0][price_data][currency]"], "gbp");
+  assert.equal(sent["line_items[0][price_data][recurring][interval]"], "month");
+  assert.equal(sent["metadata[account]"], ID);
+  assert.equal(sent["subscription_data[metadata][account]"], ID);
+  assert.equal(sent.customer_creation, undefined);
+  assert.equal(sent.success_url, O + "/api/support/return?session_id={CHECKOUT_SESSION_ID}&next=%2F%3Fapp%3Dx");
+  assert.equal(sent.cancel_url, O + "/?app=x");
 });
 
 test("£50 for the year is one payment", async () => {
   const f = fakeStripe(CHECKOUT);
   await go("/api/support/start?plan=year&next=/", { f, cookie: await login() });
-  const form = Object.fromEntries(f.calls[0].form);
-  assert.equal(form.mode, "payment");
-  assert.equal(form["line_items[0][price_data][unit_amount]"], "5000");
-  assert.equal(form["line_items[0][price_data][recurring][interval]"], undefined);
-  assert.equal(form["payment_intent_data[metadata][account]"], ID);
-  assert.equal(form.customer_creation, "always");
+  const sent = form(f);
+  assert.equal(sent.mode, "payment");
+  assert.equal(sent["line_items[0][price_data][unit_amount]"], "5000");
+  assert.equal(sent["line_items[0][price_data][recurring][interval]"], undefined);
+  assert.equal(sent["payment_intent_data[metadata][account]"], ID);
+  assert.equal(sent.customer_creation, "always");
 });
 
 test("any other plan is refused", async () => assert.equal((await go("/api/support/start?plan=free", { cookie: await login() })).r.status, 400));
@@ -108,15 +111,15 @@ const del = async (env, f) => handleAccount(new Request(O + "/api/account/delete
 test("deleting an account stops its monthly payment first", async () => {
   const env = fakeEnv(), mine = subscription({ metadata: MINE });
   await env.USAGE.put("user:" + ID, "{}"); await applySubscription(env, mine);
-  const f = fakeStripe({ "GET subscriptions/sub_1": mine, "DELETE subscriptions/sub_1": {} });
+  const f = fakeStripe({ ...subs(mine), "DELETE subscriptions/sub_1": {} });
   assert.equal((await del(env, f)).status, 200);
-  assert.deepEqual(f.calls.map((c) => c.key), ["GET subscriptions/sub_1", "DELETE subscriptions/sub_1"]);
+  assert.ok(keys(f).includes("DELETE subscriptions/sub_1"));
   assert.equal(env.USAGE.m.size, 0);
 });
 
 test("an account with an already cancelled subscription can be deleted", async () => {
   const env = fakeEnv(); await applySubscription(env, subscription({ metadata: MINE }));
-  const f = fakeStripe({ "GET subscriptions/sub_1": subscription({ status: "canceled" }) });
+  const f = fakeStripe({ "GET customers": { data: [] }, "GET subscriptions": { data: [] } });
   assert.equal((await del(env, f)).status, 200);
 });
 
@@ -131,7 +134,7 @@ test("if the payment can't be stopped, nothing is deleted", async () => {
 test("a one-year supporter's account and record can be deleted", async () => {
   const env = fakeEnv(), s = yearSession({ metadata: MINE });
   await applySession(env, s, fakeStripe({ "GET checkout/sessions/cs_1": s }));
-  assert.equal((await del(env, fakeStripe({}))).status, 200);
+  assert.equal((await del(env, fakeStripe(subs()))).status, 200);
   assert.equal(env.USAGE.m.size, 0);
 });
 
@@ -164,4 +167,47 @@ test("coming back works even while the store still shows no record", async () =>
 test("checking for support after signing in comes back with the question", async () => {
   assert.equal((await go("/api/support/check?next=/guide", { cookie: await login() })).to.href, O + "/guide?support=check");
   assert.equal((await go("/api/support/check?next=/guide")).to.href, O + "/guide?support=check");
+});
+
+test("deleting straight after paying stops every monthly payment, even with no record yet", async () => {
+  const env = fakeEnv();
+  const f = fakeStripe({ ...subs(subscription({ metadata: MINE }), subscription({ id: "sub_2", metadata: MINE }), subscription({ id: "sub_other", metadata: {} })),
+    "DELETE subscriptions/sub_1": {}, "DELETE subscriptions/sub_2": {} });
+  assert.equal((await del(env, f)).status, 200);
+  assert.deepEqual(keys(f).filter((k) => k.startsWith("DELETE")), ["DELETE subscriptions/sub_1", "DELETE subscriptions/sub_2"]);
+  assert.equal(f.calls[0].form.get("email"), EMAIL);
+});
+
+test("without Stripe settings an ordinary account can be deleted, but not one with a monthly payment", async () => {
+  const env = fakeEnv({ STRIPE_SECRET_KEY: undefined });
+  assert.equal((await del(env, fakeStripe({}))).status, 200);
+  await applySubscription(env, subscription({ metadata: MINE }));
+  assert.equal((await del(env, fakeStripe({}))).status, 502);
+});
+
+test("someone still paying monthly is not charged again after a missed message", async () => {
+  for (const known of [true, false]) {
+    const env = fakeEnv();
+    if (known) await applySubscription(env, subscription({ metadata: MINE, items: { data: [{ current_period_end: NOW - 999999 }] } }));
+    const f = fakeStripe({ ...CHECKOUT, ...subs(subscription({ metadata: MINE })) });
+    const { to } = await go("/api/support/start?plan=month&next=/", { env, f, cookie: await login() });
+    assert.equal(to.searchParams.get("support"), "already");
+    assert.equal(keys(f).includes("POST checkout/sessions"), false);
+    assert.equal((await account(env, await login())).supporter, true);
+  }
+});
+
+test("a confirmed payment is thanked even if it can't be stored yet", async () => {
+  const env = fakeEnv(), s = yearSession({ metadata: MINE }), f = fakeStripe({ "GET checkout/sessions/cs_1": s });
+  env.USAGE.put = async () => { throw new Error("KV PUT failed: 429"); };
+  const { r, to } = await go("/api/support/return?session_id=cs_1&next=/", { env, f, cookie: await login() });
+  assert.equal(to.searchParams.get("support"), "thanks");
+  assert.equal((await account(env, (await login()) + "; " + r.headers.get("set-cookie").split(";")[0])).supporter, true);
+});
+
+test("nothing is written when nothing has changed", async () => {
+  const env = fakeEnv(); let n = 0; const put = env.USAGE.put;
+  env.USAGE.put = async (...a) => { n++; return put(...a); };
+  for (let i = 0; i < 3; i++) await applySubscription(env, subscription({ metadata: MINE }));
+  assert.equal(n, 1);
 });

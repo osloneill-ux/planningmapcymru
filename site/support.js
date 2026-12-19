@@ -161,7 +161,10 @@ async function start() {
   else if (article && asks() && count.offerDue()) inlineOffer(article);
 }
 
-globalThis.Support = { counter, viewed, offer, show };
+// After someone signs in or out on the map.
+function refresh() { if (status) load(); }
+
+globalThis.Support = { counter, viewed, offer, show, refresh };
 if (typeof document !== "undefined") {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 }

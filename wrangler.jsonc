@@ -106,5 +106,27 @@
     { "pattern": "map.planninghelp.cymru", "custom_domain": true }
   ],
   // Old free address kept working so earlier links don't break.
-  "workers_dev": true
+  "workers_dev": true,
+
+  // A separate copy for trying payments with Stripe's test cards: npx wrangler deploy --env test
+  // It has its own address (planningmapcymru-test.<subdomain>.workers.dev), its own store, which
+  // Cloudflare creates on the first deploy, and its own secrets. It never touches the live site.
+  "env": {
+    "test": {
+      "name": "planningmapcymru-test",
+      "routes": [],
+      "workers_dev": true,
+      "ai": { "binding": "AI" },
+      "kv_namespaces": [{ "binding": "USAGE" }],
+      "ratelimits": [
+        { "name": "LIMITER", "namespace_id": "4102", "simple": { "limit": 3, "period": 60 } }
+      ],
+      "vars": {
+        "DAILY_CAP": "5",
+        "USER_DAILY_CAP": "5",
+        "EMAIL_FROM": "Planning Map Cymru <hello@planninghelp.cymru>",
+        "ALERTS": "false"
+      }
+    }
+  }
 }

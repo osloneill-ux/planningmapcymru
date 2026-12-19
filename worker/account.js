@@ -260,7 +260,7 @@ export async function handleAccount(request, env, url = new URL(request.url), fe
 
   if (path === "/api/account/delete") {
     // Stop any monthly support first: if that fails, keep the account so the person can try again.
-    try { await endSupport(env, id, fetchImpl); } catch (e) { console.error("Could not end support:", e.message); return json({ error: "support_failed" }, 502); }
+    try { await endSupport(env, normEmail(user.email), id, fetchImpl); } catch (e) { console.error("Could not end support:", e.message); return json({ error: "support_failed" }, 502); }
     const old = user.sub && user.sub !== id ? user.sub : null;
     const day = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
     const keys = ["user:" + id, "code:" + id, "rl:code:" + id, "u:" + id + ":" + day(0), "u:" + id + ":" + day(1)];
