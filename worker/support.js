@@ -8,6 +8,15 @@
 //
 // Needs two Cloudflare secrets: STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET. Until both are set,
 // nobody is asked for support and nothing is limited.
+//
+// Routes:
+//   GET  /api/support/start?plan=month|year&next=   to Stripe's payment page (or to sign-in first)
+//   GET  /api/support/return?session_id=&next=      back from Stripe: records the payment
+//   GET  /api/support/manage?next=                  Stripe's page for cancelling or changing a card
+//   POST /api/stripe/webhook                        messages from Stripe
+// People come back to "next" with ?support=thanks, already, pending, check or failed (site/support.js).
+
+import { currentUser, accountId, cookie, setCookie, redirect, sign, verify } from "./auth.js";
 
 const API = "https://api.stripe.com/v1/";
 const API_VERSION = "2026-12-16.endive";
@@ -53,32 +62,33 @@ export const isActive = (rec, now = nowS()) => !!rec && paidUntil(rec) > now;
 async function update(env, id, changes) {
   const rec = { customer: null, year_until: 0, year_pi: null, sub_id: null, sub_until: 0, ...(await getSupporter(env, id)), ...changes };
   await env.USAGE.put(key(id), JSON.stringify(rec), { expiration: Math.max(paidUntil(rec), nowS()) + KEEP });
+  return rec;
 }
 
 const yearAfter = (t) => { const d = new Date(t * 1000); d.setUTCFullYear(d.getUTCFullYear() + 1); return Math.floor(d.getTime() / 1000); };
 
 // Both of these record what Stripe says now, so repeated or late messages do no harm.
+// They return the person's record as it now stands (the store itself can lag behind a write).
 export async function applySession(env, session, fetchImpl = fetch) {
   const s = await stripe(env, "GET", "checkout/sessions/" + session.id, { expand: ["subscription", "payment_intent.latest_charge"] }, fetchImpl);
-  if (!ours(s) || s.status !== "complete" || s.payment_status === "unpaid") return;
-  if (s.mode === "subscription") { if (s.subscription) await applySubscription(env, s.subscription); return; }
+  if (!ours(s) || s.status !== "complete" || s.payment_status === "unpaid") return null;
+  if (s.mode === "subscription") return s.subscription ? applySubscription(env, s.subscription) : null;
   const pi = s.payment_intent;
-  if (pi && pi.latest_charge && pi.latest_charge.refunded) return;
+  if (pi && pi.latest_charge && pi.latest_charge.refunded) return null;
   const id = s.metadata.account, until = yearAfter(s.created), rec = await getSupporter(env, id);
-  if (rec && rec.year_until >= until) return;
-  await update(env, id, { customer: s.customer, year_until: until, year_pi: pi ? pi.id : null });
+  if (rec && rec.year_until >= until) return rec;
+  return update(env, id, { customer: s.customer, year_until: until, year_pi: pi ? pi.id : null });
 }
 
 export async function applySubscription(env, sub) {
-  if (!ours(sub)) return;
+  if (!ours(sub)) return null;
   const id = sub.metadata.account;
   if (["active", "trialing", "past_due"].includes(sub.status)) {
-    await update(env, id, { customer: sub.customer, sub_id: sub.id, sub_until: sub.items.data[0].current_period_end + GRACE });
-    return;
+    return update(env, id, { customer: sub.customer, sub_id: sub.id, sub_until: sub.items.data[0].current_period_end + GRACE });
   }
   // Ended. Only matters if it is the subscription on record (the account may have been deleted).
   const rec = await getSupporter(env, id);
-  if (rec && rec.sub_id === sub.id) await update(env, id, { sub_until: sub.ended_at || 0 });
+  return rec && rec.sub_id === sub.id ? update(env, id, { sub_until: sub.ended_at || 0 }) : rec;
 }
 
 async function applyRefund(env, charge, fetchImpl) {
@@ -117,5 +127,107 @@ export async function handleWebhook(request, env, fetchImpl = fetch) {
   } catch (e) {
     console.error("Stripe webhook failed:", e.message); // Stripe sends it again later
     return new Response("Try again", { status: 500 });
+  }
+}
+
+// ---- Supporter status, for /api/account ----
+// Cloudflare's store can take a minute to show a new record, so coming back from paying also sets
+// a signed cookie that lasts 10 minutes.
+const COOKIE = "__Host-pmc_supporter";
+export async function supportStatus(request, env, id) {
+  if (!paymentsOn(env)) return { payments: false };
+  if (!id) return { payments: true };
+  const c = await verify(cookie(request, COOKIE), env.SESSION_SECRET);
+  if (c && c.supporter === id) return { payments: true, supporter: true };
+  try { return { payments: true, supporter: isActive(await getSupporter(env, id)) }; }
+  catch { return { payments: true }; } // unknown: the page then asks for nothing
+}
+
+// Before an account is deleted: stop its monthly payment, then delete the supporter record.
+export async function endSupport(env, id, fetchImpl = fetch) {
+  const rec = await getSupporter(env, id);
+  if (!rec) return;
+  if (rec.sub_id) {
+    const sub = await stripe(env, "GET", "subscriptions/" + rec.sub_id, {}, fetchImpl);
+    if (sub.status !== "canceled" && sub.status !== "incomplete_expired") await stripe(env, "DELETE", "subscriptions/" + rec.sub_id, {}, fetchImpl);
+  }
+  await env.USAGE.delete(key(id));
+}
+
+// ---- Paying ----
+const PLANS = {
+  month: { mode: "subscription", name: "Planning Map Cymru supporter (monthly)", price: { unit_amount: 600, recurring: { interval: "month" } } },
+  year: { mode: "payment", name: "Planning Map Cymru supporter (12 months)", price: { unit_amount: 5000 } },
+};
+
+// Only an address on this site, never another website.
+function localUrl(next, origin) {
+  try { const u = new URL(next || "/", origin); if (u.origin === origin) return u; } catch { /* not an address */ }
+  return new URL("/", origin);
+}
+
+function checkout(plan, user, id, customer, origin, next) {
+  const p = PLANS[plan], metadata = { product: PRODUCT, account: id };
+  return {
+    mode: p.mode,
+    line_items: [{ quantity: 1, price_data: { currency: "gbp", product_data: { name: p.name }, ...p.price } }],
+    metadata,
+    ...(p.mode === "subscription" ? { subscription_data: { metadata } } : { payment_intent_data: { metadata } }),
+    ...(customer ? { customer } : { customer_email: user.email, ...(p.mode === "payment" ? { customer_creation: "always" } : {}) }),
+    locale: "en-GB", // Stripe has no Welsh
+    success_url: `${origin}/api/support/return?session_id={CHECKOUT_SESSION_ID}&next=${encodeURIComponent(next.pathname + next.search)}`,
+    cancel_url: next.href,
+  };
+}
+
+// Returns a Response for the routes it owns, or null for everything else.
+export async function handleSupport(request, env, url = new URL(request.url), fetchImpl = fetch) {
+  const hook = url.pathname === "/api/stripe/webhook";
+  if (!hook && !url.pathname.startsWith("/api/support/")) return null;
+  if (!paymentsOn(env)) return new Response("Payments are not set up yet.", { status: 503 });
+  if (request.method !== (hook ? "POST" : "GET")) return new Response("Method not allowed", { status: 405 });
+  if (hook) return handleWebhook(request, env, fetchImpl);
+
+  const q = url.searchParams, next = localUrl(q.get("next"), url.origin), action = url.pathname.slice("/api/support/".length);
+  if (!["start", "return", "manage"].includes(action)) return new Response("Not found", { status: 404 });
+  const back = (support, cookies) => { const u = new URL(next); u.searchParams.set("support", support); return redirect(u.href, cookies); };
+  const plan = q.get("plan");
+  if (action === "start" && !Object.hasOwn(PLANS, plan || "")) return new Response("Unknown plan", { status: 400 });
+
+  const user = await currentUser(request, env);
+  if (!user) {
+    if (action !== "start") return back(action === "return" ? "pending" : "check");
+    const cy = next.pathname.startsWith("/cy/") || next.searchParams.get("lang") === "cy";
+    return redirect(url.origin + "/?" + new URLSearchParams({ support: "signin", plan, next: next.pathname + next.search, lang: cy ? "cy" : "en" }));
+  }
+  const id = await accountId(user.email);
+
+  if (action === "return") {
+    try {
+      const session = q.get("session_id") || "";
+      if (!/^cs_[A-Za-z0-9_]+$/.test(session)) return back("pending");
+      const s = await stripe(env, "GET", "checkout/sessions/" + session, {}, fetchImpl);
+      if (!ours(s) || s.metadata.account !== id) return back("pending");
+      if (!isActive(await applySession(env, s, fetchImpl))) return back("pending");
+      const token = await sign({ supporter: id, exp: nowS() + 600 }, env.SESSION_SECRET);
+      return back("thanks", [setCookie(COOKIE, token, 600)]);
+    } catch (e) {
+      console.error("Return from Stripe failed:", e.message);
+      return back("pending"); // Stripe's own message will still record the payment
+    }
+  }
+
+  try {
+    const rec = await getSupporter(env, id);
+    if (action === "manage") {
+      if (!rec || !rec.customer) return back("check");
+      return redirect((await stripe(env, "POST", "billing_portal/sessions", { customer: rec.customer, return_url: next.href }, fetchImpl)).url);
+    }
+    if ((await supportStatus(request, env, id)).supporter) return back("already");
+    if (env.LIMITER && !(await env.LIMITER.limit({ key: "support:" + id })).success) return back("failed");
+    return redirect((await stripe(env, "POST", "checkout/sessions", checkout(plan, user, id, rec && rec.customer, url.origin, next), fetchImpl)).url);
+  } catch (e) {
+    console.error("Support page failed:", e.message);
+    return back("failed");
   }
 }

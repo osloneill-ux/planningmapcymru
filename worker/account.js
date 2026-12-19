@@ -12,7 +12,7 @@
 //   POST /api/account/alerts          { on }  email updates on or off (only offered when ALERTS is "true")
 //   POST /api/account/lang            { lang } language for emails
 //   POST /api/account/signout
-//   POST /api/account/delete          deletes the person's record and saved list, and signs out
+//   POST /api/account/delete          stops any monthly support, deletes the person's records and saved list, and signs out
 //   GET/POST /api/alerts/off?u=&t=    unsubscribe link in every update email (HTML page)
 //
 // Kept in KV (USAGE), key "user:<id>" (see auth.js): email, first and last use, sign-in methods,
@@ -25,6 +25,7 @@
 // email-updates option and the scheduled run. Codes are never logged.
 
 import { currentUser, sign, touchUser, readUser, putUser, accountId, normEmail, setCookie, SESSION_COOKIE, SESSION_DAYS, configured as googleReady } from "./auth.js";
+import { supportStatus, endSupport } from "./support.js";
 
 const CODE_TTL = 600;          // a code works for 10 minutes
 const CODE_TRIES = 5;          // wrong guesses allowed per code
@@ -184,7 +185,7 @@ async function unsubscribe(request, env, url) {
 }
 
 // Returns a Response for the routes it owns, or null for everything else.
-export async function handleAccount(request, env, url = new URL(request.url)) {
+export async function handleAccount(request, env, url = new URL(request.url), fetchImpl = fetch) {
   const path = url.pathname, method = request.method;
   const mine = path === "/api/account" || path.startsWith("/api/account/") || path === "/api/saved" || path.startsWith("/api/saved/") || path.startsWith("/auth/email/") || path === "/api/alerts/off";
   if (!mine) return null;
@@ -194,8 +195,8 @@ export async function handleAccount(request, env, url = new URL(request.url)) {
   }
 
   if (path === "/api/account" && method === "GET") {
-    const base = { google: googleReady(env), email: emailReady(env), alerts: alertsOn(env) };
-    const { user, rec } = await signedInRecord(request, env);
+    const { user, id, rec } = await signedInRecord(request, env);
+    const base = { google: googleReady(env), email: emailReady(env), alerts: alertsOn(env), ...(await supportStatus(request, env, id)) };
     // Always 200, so a signed-out visit does not show as an error.
     return json(user ? { ...base, signedIn: true, account: accountView(rec, user, env) } : { ...base, signedIn: false });
   }
@@ -258,6 +259,8 @@ export async function handleAccount(request, env, url = new URL(request.url)) {
   if (path === "/api/account/signout") return json({ signedOut: true }, 200, [setCookie(SESSION_COOKIE, "", 0)]);
 
   if (path === "/api/account/delete") {
+    // Stop any monthly support first: if that fails, keep the account so the person can try again.
+    try { await endSupport(env, id, fetchImpl); } catch (e) { console.error("Could not end support:", e.message); return json({ error: "support_failed" }, 502); }
     const old = user.sub && user.sub !== id ? user.sub : null;
     const day = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
     const keys = ["user:" + id, "code:" + id, "rl:code:" + id, "u:" + id + ":" + day(0), "u:" + id + ":" + day(1)];
