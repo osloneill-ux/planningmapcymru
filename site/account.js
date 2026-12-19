@@ -19,6 +19,8 @@ const S = {
   save: "Save", saved: "Saved", saveAria: (d) => "Save: " + d, unsaveAria: (d) => "Remove from saved: " + d,
   savedBtn: "Saved", savedBtnAria: (n) => "Saved applications (" + n + ")", savedN: (n) => n === 1 ? "1 saved application" : n + " saved applications", backAll: "All applications",
   dlgTitle: "Sign in", whyGeneral: "Sign in to save the applications you're following and see them on any device.",
+  whySupport: "Sign in so we can recognise you as a supporter on any device.",
+  supporter: "Supporter", manage: "Manage support", delSupport: "Your support ends too, and any monthly payment is stopped.",
   whySave: "Saved on this device for now. Sign in to keep your list on any device.",
   google: "Continue with Google", or: "or", emailLabel: "Email address", sendCode: "Email me a code",
   codeTitle: "Check your email", codeSent: "We've sent a 6-digit code to", codeLife: "It works for 10 minutes. Check your spam folder if it hasn't arrived.",
@@ -32,7 +34,7 @@ const S = {
    wrong_code: "That code isn't right. Check it and try again.", expired: "That code has run out. Ask for a new one.",
    too_many_tries: "Too many tries. Ask for a new code.", failed: "Something went wrong. Please try again.",
    google_failed: "Google sign-in didn't work. Please try again.", full: "Your saved list is full (200). Remove some to save more.",
-   offline: "We couldn't reach the site. Check your connection and try again.", signin: "Please sign in again.",
+   offline: "We couldn't reach the site. Check your connection and try again.", signin: "Please sign in again.", support_failed: "We couldn't stop your monthly payment, so nothing has been deleted. Please try again.",
   },
   acctTitle: "Your account", signedAs: "Signed in as", via: { google: "Google", email: "an email code" }, viaTxt: "Signed in with",
   showSaved: "Show saved applications", alertsLabel: "Email me updates",
@@ -51,6 +53,8 @@ const S = {
   save: "Cadw", saved: "Wedi'i gadw", saveAria: (d) => "Cadw: " + d, unsaveAria: (d) => "Tynnu o'r rhestr gadw: " + d,
   savedBtn: "Wedi'u cadw", savedBtnAria: (n) => "Ceisiadau wedi'u cadw (" + n + ")", savedN: (n) => n === 1 ? "1 cais wedi'i gadw" : n + " cais wedi'u cadw", backAll: "Pob cais",
   dlgTitle: "Mewngofnodi", whyGeneral: "Mewngofnodwch i gadw'r ceisiadau rydych yn eu dilyn a'u gweld ar unrhyw ddyfais.",
+  whySupport: "Mewngofnodwch er mwyn i ni eich adnabod fel cefnogwr ar unrhyw ddyfais.",
+  supporter: "Cefnogwr", manage: "Rheoli cefnogaeth", delSupport: "Bydd eich cefnogaeth yn dod i ben hefyd, a chaiff unrhyw daliad misol ei stopio.",
   whySave: "Wedi'i gadw ar y ddyfais hon am y tro. Mewngofnodwch i gadw eich rhestr ar unrhyw ddyfais.",
   google: "Parhau gyda Google", or: "neu", emailLabel: "Cyfeiriad e-bost", sendCode: "Anfon cod ataf drwy e-bost",
   codeTitle: "Edrychwch ar eich e-bost", codeSent: "Rydym wedi anfon cod 6 digid at", codeLife: "Mae'n gweithio am 10 munud. Edrychwch yn eich ffolder sbam os nad yw wedi cyrraedd.",
@@ -64,7 +68,7 @@ const S = {
    wrong_code: "Nid yw'r cod hwnnw'n gywir. Gwiriwch ef a rhowch gynnig arall arni.", expired: "Mae'r cod wedi dod i ben. Gofynnwch am un newydd.",
    too_many_tries: "Gormod o gynigion. Gofynnwch am god newydd.", failed: "Aeth rhywbeth o'i le. Rhowch gynnig arall arni.",
    google_failed: "Ni weithiodd mewngofnodi gyda Google. Rhowch gynnig arall arni.", full: "Mae eich rhestr yn llawn (200). Tynnwch rai er mwyn cadw rhagor.",
-   offline: "Nid oeddem yn gallu cyrraedd y wefan. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.", signin: "Mewngofnodwch eto.",
+   offline: "Nid oeddem yn gallu cyrraedd y wefan. Gwiriwch eich cysylltiad a rhowch gynnig arall arni.", signin: "Mewngofnodwch eto.", support_failed: "Nid oeddem yn gallu stopio eich taliad misol, felly nid oes dim wedi'i ddileu. Rhowch gynnig arall arni.",
   },
   acctTitle: "Eich cyfrif", signedAs: "Wedi mewngofnodi fel", via: { google: "Google", email: "cod e-bost" }, viaTxt: "Wedi mewngofnodi gyda",
   showSaved: "Dangos ceisiadau wedi'u cadw", alertsLabel: "Anfon diweddariadau ataf drwy e-bost",
@@ -90,6 +94,8 @@ const store = {
 
 let cfg = { google: false, email: false, alerts: false };
 let me = null;           // the signed-in account, or null
+let supporter = false;   // does this account support the map (worker/support.js)
+let intent = null;       // where to go after signing in, when sign-in was asked for by support.js
 let saved = [];          // [{id, state, close, added}] newest first
 let view = false;        // the Saved view is showing
 let reason = "general";  // why the sign-in dialog opened
@@ -117,6 +123,7 @@ async function load() {
  if (r.ok && r.j && typeof r.j.signedIn === "boolean") {
   cfg = { google: !!r.j.google, email: !!r.j.email, alerts: !!r.j.alerts };
   me = r.j.signedIn ? r.j.account : null;
+  supporter = r.j.supporter === true;
  } else { cfg = { google: false, email: false, alerts: false }; me = null; }
  if (me) { saved = me.saved || []; await mergeLocal(); }
  else saved = store.get();
@@ -228,6 +235,7 @@ function setView(on, focus) {
 
 // ---- Sign-in dialog and account panel (one dialog, four steps) ----
 function nextPath() {
+ if (intent) return intent;
  const q = new URLSearchParams(location.search);
  q.delete("signin"); q.set("lang", lang);
  if (view) q.set("saved", "1");
@@ -239,7 +247,7 @@ function drawDialog() {
  const nt = note ? `<p class="anote" role="status">${esc(note)}</p>` : "";
  let h = "", title = a.dlgTitle;
  if (step === "choose") {
-  h = `<p class="awhy">${esc(reason === "save" ? a.whySave : a.whyGeneral)}</p>${er}`;
+  h = `<p class="awhy">${esc(reason === "save" ? a.whySave : reason === "support" ? a.whySupport : a.whyGeneral)}</p>${er}`;
   if (!cfg.google && !cfg.email) h += `<p>${esc(a.notReady)}</p>`;
   if (cfg.google) h += `<a class="dbtn gbtn" id="agoogle" href="/auth/google/start?next=${encodeURIComponent(nextPath())}">${GLOGO}<span>${esc(a.google)}</span></a>`;
   if (cfg.google && cfg.email) h += `<p class="aor"><span>${esc(a.or)}</span></p>`;
@@ -254,6 +262,7 @@ function drawDialog() {
   title = a.acctTitle;
   const via = (me.via || []).map((v) => a.via[v] || v).join(", ");
   h = `<p class="awho">${esc(a.signedAs)}<br><b>${esc(me.email)}</b>${via ? `<br><span class="muted">${esc(a.viaTxt)} ${esc(via)}</span>` : ""}</p>${er}${nt}
+   ${supporter ? `<p class="asup"><b>${esc(a.supporter)}</b> <a href="/api/support/manage?next=${encodeURIComponent("/?lang=" + lang)}">${esc(a.manage)}</a></p>` : ""}
    <button type="button" class="arow" id="ashow">${BM(saved.length > 0)}<span>${esc(a.showSaved)}</span><b class="acount">${saved.length}</b></button>
    ${cfg.alerts ? `<label class="acheck"><input type="checkbox" id="aalerts"${me.alerts ? " checked" : ""}><span><b>${esc(a.alertsLabel)}</b><br><span class="muted">${esc(a.alertsHelp)}</span></span></label>` : ""}
    <div class="aacts"><button type="button" class="dbtn" id="asignout">${esc(a.signout)}</button></div>
@@ -261,7 +270,7 @@ function drawDialog() {
    <p class="apriv">${esc(a.privacy)} <a href="privacy.html?lang=${lang}">${esc(a.privacyLink)}</a></p>`;
  } else if (step === "confirm") {
   title = a.del;
-  h = `<p>${esc(a.delConfirm)}</p>${er}<div class="aacts"><button type="button" class="dbtn danger" id="adelyes"${busy ? " disabled" : ""}>${esc(a.delYes)}</button><button type="button" class="dbtn" id="adelno">${esc(a.cancel)}</button></div>`;
+  h = `<p>${esc(a.delConfirm)}${supporter ? " " + esc(a.delSupport) : ""}</p>${er}<div class="aacts"><button type="button" class="dbtn danger" id="adelyes"${busy ? " disabled" : ""}>${esc(a.delYes)}</button><button type="button" class="dbtn" id="adelno">${esc(a.cancel)}</button></div>`;
  }
  $("accth").textContent = title;
  $("acctx").setAttribute("aria-label", a.close); $("acctx").title = a.close;
@@ -283,15 +292,17 @@ function openDialog(why, from) {
  focusFirst();
 }
 function go(st) { step = st; err = ""; note = ""; drawDialog(); focusFirst(); }
-async function signedIn(account) {
+async function signedIn(account, to) {
  me = account; saved = me.saved || [];
  await mergeLocal();
+ if (to) { location.href = to; return; }
+ const r = await api("/api/account"); supporter = r.ok && r.j.supporter === true;
  paint();
  toast(s().toastSignedIn(me.email));
 }
 function wire() {
  const a = s(), on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
- on("agoogle", "click", () => { try { sessionStorage.setItem("pmc-signin", "1"); } catch (_) {} });
+ on("agoogle", "click", () => { if (!intent) try { sessionStorage.setItem("pmc-signin", "1"); } catch (_) {} });
  on("aemailf", "submit", async (e) => {
   e.preventDefault(); if (busy) return;
   pendingEmail = $("aemail").value.trim();
@@ -309,7 +320,7 @@ function wire() {
   busy = true; err = ""; drawDialog();
   const r = await api("/auth/email/verify", { email: pendingEmail, code, lang });
   busy = false;
-  if (r.ok) { $("acctdlg").close(); await signedIn(r.j.account); return; }
+  if (r.ok) { const to = intent; $("acctdlg").close(); await signedIn(r.j.account, to); return; }
   err = a.err[r.j.error] || a.err.failed; drawDialog(); $("acode").focus();
  });
  on("aother", "click", () => go("choose"));
@@ -325,7 +336,7 @@ function wire() {
  });
  on("asignout", "click", async () => {
   await api("/api/account/signout", {});
-  me = null; saved = store.get(); $("acctdlg").close(); paint(); toast(a.toastSignedOut);
+  me = null; supporter = false; saved = store.get(); $("acctdlg").close(); paint(); toast(a.toastSignedOut);
  });
  on("adelete", "click", () => go("confirm"));
  on("adelno", "click", () => go("account"));
@@ -334,7 +345,7 @@ function wire() {
   const r = await api("/api/account/delete", {});
   busy = false;
   if (!r.ok) { err = a.err[r.j.error] || a.err.failed; drawDialog(); return; }
-  me = null; saved = []; store.set([]); $("acctdlg").close(); paint(); toast(a.deleted);
+  me = null; supporter = false; saved = []; store.set([]); $("acctdlg").close(); paint(); toast(a.deleted);
  });
 }
 
@@ -359,7 +370,7 @@ function build() {
  // Escape closes the dialog only, not the application card behind it.
  d.addEventListener("keydown", (e) => { if (e.key === "Escape") e.stopPropagation(); });
  d.addEventListener("click", (e) => { if (e.target !== d) return; const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); });
- d.addEventListener("close", () => { busy = false; if (dlgFrom && dlgFrom.isConnected && dlgFrom !== document.body) dlgFrom.focus(); });
+ d.addEventListener("close", () => { busy = false; intent = null; if (dlgFrom && dlgFrom.isConnected && dlgFrom !== document.body) dlgFrom.focus(); });
  $("svlocal").querySelector("button").onclick = (e) => openDialog("save", e.currentTarget);
  // Save buttons anywhere (list, Saved view, card).
  document.addEventListener("click", (e) => { const b = e.target.closest("[data-save]"); if (b) { e.preventDefault(); toggle(+b.dataset.save, b); } });
@@ -387,6 +398,15 @@ paint();
  await load();
  paint();
  if (q.get("saved") === "1") setView(true);
+ if (q.get("support") === "signin") {
+  // Sent here by support.js or worker/support.js: sign in, then carry on to paying or to a check.
+  const next = q.get("next") || "/", plan = q.get("plan");
+  for (const k of ["support", "next", "plan"]) q.delete(k);
+  history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+  const to = plan ? "/api/support/start?" + new URLSearchParams({ plan, next }) : "/api/support/check?" + new URLSearchParams({ next });
+  if (me) { location.href = to; return; }
+  intent = to; openDialog("support");
+ }
  if (q.get("signin") === "failed") {
   q.delete("signin"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
   openDialog("general"); err = s().err.google_failed; drawDialog();

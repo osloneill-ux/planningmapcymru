@@ -160,3 +160,8 @@ test("coming back works even while the store still shows no record", async () =>
     assert.ok(r.headers.get("set-cookie"));
   }
 });
+
+test("checking for support after signing in comes back with the question", async () => {
+  assert.equal((await go("/api/support/check?next=/guide", { cookie: await login() })).to.href, O + "/guide?support=check");
+  assert.equal((await go("/api/support/check?next=/guide")).to.href, O + "/guide?support=check");
+});

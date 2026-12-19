@@ -13,6 +13,7 @@
 //   GET  /api/support/start?plan=month|year&next=   to Stripe's payment page (or to sign-in first)
 //   GET  /api/support/return?session_id=&next=      back from Stripe: records the payment
 //   GET  /api/support/manage?next=                  Stripe's page for cancelling or changing a card
+//   GET  /api/support/check?next=                   after signing in: the page says if support was found
 //   POST /api/stripe/webhook                        messages from Stripe
 // People come back to "next" with ?support=thanks, already, pending, check or failed (site/support.js).
 
@@ -189,8 +190,9 @@ export async function handleSupport(request, env, url = new URL(request.url), fe
   if (hook) return handleWebhook(request, env, fetchImpl);
 
   const q = url.searchParams, next = localUrl(q.get("next"), url.origin), action = url.pathname.slice("/api/support/".length);
-  if (!["start", "return", "manage"].includes(action)) return new Response("Not found", { status: 404 });
+  if (!["start", "return", "manage", "check"].includes(action)) return new Response("Not found", { status: 404 });
   const back = (support, cookies) => { const u = new URL(next); u.searchParams.set("support", support); return redirect(u.href, cookies); };
+  if (action === "check") return back("check");
   const plan = q.get("plan");
   if (action === "start" && !Object.hasOwn(PLANS, plan || "")) return new Response("Unknown plan", { status: 400 });
 

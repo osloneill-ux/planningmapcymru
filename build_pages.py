@@ -238,13 +238,14 @@ def head(lang, key, title, desc, ld, noindex=False):
 """
 
 
-def foot(lang):
+def foot(lang, support=True):
+    # support.js asks keen users for support; the Worker adds it to application pages itself.
     t, q = T[lang], ("?lang=cy" if lang == "cy" else "")
     return f"""<footer class="foot muted">
 <p><a href="/{q}">{e(t["map"])}</a> · <a href="{path_for("councils", lang)}">{e(t["allc"])}</a> · <a href="/guide{q}">{e(t["guide"])}</a> · <a href="/privacy{q}">{e(t["privacy"])}</a></p>
 <p>{e(t["credit"])} <a href="https://www.planit.org.uk/" rel="noopener">PlanIt</a>. {e(t["by"])}: <a href="https://planninghelp.cymru/">planninghelp.cymru</a></p>
 </footer>
-</main></body></html>
+</main>{'<script src="/support.js" defer></script>' if support else ''}</body></html>
 """
 
 
@@ -313,7 +314,7 @@ def app_item(lang, f):
     if p.get("page"):
         acts.append(f'<a href="{path_for(p["page"], lang)}">{e(t["page"])}</a>')
     if re.match(r"^https?://", p.get("url") or "", re.I):
-        acts.append(f'<a href="{e(p["url"])}" rel="noopener" target="_blank">{e(t["view"])}</a>')
+        acts.append(f'<a data-council-link="{e(p.get("page") or p["name"])}" href="{e(p["url"])}" rel="noopener" target="_blank">{e(t["view"])}</a>')
     if f.get("geometry"):
         acts.append(f'<a href="/?app={quote(p["name"], safe="")}{q}">{e(t["onmap"])}</a>')
     title = e(p["desc"] or p["ref"])
@@ -577,7 +578,7 @@ def tpl_json():
            "auth": {a["slug"]: {k: a[k] for k in ("planit", "en", "cy", "in_cy", "official_en", "official_cy", "soft_cy")}
                     for a in wales.AUTH.values()}}
     for lang in ("en", "cy"):
-        out[lang] = {"top": head(lang, "%%KEY%%", "%%TITLE%%", "%%DESC%%", None), "foot": foot(lang), "t": T[lang]}
+        out[lang] = {"top": head(lang, "%%KEY%%", "%%TITLE%%", "%%DESC%%", None), "foot": foot(lang, support=False), "t": T[lang]}
     return json.dumps(out, ensure_ascii=False, indent=0)
 
 
