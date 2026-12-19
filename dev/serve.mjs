@@ -4,10 +4,11 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import worker from "../worker/index.js";
 
 const port = +(process.argv[2] || 8788);
-const root = path.resolve(process.argv[3] || new URL("../site", import.meta.url).pathname);
+const root = path.resolve(process.argv[3] || fileURLToPath(new URL("../site", import.meta.url)));
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".css": "text/css", ".xml": "application/xml", ".svg": "image/svg+xml", ".png": "image/png", ".geojson": "application/geo+json", ".txt": "text/plain", ".webmanifest": "application/manifest+json", ".ico": "image/x-icon" };
 const routes = JSON.parse(fs.readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8").replace(/^\s*\/\/.*$/gm, "")).assets.run_worker_first;
 const first = (p) => routes.some((r) => r.endsWith("*") ? p.startsWith(r.slice(0, -1)) : p === r);
@@ -26,11 +27,14 @@ const env = {
   } },
   USAGE: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); }, delete: async (k) => { kv.delete(k); } },
   DAILY_CAP: "60", USER_DAILY_CAP: "5", ALERTS: "false",
+  // Sign-in and payments can be tried against stand-in servers by setting these in the terminal.
+  ...Object.fromEntries(["SESSION_SECRET", "RESEND_API_KEY", "EMAIL_FROM", "EMAIL_API_URL", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "STRIPE_API_URL"].filter((k) => process.env[k]).map((k) => [k, process.env[k]])),
 };
 http.createServer(async (req, res) => {
   try {
     const url = "http://localhost:" + port + req.url;
-    const request = new Request(url, { method: req.method, headers: req.headers });
+    const chunks = []; for await (const c of req) chunks.push(c);
+    const request = new Request(url, { method: req.method, headers: req.headers, body: chunks.length ? Buffer.concat(chunks) : undefined });
     const p = new URL(url).pathname;
     const r = first(p) ? await worker.fetch(request, env, { waitUntil() {} }) : await env.ASSETS.fetch(request);
     res.writeHead(r.status, Object.fromEntries(r.headers));

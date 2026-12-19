@@ -9,6 +9,7 @@
 import { handleAuth, currentUser, touchUser, accountId } from "./auth.js";
 import { handlePages } from "./pages.js";
 import { handleAccount, runAlerts } from "./account.js";
+import { handleSupport } from "./support.js";
 
 const MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const STANCES = { object: "an objection to", support: "support for", comment: "a neutral comment on" };
@@ -127,6 +128,8 @@ export default {
     const url = new URL(request.url);
     const pg = await handlePages(request, env, url, ctx);
     if (pg) return pg;
+    const sup = await handleSupport(request, env, url);
+    if (sup) return sup;
     const acct = await handleAccount(request, env, url);
     if (acct) return acct;
     if (url.pathname.startsWith("/auth/")) return handleAuth(request, env);

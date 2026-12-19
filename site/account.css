@@ -88,3 +88,8 @@
 #svtoast:empty{display:none}
 @media(max-width:900px){#svtoast{bottom:auto;top:180px}}
 @media (prefers-reduced-motion:reduce){#svtoast{transition:none}.svb svg{transition:none}}
+
+/* Supporter line in the account panel */
+.asup{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.asup b{padding:4px 12px;border-radius:999px;background:var(--notice);color:var(--notice-ink);font-size:13px}
+.asup a{display:inline-flex;align-items:center;min-height:44px;color:#ffe17a;font-size:var(--t-s)}

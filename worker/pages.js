@@ -173,7 +173,7 @@ function appPage(tpl, lang, council, found, objectOn) {
   const tags = (open ? `<span class="tag notice">${esc(t.open)}</span> ` : "") + `<span class="tag st-${stc(rec.st)}">${esc(st)}</span>`;
   const q = lang === "cy" ? "&lang=cy" : "";
   const acts = [];
-  if (isUrl(rec.u)) acts.push(`<a class="btn" href="${esc(rec.u)}" rel="noopener" target="_blank">${esc(t.docs)}</a>`);
+  if (isUrl(rec.u)) acts.push(`<a class="btn" data-council-link="${esc(key)}" href="${esc(rec.u)}" rel="noopener" target="_blank">${esc(t.docs)}</a>`);
   if (objectOn && rec.st === "Undecided") acts.push(`<a class="btn alt" href="${esc(objectUrl(rec, a))}">${esc(t.object)}</a>`);
   if (rec.la != null) acts.push(`<a class="btn alt" href="/?app=${encodeURIComponent(key)}${q}">${esc(t.onmap)}</a>`);
   // Other applications: the same town first, then the nearest, from the same month's file.
@@ -186,7 +186,7 @@ function appPage(tpl, lang, council, found, objectOn) {
   near = near.slice(0, 8);
   const list = near.map((r) => `<li><a href="${pathFor(`${council}/applications/${r.s}`, lang)}">${esc(r.d || r.r)}</a> <span class="muted">${esc(r.r)} · ${esc(day(r.sd, lang, tpl))} · ${esc(t.st[r.st] || t.st.Other)}${r.t && r.t !== rec.t ? " · " + esc(r.t) : ""}</span></li>`).join("");
   const body = `${nav}<p class="kicker-line muted">${esc(t.kicker1)} · ${esc(lang === "cy" ? a.official_cy : a.official_en)}</p>
-<article class="app-page"><h1>${esc(rec.d || rec.r)}</h1>
+<article class="app-page" data-app="${esc(key)}"><h1>${esc(rec.d || rec.r)}</h1>
 <p class="where lede">${esc(rec.a || rec.t || rec.pc)}</p>
 <p class="tags">${tags}</p>
 <dl class="facts">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>
@@ -194,6 +194,7 @@ function appPage(tpl, lang, council, found, objectOn) {
 ${objectOn && rec.st === "Undecided" ? `<p class="muted">${esc(t.objnote)}</p>\n` : ""}${rec.la == null ? `<p class="callout">${esc(t.noloc)}</p>\n` : ""}${rec.src != null ? `<p class="muted source">${esc(t.source.replace("{date}", day(rec.src, lang, tpl)))}</p>\n` : ""}${meta.stale ? `<p class="callout">${esc((meta.reg_latest ? t.regh.replace("{collected}", day(meta.reg_collected, lang, tpl)).replace("{latest}", day(meta.reg_latest, lang, tpl)) : t.staleh).replace("{council}", lang === "cy" ? a.soft_cy : a.official_en).replace("{date}", day(meta.max_date, lang, tpl)))}</p>\n` : ""}<p class="muted">${esc(t.how)}</p>
 </article>
 ${near.length ? `<h2>${esc(rec.t && near.every((r) => r.t === rec.t) ? t.intown.replace("{town}", town) : t.nearby)}</h2>\n<ul class="near">${list}</ul>\n` : ""}<p>${tl ? `<a href="${esc(tl)}">${esc(town)}</a> · ` : ""}<a href="${pathFor(council, lang)}">${esc(lang === "cy" ? "Pob cais cynllunio " + a.in_cy : "All planning applications in " + a.en)}</a></p>
+<script src="/support.js" defer></script>
 `;
   return page(tpl, lang, { key, title, desc, ld, body });
 }

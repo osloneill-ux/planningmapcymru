@@ -55,7 +55,7 @@ export async function verify(token, secret) {
   }
 }
 
-function cookie(request, name) {
+export function cookie(request, name) {
   const m = (request.headers.get("cookie") || "").match(new RegExp("(?:^|;\\s*)" + name + "=([^;]+)"));
   return m ? decodeURIComponent(m[1]) : null;
 }
@@ -113,7 +113,7 @@ export async function touchUser(env, user, addLetter = 0) {
   return rec;
 }
 
-const redirect = (location, cookies = []) => {
+export const redirect = (location, cookies = []) => {
   const h = new Headers({ location, "cache-control": "no-store" });
   for (const c of cookies) h.append("set-cookie", c);
   return new Response(null, { status: 302, headers: h });
