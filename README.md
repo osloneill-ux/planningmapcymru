@@ -1,107 +1,86 @@
 # Planning Map Cymru (Map Cynllunio Cymru)
 
-A free, bilingual map of planning applications in Wales for local communities. Data comes from the PlanIt API (planit.org.uk); each record links back to the council's own register.
+A free, bilingual map of planning applications across Wales.
 
-Status: prototype. Tested only against simulated data. `site/data.js` contains invented sample records until the first real export.
+**Use it at [map.planninghelp.cymru](https://map.planninghelp.cymru)**
 
-## Quick start
+Type a postcode or a place name to see what has been applied for nearby. Each application shows its status in plain language, roughly when comments close, and a link to the council's own page, where you can read the documents and comment.
+
+It is built for residents and for community and town councils, not just planning professionals. Every page works in Welsh and English.
+
+## What you can do
+
+- Search by postcode, town, village or application reference.
+- Filter by status, type of application and council, or show only those open for comment.
+- Open any application for its details and a link to the council's register.
+- Browse a page for each council and each town or community.
+- Draft a comment letter with the free letter writer, then send it to the council yourself.
+- Sign in to save applications and keep a list of the ones you care about.
+
+## Where the data comes from
+
+Applications come from [PlanIt](https://www.planit.org.uk), a free service that collects UK council planning registers. The map is updated every night for all 25 Welsh planning authorities, including the three national parks.
+
+When PlanIt has stopped receiving new records from a council, recent applications are copied by hand from that council's own register. Those records are clearly marked.
+
+Please bear in mind:
+
+- Closing dates are estimates, usually 21 days from the start date. Always check with the council.
+- Some pins are placed by postcode, so they can sit a little away from the property.
+- The council's register is always the official record.
+
+## Our ground rules
+
+- No personal names. Applicants, agents and case officers are never shown.
+- Link to documents, never copy them. Plans and drawings stay on the council's site.
+- The map does not collect comments. You comment directly with the council.
+- Be a polite PlanIt user. Requests run only overnight, slowly and within PlanIt's usage guidelines.
+
+## Privacy
+
+The map needs no account to use. Signing in is only needed for the letter writer and saved applications. See the [privacy notice](https://map.planninghelp.cymru/privacy) for what is kept and for how long.
+
+## Run it yourself
+
+You need Python 3.12 and Node.js.
 
     python -m venv .venv && .venv/bin/pip install -r requirements.txt
-    export PLANIT_CONTACT="your project email"     # sent to PlanIt in the User-Agent; not stored in the code
-    .venv/bin/python planit_update.py --areas                         # Welsh area report (2 requests), 18:00-06:00 UK time only
-    .venv/bin/python planit_update.py --nightly --backfill off       # update all of Wales; 18:00-06:00 UK time only
+    export PLANIT_CONTACT="your email"        # sent to PlanIt so they can contact you; not stored in the code
+    .venv/bin/python planit_update.py --nightly --backfill off   # only between 18:00 and 06:00 UK time
     cd site && ../.venv/bin/python ../export_geojson.py --db ../planning.db && cd ..
-    .venv/bin/python build_pages.py                                   # council, town and application data, sitemap
-    node dev/serve.mjs 8788                                           # the site with its Worker, on http://localhost:8788
-    # open site/index.html in a browser
+    .venv/bin/python build_pages.py
+    node dev/serve.mjs 8788                   # then open http://localhost:8788
 
-## Files
+To try the site without calling PlanIt, `dev/make_synthetic.py` makes a pretend database.
 
-- `planit_update.py` – nightly collector (SQLite, polite rate limits, run log)
-- `export_geojson.py` – writes `applications.geojson` and `data.js` for the map (last 12 months)
-- `build_pages.py` – council and town pages, data for the application pages, sitemap
-- `worker/pages.js` – one page per application, and lists by year
-- `wales.py` – the 25 Welsh planning authorities and shared helpers
-- `site/index.html` – MapLibre map with postcode search, filters, Welsh/English toggle
-- `.github/workflows/planit.yml` – nightly GitHub Actions job
-- `AGENT_PROMPT.md` – brief for a coding agent taking the project forward
+Tests:
 
-In GitHub, set the same email as a repository variable named `PLANIT_CONTACT`
-(Settings > Secrets and variables > Actions > Variables). The nightly job starts at 19:07 UTC.
+    node --test tests/*.test.mjs
+    node --experimental-detect-module --test test/
+    python3 -m unittest discover tests
+    python3 -m unittest discover test
 
-## Hosting
+## How it is built
 
-A Cloudflare Worker named `planningmapcymru`, connected to this repository (Workers Builds, deploy command `npx wrangler deploy`). `wrangler.jsonc` publishes only the `site` folder as static files. Every push to `main`, including the nightly data commit, redeploys the site.
+- `planit_update.py` collects applications each night into a SQLite database, with polite rate limits.
+- `import_council_records.py` adds records copied from council registers (`data/council_records/`).
+- `export_geojson.py` writes the map data (`site/applications.geojson`).
+- `build_pages.py` writes the council and town pages and the sitemap.
+- `wales.py` lists the 25 Welsh planning authorities and their Welsh and English names.
+- `site/` is the website: a [MapLibre](https://maplibre.org) map on [OpenFreeMap](https://openfreemap.org) tiles, with no build step.
+- `worker/` is a [Cloudflare Worker](https://developers.cloudflare.com/workers/) that serves application pages, sign-in and the letter writer.
+- `constraints_build/` prepares the map's planning-constraints layer.
+- `.github/workflows/planit.yml` runs the nightly update in GitHub Actions.
 
-## Ground rules
+## Credits
 
-Stay within PlanIt's usage guidelines, never work around a block, store no personal names, link to council documents and do not copy them. See `AGENT_PROMPT.md` for the reasons.
+- Planning data from [PlanIt](https://www.planit.org.uk) and the councils' own registers.
+- Base map from [OpenFreeMap](https://openfreemap.org), with data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+- Postcode search by [Postcodes.io](https://postcodes.io); place search by [Nominatim](https://nominatim.org).
+- Boundaries contain Ordnance Survey and ONS data, under the Open Government Licence.
 
-## Letter writer and Google sign-in
+## Help improve it
 
-`site/comment.html` drafts a comment letter with Workers AI (`worker/index.js`). People must
-sign in first, with Google (`worker/auth.js`) or a 6-digit email code (`worker/account.js`).
-Both use the same `__Host-pmc_session` cookie, and the same email address is the same person.
-Kept in the `planningmapcymru-usage` KV store: one record per person, `user:a<hash of email>`
-(email, how they signed in, first/last use, letters drafted, saved applications with their last
-seen status, email-updates choice; deleted 12 months after last use) and daily counts. Limits: `DAILY_CAP` letters a day in total,
-`USER_DAILY_CAP` per person, 3 a minute per internet address. See `site/privacy.html`.
+Spotted a mistake or have an idea? [Open an issue](https://github.com/osloneill-ux/planningmapcymru/issues). Welsh corrections from fluent speakers are especially welcome.
 
-Setup (once):
-1. Google Cloud console: create a project, set up the OAuth consent screen (External, scopes
-   `openid` and `email`), then create an OAuth client ID of type "Web application" with the
-   authorised redirect URI `https://<site address>/auth/google/callback`.
-2. Cloudflare dashboard > Workers & Pages > planningmapcymru > Settings > Variables and
-   Secrets: add three secrets, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `SESSION_SECRET`
-   (a long random string, e.g. from a password manager). Use type "Secret" so deploys keep them.
-3. Email codes: add a fourth secret, `RESEND_API_KEY`, from resend.com (an API key with sending
-   access for planninghelp.cymru). Without it the email option is hidden and only Google shows.
-
-## Supporters (Stripe)
-
-After 15 different applications a visitor sees a thank-you with two ways to support the map: £6 a
-month, or £50 once for 12 months. After 30, the link to the council's site asks for support, for
-applications beyond the first 30. Everything else stays free. `site/support.js` counts (in the
-visitor's browser only) and shows the notices; `worker/support.js` talks to Stripe.
-
-It is off until both secrets below exist. To switch it off again, first cancel the monthly
-subscriptions in Stripe (deleting a secret does not stop Stripe taking payments), then delete either secret.
-
-1. Stripe dashboard > Settings > Billing > Customer portal: allow customers to cancel, at the end of
-   the billing period, then save. Turn off changing plans. "Manage support" needs this.
-2. Stripe dashboard > Billing > Revenue recovery > Retries: if all retries for a failed payment fail,
-   cancel the subscription.
-3. Stripe dashboard > Workbench > Webhooks > Create an event destination: your account, payload format
-   **Snapshot** (not Thin), API version `2026-12-16.endive`, webhook endpoint `https://map.planninghelp.cymru/api/stripe/webhook`
-   with the events `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
-   `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`
-   and `charge.refunded`. Copy its signing secret.
-4. Cloudflare dashboard > Workers & Pages > planningmapcymru > Settings > Variables and Secrets: add
-   `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`, both of type "Secret".
-
-To try it with Stripe's test cards first, run `npx wrangler deploy --env test`. That makes a separate
-copy, `planningmapcymru-test`, with its own store and secrets (`SESSION_SECRET`, `RESEND_API_KEY` and
-the two Stripe secrets from a Stripe sandbox). Never put test keys on the live Worker.
-
-Refunds are made in Stripe. A full refund of the £50 ends that person's support. For a monthly
-supporter, cancel the subscription as well as refunding.
-
-Prices and limits: `PLANS` in `worker/support.js`; `OFFER_AT` and `WALL_AT` in `site/support.js`. The
-wording in `site/support.js` also mentions the prices and the 30.
-
-Tests: `node --test tests/*.test.mjs` and `python3 -m unittest discover tests`.
-
-## Saved applications and email updates
-
-- `site/account.js` and `site/account.css` add the Account button, the sign-in dialog, a bookmark
-  Save button on each card and list row, and a Saved view in the sidebar. Saves made before
-  signing in are kept in the browser (`pmc-saved`) and added to the account on sign-in.
-- `worker/account.js`: email-code sign-in (codes hashed, single use, 10 minutes, 5 tries; 5 code
-  emails per address and 20 per internet address an hour), the saved list (up to 200), the
-  account panel actions (sign out, delete) and the email updates.
-- Email updates are built but switched off. To turn them on: set `ALERTS` to `"true"` in
-  `wrangler.jsonc` and uncomment the `triggers` line there (Mondays at 08:00 UTC). The weekly job
-  reads `applications.geojson` and emails people who ticked the box when a saved application
-  changes status or is about to close. Every email has an unsubscribe link.
-- Tests: `node --experimental-detect-module --test test/` (KV and Resend are mocked; no emails
-  are sent).
+Planning Map Cymru is run by [Planning Help](https://planninghelp.cymru).
