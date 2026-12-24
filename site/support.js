@@ -33,6 +33,7 @@ const S = {
  en: {
   offerT: "You're one of our great users!", offer: (n) => `You've explored ${n} applications. Could you help keep Planning Map Cymru going?`,
   wallT: "You've explored 30 applications!", wall: "You're one of our keenest users. Become a supporter to open this one on the council's site and help keep Planning Map Cymru running.",
+  free: "The council's own website is free to use: you can look up an application there with its reference number.",
   month: "£6 a month", year: "£50 for the year", note: "The monthly payment renews until you cancel. The yearly payment is taken once.",
   later: "Maybe later", back: "Go back", already: "Already a supporter?", close: "Close", other: "Use a different email",
   thanksT: "Thank you!", thanks: "You're helping keep Planning Map Cymru running.",
@@ -44,6 +45,7 @@ const S = {
  cy: {
   offerT: "Rydych chi'n un o'n defnyddwyr gwych!", offer: (n) => `Rydych wedi edrych ar ${n} cais. Allwch chi helpu i gadw Map Cynllunio Cymru i fynd?`,
   wallT: "Rydych wedi edrych ar 30 cais!", wall: "Rydych chi'n un o'n defnyddwyr mwyaf brwd. Dewch yn gefnogwr i agor y cais hwn ar wefan y cyngor a helpu i gadw Map Cynllunio Cymru i fynd.",
+  free: "Mae gwefan y cyngor ei hun am ddim i'w defnyddio: gallwch chwilio am gais yno gyda'i gyfeirnod.",
   month: "£6 y mis", year: "£50 am y flwyddyn", note: "Mae'r taliad misol yn adnewyddu nes i chi ganslo. Cymerir y taliad blynyddol unwaith.",
   later: "Efallai wedyn", back: "Yn ôl", already: "Eisoes yn gefnogwr?", close: "Cau", other: "Defnyddio cyfeiriad e-bost arall",
   thanksT: "Diolch!", thanks: "Rydych chi'n helpu i gadw Map Cynllunio Cymru i fynd.",
@@ -78,7 +80,7 @@ function noticeHtml(kind, key) {
   const t = S[lang()], next = encodeURIComponent(here(key)), ask = kind === "offer" || kind === "wall";
   const email = status && status.account ? status.account.email : "";
   const text = { offer: t.offer(count.count()), wall: t.wall, thanks: t.thanks, already: t.alreadyM, pending: t.pending, notfound: t.notfound(email), failed: t.failed }[kind];
-  return `<h2 id="support-h" tabindex="-1">${esc(t[kind + "T"])}</h2><p>${esc(text)}</p>` + (ask
+  return `<h2 id="support-h" tabindex="-1">${esc(t[kind + "T"])}</h2><p>${esc(text)}</p>${kind === "wall" ? `<p>${esc(t.free)}</p>` : ""}` + (ask
     ? `<div class="support-acts"><a class="btn" href="/api/support/start?plan=month&amp;next=${next}">${esc(t.month)}</a><a class="btn" href="/api/support/start?plan=year&amp;next=${next}">${esc(t.year)}</a></div>
 <p class="support-note">${esc(t.note)}</p>
 <p class="support-links"><button type="button" data-support="${kind === "offer" ? "later" : "close"}">${esc(kind === "offer" ? t.later : t.back)}</button><button type="button" data-support="already">${esc(t.already)}</button></p>`

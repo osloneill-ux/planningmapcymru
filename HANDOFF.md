@@ -168,8 +168,8 @@ screen, no street addresses) that don't fit a map tool. Node 22 for those script
 
 ## Objection button (10 December 2026)
 
-- Each undecided application's card can show a third button, "Lodge a planning objection" (Welsh
-  "Cyflwyno gwrthwynebiad cynllunio"), with a one-line note under it. It links to
+- Each undecided application's card can show a button, "Write an objection letter" (Welsh
+  "Ysgrifennu llythyr gwrthwynebu"), with a one-line note under it. It links to
   `https://objection.planninghelp.cymru/` with the application's `ref`, `council`, `address`,
   `desc`, `url`, `close` and `est` in the address. That page and its form live in the private
   `planning-help-engine` repository, not here.
@@ -177,8 +177,8 @@ screen, no street addresses) that don't fit a map tool. Node 22 for those script
   (`https://app.planninghelp.cymru/api/products`, product `objection`, `payReady: true`). Add
   `?objection=1` to the map address to see it early. If that request fails the button stays hidden.
 - It is a paid service and the letter is English only; the note under the button says so. The free
-  "Write a comment" button is unchanged and stays first.
-- New Welsh strings for review: "Cyflwyno gwrthwynebiad cynllunio", "Gwasanaeth llythyr â thâl gan
+  "Write a comment" button was taken off the card on 10 December; its page, `/comment`, still works.
+- New Welsh strings for review: "Gwasanaeth llythyr â thâl gan
   Planning Help, yn Saesneg. Chi sy'n anfon y llythyr."
 
 ## Sign-in and saved applications (10 December 2026, branch `feature/saved-applications`)
@@ -284,3 +284,19 @@ To add a new file of council records:
 - KV `supporter:<id>`: Stripe customer, subscription and payment numbers, and paid-until dates.
 - New Welsh for a fluent speaker to check: the `cy` strings in `site/support.js`; `whySupport`, `supporter`,
   `manage`, `delSupport` and `support_failed` in `site/account.js`; "Cefnogi'r map" in `site/privacy.html`.
+
+## Design and accuracy fixes (24 December 2026, branch `fix/antislop-audit-001`)
+- "Open for comment" is checked against today's date in the browser, on the map (`ended` in `site/index.html`)
+  and on council and town pages (`site/closed.js`), so a missed nightly run no longer shows closed ones as open.
+- Council, town and councils pages, and `site/data/tpl.json`, change at the next nightly run, not on merge.
+- The Constraints view asks DataMapWales whether the pin is inside a Welsh council's area
+  (`geonode:localauthorities_hwm`). Outside it there is no count and no paid report. If that check fails, it
+  carries on as if the spot is in Wales.
+- Opening the Constraints view used to delete the "Browse by council" link, and every later redraw then failed
+  (postcode search, language switch, filters). `introAll` in `site/index.html` keeps the link.
+- MapLibre 4.7.1 is served from `site/vendor/` (unchanged from npm). To upgrade, add the new files and change
+  the two paths in `site/index.html`.
+- `site/404.html` is the page for unknown addresses (`not_found_handling` in `wrangler.jsonc`).
+- New Welsh for a fluent speaker to check: `out` in `site/constraints.js`; `objectLate` in `site/index.html`
+  (`objlate` in `build_pages.py`); `loading`, `loadfail`, `openmap` and `notfound` in `site/comment.html`;
+  the Welsh half of `site/404.html`.
