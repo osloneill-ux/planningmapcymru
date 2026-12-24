@@ -17,11 +17,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="vendor/maplibre-gl-4.7.1.css">
 <link rel="preload" href="fonts/figtree-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="constraints.css">
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <style>
 /* The map page runs dark: a night map with the yellow site notice as the one bright thing.
    (The reading pages keep the light paper look from style.css.) */
@@ -38,13 +37,13 @@ main.folded{--sw:0px}
 @media(max-width:1279px){main{--sw:360px}}
 @media(min-width:1600px){main{--sw:420px}.side-in{--sw-open:420px}}
 .top{grid-area:top;display:flex;align-items:center;gap:6px;min-height:60px;padding:6px 12px 6px 8px;background:var(--d-side);border-bottom:1px solid var(--d-line);position:relative;z-index:7}
-.mark{display:flex;align-items:center;gap:11px;color:var(--d-text);text-decoration:none;font-family:var(--brand),var(--font);font-weight:800;font-size:19px;line-height:1.1;letter-spacing:-.005em;min-height:44px;padding:0 8px 0 4px;border-radius:12px;margin-right:auto}
+.mark{display:flex;align-items:center;gap:11px;color:var(--d-text);text-decoration:none;font-family:var(--brand),var(--font);font-weight:800;font-size:19px;line-height:1.1;letter-spacing:-.005em;min-height:44px;padding:0 8px 0 4px;border-radius:var(--r-m);margin-right:auto}
 .mark .logo{width:40px;height:40px;flex:none;display:block}
 .mark:hover #title{text-decoration:underline 2px var(--notice);text-underline-offset:5px}
 .iconbtn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;color:var(--d-text);background:none;border:1px solid transparent;cursor:pointer;font:inherit;font-size:var(--t-s);font-weight:700;text-decoration:none;padding:0 12px;white-space:nowrap;transition:background var(--m-in) var(--ease),border-color var(--m-in) var(--ease)}
 .iconbtn:hover{background:var(--d-panel-2)}
 .iconbtn.lang{border-color:#ffffff40;padding:0 14px}
-.iconbtn.sq{padding:0;border-radius:12px}
+.iconbtn.sq{padding:0;border-radius:var(--r-m)}
 #sidebtn svg{transition:rotate .32s var(--ease-enter)}
 main.folded #sidebtn svg{rotate:180deg}
 .intro{padding:14px 16px 0}
@@ -59,7 +58,7 @@ main.folded .side{border-right-color:transparent}
 .find{padding:14px 16px 10px}
 .findrow{display:flex;gap:8px}
 .search{position:relative;flex:1}
-#findbtn{flex:none;width:54px;min-height:54px;border-radius:16px;border:1px solid var(--d-line);background:var(--d-panel);color:var(--d-text);display:grid;place-items:center;cursor:pointer;position:relative;transition:background var(--m-in) var(--ease),border-color var(--m-in) var(--ease)}
+#findbtn{flex:none;width:54px;min-height:54px;border-radius:var(--r-l);border:1px solid var(--d-line);background:var(--d-panel);color:var(--d-text);display:grid;place-items:center;cursor:pointer;position:relative;transition:background var(--m-in) var(--ease),border-color var(--m-in) var(--ease)}
 #findbtn:hover{border-color:#47525a;background:var(--d-panel-2)}
 #findbtn[aria-expanded=true]{border-color:#ffd43b80}
 #findbtn .chev{position:absolute;right:6px;bottom:6px;transition:rotate .3s var(--ease-enter)}
@@ -71,7 +70,7 @@ main.folded .side{border-right-color:transparent}
 .more>div{overflow:hidden;min-height:0}
 .find.shut .more{grid-template-rows:0fr;opacity:0}
 .search svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--d-muted);pointer-events:none}
-#q{width:100%;min-height:54px;padding:0 42px 0 16px;font:inherit;font-size:16px;color:var(--d-text);background:var(--d-panel);border:1px solid var(--d-line);border-radius:16px;transition:border-color var(--m-in) var(--ease),background var(--m-in) var(--ease)}
+#q{width:100%;min-height:54px;padding:0 42px 0 16px;font:inherit;font-size:16px;color:var(--d-text);background:var(--d-panel);border:1px solid var(--d-line);border-radius:var(--r-l);transition:border-color var(--m-in) var(--ease),background var(--m-in) var(--ease)}
 #q::placeholder{color:#8d989e}
 #q:hover{border-color:#47525a}
 #q:focus{background:var(--d-panel-2)}
@@ -79,7 +78,7 @@ main.folded .side{border-right-color:transparent}
 #pcmsg{font-size:var(--t-s);color:var(--c-Rejected);font-weight:700;margin-top:8px}#pcmsg:empty{display:none}#pcmsg.look{color:var(--d-muted);font-weight:400}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:8px 8px;margin-top:10px;padding-bottom:2px}
 .ctl label{display:block;font-size:13px;color:var(--d-muted);margin:0 0 4px 2px}
-.ctl select{width:100%;min-height:44px;font:inherit;font-size:var(--t-s);color:var(--d-text);background:var(--d-panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23eef1f2' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--d-line);border-radius:12px;padding:0 30px 0 12px;appearance:none;cursor:pointer;transition:border-color var(--m-in) var(--ease)}
+.ctl select{width:100%;min-height:44px;font:inherit;font-size:var(--t-s);color:var(--d-text);background:var(--d-panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23eef1f2' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--d-line);border-radius:var(--r-m);padding:0 30px 0 12px;appearance:none;cursor:pointer;transition:border-color var(--m-in) var(--ease)}
 .ctl select:hover{border-color:#47525a}
 .ctl select option{background:var(--d-panel);color:var(--d-text)}
 #count{padding:4px 18px 6px;font-weight:700;font-size:var(--t-s);color:var(--d-muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:40px}
@@ -89,7 +88,7 @@ main.folded .side{border-right-color:transparent}
 .group button:hover{background:#ffffff14}
 #list{overflow:auto;flex:1;margin:0;padding:2px 10px 10px;list-style:none}
 #list li{margin:0 0 4px}
-.row{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;padding:10px;border-radius:16px;border:1.5px solid transparent;background:none;color:var(--d-text);font:inherit;cursor:pointer;transition:background var(--m-in) var(--ease),border-color var(--m-in) var(--ease),transform var(--m-in) var(--ease)}
+.row{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;padding:10px;border-radius:var(--r-l);border:1.5px solid transparent;background:none;color:var(--d-text);font:inherit;cursor:pointer;transition:background var(--m-in) var(--ease),border-color var(--m-in) var(--ease),transform var(--m-in) var(--ease)}
 .row:hover{background:var(--d-panel)}
 .row:active{transform:scale(.99)}
 .row[aria-current=true]{background:var(--d-panel);border-color:var(--notice);box-shadow:0 0 0 4px #ffd43b1f,0 10px 30px #0006}
@@ -104,14 +103,14 @@ main.folded .side{border-right-color:transparent}
 #empty{padding:8px 18px 16px}#empty p{margin:0 0 10px;color:var(--d-muted)}
 #empty .btn.alt{background:var(--d-panel);color:var(--d-text);border-color:var(--d-line)}
 #fresh{font-size:12px;color:var(--d-muted);border-top:1px solid var(--d-line);line-height:1.45}
-#fresh summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px}
+#fresh summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r-m)}
 #fresh summary::-webkit-details-marker{display:none}
 #fresh summary:hover{color:var(--d-text)}
 #fresh summary .chev{margin-left:auto;transition:rotate .25s var(--ease-enter)}
 #fresh[open] summary .chev{rotate:180deg}
 #freshbody{padding:0 18px 12px}
 #about{padding:0 18px 12px}#about p{margin:0 0 8px}#about a{color:var(--d-text)}
-.nojs{position:absolute;inset:auto 16px 16px 16px;z-index:5;background:var(--d-panel);color:var(--d-text);border:1px solid var(--d-line);border-radius:14px;padding:12px 16px}.nojs a{color:#ffe17a}
+.nojs{position:absolute;inset:auto 16px 16px 16px;z-index:5;background:var(--d-panel);color:var(--d-text);border:1px solid var(--d-line);border-radius:var(--r-m);padding:12px 16px}.nojs a{color:#ffe17a}
 #freshbody span{display:block}#fresh b{color:var(--d-text)}
 /* Map stage */
 #stage{grid-area:stage;position:relative;min-height:0}
@@ -138,7 +137,7 @@ main.folded .side{border-right-color:transparent}
 .swirl{animation:swirl 60s linear infinite}
 @keyframes swirl{to{transform:rotate(360deg)}}
 html.still .lob,html.still .swirl{animation-play-state:paused}
-.badge{display:inline-flex;align-items:center;gap:5px;background:var(--d-panel);border:1px solid var(--d-line);border-radius:10px;padding:4px 8px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 6px 16px #0008}
+.badge{display:inline-flex;align-items:center;gap:5px;background:var(--d-panel);border:1px solid var(--d-line);border-radius:var(--r-m);padding:4px 8px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 6px 16px #0008}
 .badge.open{color:#ffe17a}
 .pin{display:grid;justify-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;color:#fff;font:inherit}
 .pin .av{width:44px;height:44px;box-shadow:inset 0 0 0 3px var(--ring),0 8px 20px #000a;transition:transform var(--m-in) var(--ease)}
@@ -178,8 +177,8 @@ html.still .lob,html.still .swirl{animation-play-state:paused}
 /* The application card: the site notice, brought up over the map */
 #card{position:absolute;top:16px;right:16px;width:360px;max-height:calc(100% - 32px);overflow:auto;z-index:5;overscroll-behavior:contain;border-radius:var(--r-s)}
 #card .notice-card{box-shadow:0 24px 60px #000c}
-#card h3{font-size:19px;padding-right:36px}
-#card h3:focus-visible{outline:2px dashed var(--notice-ink);outline-offset:4px;box-shadow:none}
+#card h2{font-size:19px;padding-right:36px}
+#card h2:focus-visible{outline:2px dashed var(--notice-ink);outline-offset:4px;box-shadow:none}
 #card .x{position:absolute;top:16px;right:4px;width:44px;height:44px;border:0;border-radius:var(--r-s);background:none;color:var(--notice-ink);font-size:26px;cursor:pointer;z-index:2}
 #card .x:hover{background:#0000001a}
 #card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -189,8 +188,8 @@ html.still .lob,html.still .swirl{animation-play-state:paused}
 #card .btn.alt{border-color:var(--notice-ink);color:var(--notice-ink);background:#fff8}
 #card .tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
 /* The key folds to one strip of colour dots; open it to read the names */
-.legend{position:absolute;left:12px;bottom:12px;background:#171b1ee6;backdrop-filter:blur(6px);color:var(--d-text);border-radius:14px;border:1px solid var(--d-line);font-size:13px;z-index:1;box-shadow:0 8px 20px #0008;max-width:230px}
-.legend summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;font-weight:700;border-radius:14px}
+.legend{position:absolute;left:12px;bottom:12px;background:#171b1ee6;backdrop-filter:blur(6px);color:var(--d-text);border-radius:var(--r-m);border:1px solid var(--d-line);font-size:13px;z-index:1;box-shadow:0 8px 20px #0008;max-width:230px}
+.legend summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;font-weight:700;border-radius:var(--r-m)}
 .legend summary::-webkit-details-marker{display:none}
 .legend summary .dots{display:inline-flex;gap:3px}.legend summary .dot{margin:0;width:10px;height:10px}
 .legend summary .chev{transition:rotate .25s var(--ease-enter)}
@@ -211,11 +210,11 @@ html.still .lob,html.still .swirl{animation-play-state:paused}
 @media(max-width:900px){
  main{grid-template-columns:1fr;grid-template-areas:"top" "stage";--peek:164px}
  #sidebtn{display:none}
- .side{position:fixed;left:0;right:0;bottom:0;z-index:6;height:var(--sheet,var(--peek));border:1px solid var(--d-line);border-bottom:0;border-radius:22px 22px 0 0;box-shadow:0 -14px 40px #000b;transition:height .36s var(--ease-enter)}
+ .side{position:fixed;left:0;right:0;bottom:0;z-index:6;height:var(--sheet,var(--peek));border:1px solid var(--d-line);border-bottom:0;border-radius:var(--r-l) var(--r-l) 0 0;box-shadow:0 -14px 40px #000b;transition:height .36s var(--ease-enter)}
  .side.drag{transition:none}
  .side-in{width:auto}
- .grab{display:flex;flex:none;justify-content:center;align-items:center;width:100%;min-height:36px;padding:0;border:0;border-radius:22px 22px 0 0;background:none;cursor:grab;touch-action:none;color:var(--d-muted)}
- .grab span{width:46px;height:5px;border-radius:9px;background:#5a656c;transition:background var(--m-in)}
+ .grab{display:flex;flex:none;justify-content:center;align-items:center;width:100%;min-height:36px;padding:0;border:0;border-radius:var(--r-l) var(--r-l) 0 0;background:none;cursor:grab;touch-action:none;color:var(--d-muted)}
+ .grab span{width:46px;height:5px;border-radius:999px;background:#5a656c;transition:background var(--m-in)}
  .grab:hover span,.grab:focus-visible span{background:var(--notice)}
  .grab:focus-visible{outline-offset:-3px}
  .find{padding:0 12px 6px}
@@ -227,7 +226,7 @@ html.still .lob,html.still .swirl{animation-play-state:paused}
  .tool{min-height:44px}.tool.icon{width:44px}
  .legend{left:auto;right:10px;top:64px;bottom:auto}
  #card{top:auto;bottom:calc(var(--peek) + 8px);left:8px;right:8px;width:auto;max-height:max(220px,calc(100% - var(--peek) - 170px))}
- #card h3{font-size:17px}
+ #card h2{font-size:17px}
  .maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left{bottom:calc(var(--peek) - 4px)}
  .maplibregl-ctrl-group button{width:44px;height:44px}
  .maplibregl-ctrl-attrib.maplibregl-compact{min-height:44px;padding-right:44px}
@@ -269,12 +268,12 @@ html.still .lob,html.still .swirl{animation-play-state:paused}
 .dbtn.pri{background:var(--d-text);color:#121619;border-color:var(--d-text)}
 .dbtn.pri:hover{background:#fff}
 /* ---- How to use the map: a short step-through ---- */
-#help{width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 20px);padding:0;border:1px solid var(--d-line);border-radius:20px;background:var(--d-side);color:var(--d-text);box-shadow:0 30px 80px #000c;overflow:auto}
+#help{width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 20px);padding:0;border:1px solid var(--d-line);border-radius:var(--r-l);background:var(--d-side);color:var(--d-text);box-shadow:0 30px 80px #000c;overflow:auto}
 #help::backdrop{background:#05080ad0}
 .h-head{display:flex;align-items:center;gap:10px;padding:12px 10px 0 22px}
 .h-head h2{font-family:var(--brand),var(--font);font-weight:800;font-size:21px;margin:0;flex:1;line-height:1.2}
 .h-step{display:grid;grid-template-columns:76px 1fr;gap:18px;padding:14px 22px 18px;min-height:200px;align-content:start}
-.h-ill{width:76px;height:76px;border-radius:20px;background:var(--d-panel);display:grid;place-items:center;color:var(--notice);border:1px solid var(--d-line)}
+.h-ill{width:76px;height:76px;border-radius:var(--r-l);background:var(--d-panel);display:grid;place-items:center;color:var(--notice);border:1px solid var(--d-line)}
 .h-n{font-size:13px;color:var(--d-muted);margin:2px 0 4px;font-weight:700}
 .h-step h3{margin:0 0 8px;font-size:18px;line-height:1.3}
 .h-step p{margin:0 0 8px;color:#cdd4d8}
@@ -282,10 +281,10 @@ html.still .lob,html.still .swirl{animation-play-state:paused}
 .h-key{display:flex;flex-wrap:wrap;gap:6px 12px;margin:4px 0 8px;font-size:13px;color:var(--d-text)}
 .h-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px 16px 22px;border-top:1px solid var(--d-line)}
 .h-dots{display:flex;gap:6px;margin-right:auto}
-.h-dots i{width:8px;height:8px;border-radius:9px;background:#3a434a;transition:width .3s var(--ease-enter),background .3s}
+.h-dots i{width:8px;height:8px;border-radius:999px;background:#3a434a;transition:width .3s var(--ease-enter),background .3s}
 .h-dots i.on{width:22px;background:var(--notice)}
 .h-again{background:none;border:0;color:#ffe17a;font:inherit;font-size:13px;min-height:44px;padding:0 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:480px){.h-step{grid-template-columns:1fr;gap:10px}.h-ill{width:60px;height:60px;border-radius:16px}}
+@media(max-width:480px){.h-step{grid-template-columns:1fr;gap:10px}.h-ill{width:60px;height:60px;border-radius:var(--r-l)}}
 @media (prefers-reduced-motion:reduce){.lob,.swirl,.clu .ripple,.locator::after{animation:none}.locator::after{display:none}#pause{display:none}main,.side,.more,#sidebtn svg{transition:none!important}#splash{display:none}}
 </style></head><body>
 <a class="skip" href="#q" id="skip">Skip to search</a>
@@ -300,7 +299,7 @@ html.still .lob,html.still .swirl{animation-play-state:paused}
 <aside class="side" id="side">
  <div class="side-in">
  <button type="button" class="grab" id="grab"><span></span></button>
- <div class="intro" id="intro"><h1 id="h1">Planning applications in Wales</h1><p id="introtxt">A free map of planning applications from all 22 councils and 3 national parks in Wales. Search a postcode or place, see what is open for comment, and comment on the council's website. <a href="/councils" id="introall">Browse by council</a>.</p></div>
+ <div class="intro" id="intro"><h1 id="h1">Planning applications in Wales</h1><p id="introtxt">A free map of planning applications from all 22 councils and 3 national parks in Wales. <ahref="/councils" id="introall">Browse by council</a>.</p></div>
  <div class="banner" id="banner"></div>
  <div class="find" id="find">
   <label for="q" class="sr" id="qlabel" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></label>
@@ -343,6 +342,7 @@ html.still .lob,html.still .swirl{animation-play-state:paused}
  <div style="padding:0 16px 10px 16px;margin-top:-8px"><button type="button" class="h-again" id="hagain"></button></div>
 </dialog>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="goo" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="7"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -8"/></filter></svg>
+<script src="vendor/maplibre-gl-4.7.1.js"></script>
 <script src="data.js"></script>
 <script src="support.js"></script>
 <link rel="stylesheet" href="account.css"><script src="account.js" defer></script>
@@ -366,20 +366,20 @@ const ICON={Full:'<path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1
  Telecoms:'<path d="M12 9v12M8.5 21L12 9l3.5 12M7.5 5.5a6.5 6.5 0 0 1 9 0M9.8 7.8a3.2 3.2 0 0 1 4.4 0"/>',
  Other:'<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8.5"/>'};
 const ico=(type,size=24)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[type]||ICON.Other}</svg>`;
-const T={en:{title:"Planning Map Cymru",h1:"Planning applications in Wales",introtxt:"A free map of planning applications from all 22 councils and 3 national parks in Wales. Search a postcode or place, see what is open for comment, and comment on the council's website.",introall:"Browse by council",doctitle:"Planning applications in Wales: free map for every council | Planning Map Cymru",about:"Planning Map Cymru is a free map of planning applications in Wales, in Welsh and English. It covers Wales, with data from PlanIt: the map shows the last 12 months, and older applications have their own pages. Search a postcode or place, see what is open for comment, and follow the link to comment on the council's website.",bycouncil:"Applications by council",allwales:"All councils in Wales",sample:"Showing invented sample data, not real applications.",qlabel:"Find applications near you",q:"Postcode, place or reference",qhint:"Type a postcode and press Enter to go there, or type a word to filter the list.",
+const T={en:{title:"Planning Map Cymru",h1:"Planning applications in Wales",introtxt:"A free map of planning applications from all 22 councils and 3 national parks in Wales.",introall:"Browse by council",doctitle:"Planning applications in Wales: free map for every council | Planning Map Cymru",about:"Planning Map Cymru is a free map of planning applications in Wales, in Welsh and English. It covers Wales, with data from PlanIt: the map shows the last 12 months, and older applications have their own pages. Search a postcode or place, see what is open for comment, and follow the link to comment on the council's website.",bycouncil:"Applications by council",allwales:"All councils in Wales",sample:"Showing invented sample data, not real applications.",qlabel:"Find applications near you",q:"Postcode, place or reference",qhint:"Type a postcode and press Enter to go there, or type a word to filter the list.",
   show:"Show me",sort:"Sort by",council:"Council",allc:"All councils",all:"All",open:"Open for comment",newest:"Newest",closing:"Closing soonest",nearest:"Nearest",
   Undecided:"Undecided",Permitted:"Approved",Rejected:"Refused",Withdrawn:"Withdrawn",Other:"Other",n:"applications",n1:"application",
   types:{Full:"Full",Outline:"Outline",Conditions:"Conditions",Heritage:"Heritage",Amendment:"Amendment",Trees:"Trees",Advertising:"Advert",Telecoms:"Telecoms",Other:"Other"},
-  kicker:"Planning application",pagelink:"Page for this application",datato:(n,d)=>`${n}: data to ${d}. PlanIt has nothing newer for this council yet.`,regto:(n,d,c)=>`${n}: PlanIt's data stops earlier, so the newest applications were copied from the council's own register on ${c}. The latest is from ${d}.`,ref:"Reference",close:"Comments close",est:"Estimated. Check with the council.",recv:"Received",type:"Type",view:"View on council website",write:"Write a comment",object:"Lodge a planning objection",objectNote:"Paid letter service from Planning Help. You send the letter yourself.",howto:"How to comment",lang:"Cymraeg",skip:"Skip to search",
+  kicker:"Planning application",pagelink:"Page for this application",datato:(n,d)=>`${n}: data to ${d}. PlanIt has nothing newer for this council yet.`,regto:(n,d,c)=>`${n}: PlanIt's data stops earlier, so the newest applications were copied from the council's own register on ${c}. The latest is from ${d}.`,ref:"Reference",close:"Comments close",est:"Estimated. Check with the council.",recv:"Received",type:"Type",view:"View on council website",write:"Write a comment",object:"Write an objection letter",objectLate:"The comment period may have ended, so the council may not consider a late letter.",objectNote:"Paid letter service from Planning Help. You send the letter yourself.",howto:"How to comment",lang:"Cymraeg",skip:"Skip to search",
   closeCard:"Close",days:n=>n<=0?"Closes today":n===1?"1 day left":n+" days left",closes:"Closes",
   group:n=>n+" in this group",gzoom:"Zoom in",gclear:"Show all",clu:(n,o)=>`${n} applications${o?`, ${o} open for comment`:""}. Show them in the list.`,
   fresh:"Data last updated",approx:"Pins are approximate: some locations come from the postcode, not the exact property.",noloc:"applications have no map location and are not shown.",nopc:"Postcode not found",
   credit:"Planning data from PlanIt, gathered from council registers.",none:"No applications match this search and these filters.",clear:"Clear search and filters",km:"km"},
- cy:{title:"Map Cynllunio Cymru",h1:"Ceisiadau cynllunio yng Nghymru",introtxt:"Map am ddim o geisiadau cynllunio gan bob un o'r 22 cyngor a'r 3 pharc cenedlaethol yng Nghymru. Chwiliwch am god post neu le, gwelwch beth sydd ar agor am sylwadau, a rhowch sylw ar wefan y cyngor.",introall:"Pori fesul cyngor",doctitle:"Ceisiadau cynllunio yng Nghymru: map am ddim i bob cyngor | Map Cynllunio Cymru",about:"Map am ddim o geisiadau cynllunio yng Nghymru, yn Gymraeg ac yn Saesneg, yw Map Cynllunio Cymru. Mae'n cwmpasu Cymru, gyda data gan PlanIt: mae'r map yn dangos y 12 mis diwethaf, ac mae gan geisiadau hŷn eu tudalennau eu hunain. Chwiliwch am god post neu le, gwelwch beth sydd ar agor am sylwadau, a dilynwch y ddolen i roi sylw ar wefan y cyngor.",bycouncil:"Ceisiadau fesul cyngor",allwales:"Pob cyngor yng Nghymru",sample:"Yn dangos data sampl ffug, nid ceisiadau go iawn.",qlabel:"Dod o hyd i geisiadau yn agos atoch",q:"Cod post, lle neu gyfeirnod",qhint:"Teipiwch god post a gwasgwch Enter i fynd yno, neu teipiwch air i hidlo'r rhestr.",
+ cy:{title:"Map Cynllunio Cymru",h1:"Ceisiadau cynllunio yng Nghymru",introtxt:"Map am ddim o geisiadau cynllunio gan bob un o'r 22 cyngor a'r 3 pharc cenedlaethol yng Nghymru.",introall:"Pori fesul cyngor",doctitle:"Ceisiadau cynllunio yng Nghymru: map am ddim i bob cyngor | Map Cynllunio Cymru",about:"Map am ddim o geisiadau cynllunio yng Nghymru, yn Gymraeg ac yn Saesneg, yw Map Cynllunio Cymru. Mae'n cwmpasu Cymru, gyda data gan PlanIt: mae'r map yn dangos y 12 mis diwethaf, ac mae gan geisiadau hŷn eu tudalennau eu hunain. Chwiliwch am god post neu le, gwelwch beth sydd ar agor am sylwadau, a dilynwch y ddolen i roi sylw ar wefan y cyngor.",bycouncil:"Ceisiadau fesul cyngor",allwales:"Pob cyngor yng Nghymru",sample:"Yn dangos data sampl ffug, nid ceisiadau go iawn.",qlabel:"Dod o hyd i geisiadau yn agos atoch",q:"Cod post, lle neu gyfeirnod",qhint:"Teipiwch god post a gwasgwch Enter i fynd yno, neu teipiwch air i hidlo'r rhestr.",
   show:"Dangos",sort:"Trefnu yn ôl",council:"Cyngor",allc:"Pob cyngor",all:"Pob un",open:"Ar agor am sylwadau",newest:"Mwyaf diweddar",closing:"Cau gyntaf",nearest:"Agosaf",
   Undecided:"Heb benderfynu",Permitted:"Cymeradwywyd",Rejected:"Gwrthodwyd",Withdrawn:"Tynnwyd yn ôl",Other:"Arall",n:"cais",n1:"cais",
   types:{Full:"Llawn",Outline:"Amlinellol",Conditions:"Amodau",Heritage:"Treftadaeth",Amendment:"Diwygiad",Trees:"Coed",Advertising:"Hysbyseb",Telecoms:"Telathrebu",Other:"Arall"},
-  kicker:"Cais cynllunio",pagelink:"Tudalen y cais hwn",datato:(n,d)=>`${n}: data hyd at ${d}. Does gan PlanIt ddim byd mwy diweddar i'r cyngor hwn eto.`,regto:(n,d,c)=>`${n}: mae data PlanIt yn dod i ben yn gynharach, felly cafodd y ceisiadau mwyaf diweddar eu copïo o gofrestr y cyngor ei hun ar ${c}. Mae'r diweddaraf yn dyddio o ${d}.`,ref:"Cyfeirnod",close:"Sylwadau'n cau",est:"Amcangyfrif. Gwiriwch gyda'r cyngor.",recv:"Derbyniwyd",type:"Math",view:"Gweld ar wefan y cyngor",write:"Ysgrifennu sylw",object:"Cyflwyno gwrthwynebiad cynllunio",objectNote:"Gwasanaeth llythyr â thâl gan Planning Help, yn Saesneg. Chi sy'n anfon y llythyr.",howto:"Sut i roi sylw",lang:"English",skip:"Neidio i'r chwilio",
+  kicker:"Cais cynllunio",pagelink:"Tudalen y cais hwn",datato:(n,d)=>`${n}: data hyd at ${d}. Does gan PlanIt ddim byd mwy diweddar i'r cyngor hwn eto.`,regto:(n,d,c)=>`${n}: mae data PlanIt yn dod i ben yn gynharach, felly cafodd y ceisiadau mwyaf diweddar eu copïo o gofrestr y cyngor ei hun ar ${c}. Mae'r diweddaraf yn dyddio o ${d}.`,ref:"Cyfeirnod",close:"Sylwadau'n cau",est:"Amcangyfrif. Gwiriwch gyda'r cyngor.",recv:"Derbyniwyd",type:"Math",view:"Gweld ar wefan y cyngor",write:"Ysgrifennu sylw",object:"Ysgrifennu llythyr gwrthwynebu",objectLate:"Efallai fod y cyfnod sylwadau wedi dod i ben, felly mae'n bosibl na fydd y cyngor yn ystyried llythyr hwyr.",objectNote:"Gwasanaeth llythyr â thâl gan Planning Help, yn Saesneg. Chi sy'n anfon y llythyr.",howto:"Sut i roi sylw",lang:"English",skip:"Neidio i'r chwilio",
   closeCard:"Cau",days:n=>n<=0?"Yn cau heddiw":n===1?"1 diwrnod ar ôl":n+" diwrnod ar ôl",closes:"Yn cau",
   group:n=>n+" yn y grŵp hwn",gzoom:"Chwyddo i mewn",gclear:"Dangos y cyfan",clu:(n,o)=>`${n} cais${o?`, ${o} ar agor am sylwadau`:""}. Dangos nhw yn y rhestr.`,
   fresh:"Diweddarwyd y data",approx:"Mae'r pinnau'n fras: daw rhai lleoliadau o'r cod post, nid o'r union eiddo.",noloc:"cais heb leoliad map ac nid ydynt yn cael eu dangos.",nopc:"Heb ganfod y cod post",
@@ -423,6 +423,7 @@ const MIS=["Ion","Chwef","Maw","Ebr","Mai","Meh","Gorff","Awst","Medi","Hyd","Ta
 const day=d=>{const x=d&&new Date(d+"T12:00:00");if(!x||isNaN(x))return d||"";
  return lang==="cy"?x.getDate()+" "+MIS[x.getMonth()]+" "+x.getFullYear():x.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});};
 const noon=new Date();noon.setHours(12,0,0,0);
+const ended=p=>!!p.close&&new Date(p.close+"T12:00:00")<noon,num=n=>n.toLocaleString("en-GB");
 const daysLeft=p=>p.open&&p.close?Math.round((new Date(p.close+"T12:00:00")-noon)/864e5):null;
 const km=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b[1]-a[1])*r,dn=(b[0]-a[0])*r,x=Math.sin(dl/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x));};
 const CLOCK='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
@@ -431,7 +432,9 @@ const CLOCK='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke=
 for(const f of DATA.features){const p=f.properties;
  if(!STATES.includes(p.state))p.state="Other";
  if(!ICON[p.type])p.type="Other";
- p.close_estimated=p.close_estimated===true||p.close_estimated==="true";p.open=p.open?1:0;
+ p.close_estimated=p.close_estimated===true||p.close_estimated==="true";
+ // The data says what was open when it was built, which may be a day or more ago.
+ p.open=p.open&&!ended(p)?1:0;
  if(!p.name)p.name=p.auth+"/"+p.ref;
  // The application's own page: /<council>/applications/<slug>.
  if(!p.page&&p.s&&DATA.areas&&DATA.areas[p.auth])p.page=DATA.areas[p.auth].slug+"/applications/"+p.s;}
@@ -471,12 +474,13 @@ function row(f){const t=T[lang],p=f.properties,dl=daysLeft(p),c=COL[p.state];
 // The count rolls from its old number to the new one.
 let shownN=null,countRaf=0,listKey=null;
 function setCount(n,word){const el=$("n");cancelAnimationFrame(countRaf);
- if(shownN===null||RM||document.hidden||shownN===n){shownN=n;el.textContent=n+" "+word;return;}
+ if(shownN===null||RM||document.hidden||shownN===n){shownN=n;el.textContent=num(n)+" "+word;return;}
  const from=shownN,t0=performance.now();shownN=n;
- const step=now=>{const k=Math.min(1,(now-t0)/450),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(n-from)*e)+" "+word;if(k<1)countRaf=requestAnimationFrame(step);};
+ const step=now=>{const k=Math.min(1,(now-t0)/450),e=1-Math.pow(1-k,3);el.textContent=num(Math.round(from+(n-from)*e))+" "+word;if(k<1)countRaf=requestAnimationFrame(step);};
  countRaf=requestAnimationFrame(step);}
+const introAll=$("introall");   // kept here because the Constraints view replaces the text around it
 function render(){const t=T[lang];document.documentElement.lang=lang;document.title=t.doctitle;
- {const a=$("introall");$("h1").textContent=t.h1;$("introtxt").textContent=t.introtxt+" ";a.textContent=t.introall;a.href=lang==="cy"?"/cy/councils":"/councils";$("introtxt").append(a,".");}
+ {const a=introAll;$("h1").textContent=t.h1;$("introtxt").textContent=t.introtxt+" ";a.textContent=t.introall;a.href=lang==="cy"?"/cy/councils":"/councils";$("introtxt").append(a,".");}
  $("title").textContent=t.title;$("banner").textContent=DATA.sample?t.sample:"";$("q").placeholder=t.q;$("qlabel").textContent=t.qlabel;$("qhint").textContent=t.qhint;
  $("abouttxt").textContent=t.about;$("bycouncil").textContent=t.bycouncil;$("a-all").textContent=t.allwales;{const c=lang==="cy"?"/cy/":"/";$("a-powys").href=c+"powys";$("a-cere").href=c+"ceredigion";$("a-all").href=c+"councils";}
  $("lang").textContent=t.lang;$("lang").lang=lang==="en"?"cy":"en";$("howto").href="/guide?lang="+lang;$("howto").textContent=t.howto;
@@ -488,7 +492,7 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.ti
  $("skip").textContent=t.skip;$("home").href="./?lang="+lang;
  $("l_show").textContent=t.show;$("l_type").textContent=t.type;$("l_sort").textContent=t.sort;$("l_council").textContent=t.council;
  opts($("show"),[["all",t.all],["open",t.open],...STATES.map(s=>[s,t[s]])],show);
- opts($("type"),[["all",t.allt],...TYPES.map(k=>[k,t.types[k]+" ("+TYPEN[k]+")"])],type);
+ opts($("type"),[["all",t.allt],...TYPES.map(k=>[k,t.types[k]+" ("+num(TYPEN[k])+")"])],type);
  opts($("sort"),[["newest",t.newest],["closing",t.closing],["nearest",t.nearest,!here]],sort);
  opts($("council"),[["all",t.allc],...[...COUNCILS].sort((a,b)=>dname(a).localeCompare(dname(b),lang)).map(c=>[c,cname(c)])],council);
  const mf=onMap(),key=show+"|"+type+"|"+council+"|"+text;
@@ -496,7 +500,7 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.ti
  const ids=groupIds||(area&&area.ids),lf=ids?mf.filter(f=>ids.has(f.properties.id)):mf;
  setCount(lf.length,lf.length===1?t.n1:t.n);
  $("group").classList.toggle("on",!!(groupIds||area));$("gzoom").hidden=!groupIds;$("gzoom").textContent=t.gzoom;
- $("gtxt").textContent=groupIds?t.group(lf.length):area?(area.ids?t.inArea(lf.length,area.name):t.near(area.name)):"";
+ $("gtxt").textContent=groupIds?t.group(num(lf.length)):area?(area.ids?t.inArea(num(lf.length),area.name):t.near(area.name)):"";
  $("gclear").textContent=groupIds||(area&&area.ids)?t.gclear:t.unpin;
  const rows=sorted(lf).slice(0,200),lk=sort+"|"+rows.slice(0,12).map(f=>f.properties.id).join(",");
  $("list").innerHTML=rows.map(row).join("");
@@ -506,7 +510,7 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.ti
  $("placestxt").textContent=t.places;$("pause").setAttribute("aria-label",still?t.play:t.pause);$("pause").title=still?t.play:t.pause;
  $("list").hidden=!lf.length;$("empty").hidden=lf.length>0;$("nonetxt").textContent=t.none;$("clear").textContent=t.clear;
  const run=DATA.last_ok_run||"";$("freshsum").textContent=run?t.updated+" "+day(run.slice(0,10))+", "+run.slice(11,16)+" UTC":t.fresh;
- $("freshbody").innerHTML=(DATA.without_location?`<span>${esc(DATA.without_location)} ${t.noloc}</span>`:"")+STALE.map(([c,a])=>`<span>${esc(a.reg_latest?t.regto(lang==="cy"?a.cy||c:a.en||c,day(a.reg_latest),day(a.reg_collected)):t.datato(lang==="cy"?a.cy||c:a.en||c,day(a.max_date)))}</span>`).join("")+`<span>${t.approx}</span><span>${t.credit}</span>`;
+ $("freshbody").innerHTML=(DATA.without_location?`<span>${num(DATA.without_location)} ${t.noloc}</span>`:"")+STALE.map(([c,a])=>`<span>${esc(a.reg_latest?t.regto(lang==="cy"?a.cy||c:a.en||c,day(a.reg_latest),day(a.reg_collected)):t.datato(lang==="cy"?a.cy||c:a.en||c,day(a.max_date)))}</span>`).join("")+`<span>${t.approx}</span><span>${t.credit}</span>`;
  const KEYS=STATES.filter(s=>s!=="Other");
  $("legdots").innerHTML=KEYS.map(s=>`<span class="dot" style="background:${COL[s]}"></span>`).join("")+`<span class="dot" style="background:var(--notice)"></span>`;$("legsum").textContent=t.key;
  $("legbody").innerHTML=KEYS.map(s=>`<div><span class="dot" style="background:${COL[s]}"></span>${t[s]}</div>`).join("")
@@ -551,8 +555,6 @@ function blob(p){const n=p.point_count;let seed=(p.cluster_id%2147483646)+1;cons
  const parts=STATES.filter(s=>p[s]).map(s=>({s,w:p[s]/n})).sort((a,b)=>b.w-a.w),a0=rnd()*6.283;
  const lob=(x,y,r,c)=>`<circle class="lob" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${c}" style="--dx:${(rnd()*16-8).toFixed(1)}px;--dy:${(rnd()*16-8).toFixed(1)}px;--k:${(1+rnd()*.14).toFixed(2)};--t:${(4+rnd()*4).toFixed(1)}s;--d:-${(rnd()*6).toFixed(1)}s"/>`;
  let out=lob(0,0,34,COL[parts[0].s]);
- // Two extra lobes of the main colour keep the outline irregular.
- for(let i=0;i<2;i++){const a=a0+i*3.4+rnd();out+=lob(Math.cos(a)*22,Math.sin(a)*22,20+rnd()*6,COL[parts[0].s]);}
  parts.forEach((q,i)=>{const a=a0+1.3+i*2.1,d=i===0?6:16+(1-q.w)*20,r=15+30*Math.sqrt(q.w);out+=lob(Math.cos(a)*d,Math.sin(a)*d,r,COL[q.s]);});
  return `<svg class="blob" viewBox="-80 -80 160 160" aria-hidden="true"><g filter="url(#goo)"><g class="reach"></g><g class="swirl">${out}</g></g></svg>`;}
 function clusterEl(p,ll){const n=p.point_count,s=Math.round(44+Math.min(34,Math.sqrt(n)*3.2));
@@ -656,7 +658,7 @@ function placeLead(){const card=$("card");if(!sel||card.hidden){lead.setAttribut
 // ---- The application card: brought up with a short rise, its lines following one after another ----
 const locEl=document.createElement("div");locEl.className="locator";
 const locator=new maplibregl.Marker({element:locEl,anchor:"center"});
-// "Lodge a planning objection": a paid letter on objection.planninghelp.cymru (the Planning Help engine).
+// "Write an objection letter": a paid letter on objection.planninghelp.cymru (the Planning Help engine).
 // The button shows only once that letter is on sale there. Add ?objection=1 to this page's address to see it early.
 let OBJECT_ON=new URLSearchParams(location.search).get("objection")==="1";
 if(!OBJECT_ON)fetch("https://app.planninghelp.cymru/api/products").then(r=>r.json()).then(j=>{OBJECT_ON=(j.products||[]).some(x=>x.id==="objection"&&x.payReady);
@@ -666,13 +668,13 @@ function objectUrl(p){const q=new URLSearchParams({ref:p.ref||"",council:p.auth|
  return "https://objection.planninghelp.cymru/?"+q;}
 function fillCard(p){const t=T[lang],dl=daysLeft(p);
  $("card").innerHTML=`<article class="notice-card"><button class="x" type="button" aria-label="${t.closeCard}">×</button>
- <p class="kicker anim">${t.kicker}</p><h3 class="anim" id="cardh" tabindex="-1">${esc(p.desc)}</h3>
+ <p class="kicker anim">${t.kicker}</p><h2 class="anim" id="cardh" tabindex="-1">${esc(p.desc)}</h2>
  <p class="where anim">${esc(p.address||p.town)}</p><div class="tags anim">${tags(p)}</div>
  <dl class="anim"><dt>${t.council}</dt><dd>${esc(p.auth)}</dd><dt>${t.ref}</dt><dd>${esc(p.ref)}</dd><dt>${t.type}</dt><dd>${t.types[p.type]}</dd><dt>${t.recv}</dt><dd>${esc(day(p.start))}</dd>
  ${p.open?`<dt>${t.close}</dt><dd><span class="close">${esc(day(p.close))}</span>${dl!==null?` · ${esc(t.days(dl))}`:""}${p.close_estimated?`<br>${t.est}`:""}</dd>`:""}</dl>
  <div class="acts anim">${/^https?:\/\//i.test(p.url||"")?`<a class="btn" data-council-link="${esc(p.page||p.name)}" href="${esc(p.url)}" target="_blank" rel="noopener">${t.view}</a>`:""}
  ${p.state==="Undecided"&&OBJECT_ON?`<a class="btn alt" href="${esc(objectUrl(p))}">${t.object}</a>`:""}</div>
- ${p.state==="Undecided"&&OBJECT_ON?`<p class="objnote anim">${t.objectNote}</p>`:""}
+ ${p.state==="Undecided"&&OBJECT_ON?`<p class="objnote anim">${t.objectNote}${ended(p)?" "+t.objectLate:""}</p>`:""}
  ${p.page?`<p class="pagelink anim"><a href="${esc((lang==="cy"?"/cy/":"/")+p.page)}">${t.pagelink}</a></p>`:""}</article>`;
  $("card").setAttribute("aria-labelledby","cardh");$("card").querySelector(".x").onclick=closeCard;}
 function openApp(id,{from,keyboard}={}){const f=byId.get(id);if(!f)return;const card=$("card"),was=!card.hidden;if(isSheet()&&sheetAt!=="peek")setSheet("peek");
@@ -684,11 +686,12 @@ function openApp(id,{from,keyboard}={}){const f=byId.get(id);if(!f)return;const 
   lead.animate([{strokeDasharray:"1 1",strokeDashoffset:1},{strokeDasharray:"1 1",strokeDashoffset:0}],{duration:600,delay:180,easing:EASE,fill:"backwards"});}
  lead.setAttribute("pathLength","1");
  if(keyboard)$("cardh").focus();}
-function closeCard(){const card=$("card");if(card.hidden)return;const back=selFrom,done=()=>{card.hidden=true;placeLead();};
+// quiet: the card goes because the view is changing, so focus stays put and nothing is asked.
+function closeCard({quiet}={}){const card=$("card");if(card.hidden)return;const back=quiet?null:selFrom,done=()=>{card.hidden=true;placeLead();};
  sel=null;locator.remove();markSel();lead.setAttribute("d","");
  if(RM)done();else card.animate([{opacity:1,transform:"none"},{opacity:0,transform:"translateY(14px) scale(.98)"}],{duration:180,easing:"ease-in"}).onfinish=done;
  if(back&&back.isConnected)back.focus();
- window.Support?.offer();}
+ if(!quiet)window.Support?.offer();}
 // Pan (never zoom) only when the chosen application is hidden behind the card or off the map.
 function ensureVisible(ll){const c=map.getContainer(),W=c.clientWidth,H=c.clientHeight,mr=c.getBoundingClientRect(),cr=$("card").getBoundingClientRect(),p=map.project(ll);
  const phone=cr.width>W*.8,free=phone?{x0:0,y0:40,x1:W,y1:cr.top-mr.top}:{x0:0,y0:0,x1:cr.left-mr.left,y1:H},pad=phone?40:56;
@@ -873,7 +876,8 @@ $("spskip").onclick=()=>endSplash();$("sphelp").onclick=()=>endSplash(openHelp);
 // Restore the remembered layout: sidebar folded or open, filters shut or open (shut by default on phones).
 {const sv=store.get("pmc-side"),fv=store.get("pmc-find");
  if(sv==="folded")setFold(true,false);
- setFind(fv?fv==="open":!isSheet(),false);
+ // The filters start folded unless there is room for them and a useful length of list.
+ setFind(fv?fv==="open":!isSheet()&&innerHeight>=900,false);
  // Tall screens have room to show the key and the data notes open.
  if(!isSheet()&&innerHeight>=900)$("legend").open=true;if(!isSheet()&&innerHeight>=1000)$("fresh").open=true;
  onLayout();}

@@ -85,12 +85,13 @@ T = {
         "closed": "Comments closed", "decided": "Decided", "status": "Status", "council": "Council",
         "where": "Address", "town": "Town or community",
         "est": "Estimated. Check with the council.", "type": "Type",
-        "view": "View on council website", "onmap": "Show on the map", "object": "Lodge a planning objection", "objnote": "Paid letter service from Planning Help. You send the letter yourself.", "page": "Page for this application",
+        "view": "View on council website", "onmap": "Show on the map", "object": "Write an objection letter", "objnote": "Paid letter service from Planning Help. You send the letter yourself.",
+        "objlate": "The comment period may have ended, so the council may not consider a late letter.",
         "docs": "Read the documents and comment on the council's website",
         "openh": "Open for comment now", "noopen": "None are open for comment at the moment.",
         "recent": "Latest applications", "others": "Other applications in the last 12 months",
         "townsh": "Towns and communities", "counts": "In the last 12 months",
-        "total": "applications", "updated": "Updated", "kicker": "Planning applications",
+        "total": "applications", "updated": "Updated",
         "kicker1": "Planning application",
         "how": "To read the plans and documents, or to comment, use the link to the council's website. "
                "You comment there, not on this site.",
@@ -126,12 +127,13 @@ T = {
         "closed": "Daeth y cyfnod sylwadau i ben", "decided": "Penderfynwyd", "status": "Statws", "council": "Cyngor",
         "where": "Cyfeiriad", "town": "Tref neu gymuned",
         "est": "Amcangyfrif. Gwiriwch gyda'r cyngor.", "type": "Math",
-        "view": "Gweld ar wefan y cyngor", "onmap": "Dangos ar y map", "object": "Cyflwyno gwrthwynebiad cynllunio", "objnote": "Gwasanaeth llythyr â thâl gan Planning Help, yn Saesneg. Chi sy'n anfon y llythyr.", "page": "Tudalen y cais hwn",
+        "view": "Gweld ar wefan y cyngor", "onmap": "Dangos ar y map", "object": "Ysgrifennu llythyr gwrthwynebu", "objnote": "Gwasanaeth llythyr â thâl gan Planning Help, yn Saesneg. Chi sy'n anfon y llythyr.",
+        "objlate": "Efallai fod y cyfnod sylwadau wedi dod i ben, felly mae'n bosibl na fydd y cyngor yn ystyried llythyr hwyr.",
         "docs": "Darllen y dogfennau a rhoi sylw ar wefan y cyngor",
         "openh": "Ar agor am sylwadau nawr", "noopen": "Nid oes yr un ar agor am sylwadau ar hyn o bryd.",
         "recent": "Y ceisiadau diweddaraf", "others": "Ceisiadau eraill yn y 12 mis diwethaf",
         "townsh": "Trefi a chymunedau", "counts": "Yn y 12 mis diwethaf",
-        "total": "cais", "updated": "Diweddarwyd", "kicker": "Ceisiadau cynllunio",
+        "total": "cais", "updated": "Diweddarwyd",
         "kicker1": "Cais cynllunio",
         "how": "I ddarllen y cynlluniau a'r dogfennau, neu i roi sylw, dilynwch y ddolen i wefan y cyngor. "
                "Yno rydych chi'n rhoi sylw, nid ar y wefan hon.",
@@ -189,8 +191,8 @@ def town_label(town, lang):
 
 def n_apps(n, lang):
     if lang == "cy":
-        return f"{n} cais" if n == 1 else f"{n} o geisiadau"
-    return f"{n} application" if n == 1 else f"{n} applications"
+        return f"{n} cais" if n == 1 else f"{n:,} o geisiadau"
+    return f"{n} application" if n == 1 else f"{n:,} applications"
 
 
 def name_of(a, lang):
@@ -240,12 +242,13 @@ def head(lang, key, title, desc, ld, noindex=False):
 
 def foot(lang, support=True):
     # support.js asks keen users for support; the Worker adds it to application pages itself.
+    # closed.js marks listed applications whose closing date has passed since the page was built.
     t, q = T[lang], ("?lang=cy" if lang == "cy" else "")
     return f"""<footer class="foot muted">
 <p><a href="/{q}">{e(t["map"])}</a> · <a href="{path_for("councils", lang)}">{e(t["allc"])}</a> · <a href="/guide{q}">{e(t["guide"])}</a> · <a href="/privacy{q}">{e(t["privacy"])}</a></p>
 <p>{e(t["credit"])} <a href="https://www.planit.org.uk/" rel="noopener">PlanIt</a>. {e(t["by"])}: <a href="https://planninghelp.cymru/">planninghelp.cymru</a></p>
 </footer>
-</main>{'<script src="/support.js" defer></script>' if support else ''}</body></html>
+</main>{'<script src="/support.js" defer></script><script src="/closed.js" defer></script>' if support else ''}</body></html>
 """
 
 
@@ -293,8 +296,8 @@ def counts_block(lang, feats):
     for f in feats:
         by[f["properties"]["state"]] += 1
     n_open = sum(1 for f in feats if f["properties"]["open"])
-    items = [f'<li><span class="tag notice">{e(t["open"])}</span> <b>{n_open}</b></li>'] + [
-        f'<li><span class="tag st-{s}">{e(t["st"][s])}</span> <b>{by[s]}</b></li>' for s in STATES if by[s]]
+    items = [f'<li><span class="tag notice">{e(t["open"])}</span> <b>{n_open:,}</b></li>'] + [
+        f'<li><span class="tag st-{s}">{e(t["st"][s])}</span> <b>{by[s]:,}</b></li>' for s in STATES if by[s]]
     return f'<h2>{e(t["counts"])}: {e(n_apps(len(feats), lang))}</h2>\n<ul class="counts">{"".join(items)}</ul>\n'
 
 
@@ -302,30 +305,37 @@ def app_item(lang, f):
     t, p = T[lang], f["properties"]
     q = "&lang=cy" if lang == "cy" else ""
     where = p.get("address") or p.get("town") or ""
+    title = e(p["desc"] or p["ref"])
+    council = (f'<a data-council-link="{e(p.get("page") or p["name"])}" href="{e(p["url"])}" rel="noopener" target="_blank">%s</a>'
+               if re.match(r"^https?://", p.get("url") or "", re.I) else "")
+    if p.get("page"):
+        title = f'<a href="{path_for(p["page"], lang)}">{title}</a>'
+    tag = f'<span class="tag st-{p["state"]}">{e(t["st"][p["state"]])}</span>'
+    if not p["open"]:
+        # One short row: the rest is on the application's own page, or the council's if it has none.
+        if council and not p.get("page"):
+            title = council.replace("%s", title)
+        line = " · ".join(e(x) for x in (p["ref"], fmt_day(p.get("start"), lang), where) if x)
+        return f'<li class="app line"><h3>{title}</h3><p class="where">{line}</p><p class="tags">{tag}</p></li>\n'
     rows = [f'<dt>{e(t["ref"])}</dt><dd>{e(p["ref"])}</dd>',
             f'<dt>{e(t["type"])}</dt><dd>{e(t["types"].get(p["type"], t["types"]["Other"]))}</dd>',
             f'<dt>{e(t["recv"])}</dt><dd>{e(fmt_day(p.get("start"), lang))}</dd>']
-    if p["open"] and p.get("close"):
-        rows.append(f'<dt>{e(t["close"])}</dt><dd><b>{e(fmt_day(p["close"], lang))}</b>'
+    until = ""
+    if p.get("close"):
+        until = f' data-close="{e(p["close"])}"'      # site/closed.js checks this against today
+        rows.append(f'<dt class="closes">{e(t["close"])}</dt><dd><b>{e(fmt_day(p["close"], lang))}</b>'
                     + (f'<br>{e(t["est"])}' if p.get("close_estimated") else "") + "</dd>")
-    tags = (f'<span class="tag notice">{e(t["open"])}</span> ' if p["open"] else "") + \
-           f'<span class="tag st-{p["state"]}">{e(t["st"][p["state"]])}</span>'
     acts = []
-    if p.get("page"):
-        acts.append(f'<a href="{path_for(p["page"], lang)}">{e(t["page"])}</a>')
-    if re.match(r"^https?://", p.get("url") or "", re.I):
-        acts.append(f'<a data-council-link="{e(p.get("page") or p["name"])}" href="{e(p["url"])}" rel="noopener" target="_blank">{e(t["view"])}</a>')
+    if council:
+        acts.append(council.replace("%s", e(t["view"])))
     if f.get("geometry"):
         acts.append(f'<a href="/?app={quote(p["name"], safe="")}{q}">{e(t["onmap"])}</a>')
-    title = e(p["desc"] or p["ref"])
-    if p.get("page"):
-        title = f'<a href="{path_for(p["page"], lang)}">{title}</a>'
-    return (f'<li class="app"><h3>{title}</h3>\n<p class="where">{e(where)}</p>'
-            f'<p class="tags">{tags}</p>\n<dl>{"".join(rows)}</dl>\n<p class="acts">{" · ".join(acts)}</p></li>\n')
+    return (f'<li class="app"{until}><h3>{title}</h3>\n<p class="where">{e(where)}</p>'
+            f'<p class="tags"><span class="tag notice">{e(t["open"])}</span> {tag}</p>\n<dl>{"".join(rows)}</dl>\n<p class="acts">{" · ".join(acts)}</p></li>\n')
 
 
 def app_list(lang, feats):
-    return '<ul class="apps">\n' + "".join(app_item(lang, f) for f in feats) + "</ul>\n"
+    return f'<ul class="apps" data-closed="{e(T[lang]["closed"])}">\n' +"".join(app_item(lang, f) for f in feats) + "</ul>\n"
 
 
 def by_newest(feats):
@@ -385,7 +395,6 @@ def council_page(lang, a, info, feats, towns, years, run, updated):
                 f"Ceisiadau cynllunio {a['in_cy']}, Cymru, ar Fap Cynllunio Cymru. Nid oes ceisiadau wedi'u rhestru eto.")
         intro = (f"Ceisiadau cynllunio i {a['soft_cy']} yn y 12 mis diwethaf, fesul statws, gyda'r rhai sydd ar agor "
                  f"am sylwadau yn gyntaf. {t['how']}")
-    off = a["official_cy"] if lang == "cy" else a["official_en"]
     url = BASE + path_for(key, lang)
     nav, bc = crumbs(lang, [(t["councils"], path_for("councils", lang)), (auth, path_for(key, lang))])
     nodes = [{"@type": "CollectionPage", "@id": url, "url": url, "name": title, "description": desc,
@@ -397,7 +406,7 @@ def council_page(lang, a, info, feats, towns, years, run, updated):
         nodes.append(dataset(lang, dname, desc, url, feats, f"{auth}, {'Wales' if lang == 'en' else 'Cymru'}",
                              bbox(feats), updated))
     out = [head(lang, key, title, desc, graph(*nodes), noindex=not indexable), nav,
-           f'<p class="kicker-line muted">{e(t["kicker"])} · {e(off)}</p>\n<h1>{e(h1)}</h1>\n', stale_note(lang, a, info)]
+           f'<h1>{e(h1)}</h1>\n', stale_note(lang, a, info)]
     if not n:
         out.append(f'<p class="lede">{e("There are no applications from the last 12 months from " + a["official_en"] + " on the map yet." if lang == "en" else "Nid oes ceisiadau o’r 12 mis diwethaf gan " + a["soft_cy"] + " ar y map eto.")}</p>\n')
         out.append(years_block(lang, key, years))
@@ -413,7 +422,7 @@ def council_page(lang, a, info, feats, towns, years, run, updated):
     out.append(f'<p><a class="btn" href="/?council={quote(a["planit"])}{"&lang=cy" if lang == "cy" else ""}">{e(t["map"])}</a></p>\n')
     out.append(counts_block(lang, feats))
     opn = by_closing([f for f in feats if f["properties"]["open"]])
-    out.append(f'<h2 id="open">{e(t["openh"])} ({len(opn)})</h2>\n')
+    out.append(f'<h2 id="open">{e(t["openh"])} ({len(opn):,})</h2>\n')
     out.append(app_list(lang, opn) if opn else f'<p>{e(t["noopen"])}</p>\n')
     if towns:
         out.append(f'<h2 id="towns">{e(t["townsh"])}</h2>\n<ul class="towns">')
@@ -452,10 +461,10 @@ def town_page(lang, a, town, feats, years, run):
                 "inLanguage": lang, "isPartOf": SITE_REF, "publisher": {"@id": ORG["@id"]}, "breadcrumb": bc,
                 "about": {"@type": "Place", "name": f"{town}, {auth}"}})
     out = [head(lang, key, title, desc, ld), nav,
-           f'<p class="kicker-line muted">{e(t["kicker"])} · {e(auth)}</p>\n<h1>{e(h1)}</h1>\n',
+           f'<h1>{e(h1)}</h1>\n',
            f'<p class="lede">{e(intro)}</p>\n', updated_line(lang, run), counts_block(lang, feats)]
     opn = by_closing([f for f in feats if f["properties"]["open"]])
-    out.append(f'<h2 id="open">{e(t["openh"])} ({len(opn)})</h2>\n')
+    out.append(f'<h2 id="open">{e(t["openh"])} ({len(opn):,})</h2>\n')
     out.append(app_list(lang, opn) if opn else f'<p>{e(t["noopen"])}</p>\n')
     rest = by_newest([f for f in feats if not f["properties"]["open"]])[:max(0, TOWN_MAX - len(opn))]
     if rest:
@@ -506,7 +515,7 @@ def councils_page(lang, live, all_feats, areas, run, updated):
                 "the ones open for comment and its towns, or search a postcode on the map.")
         cols = ("Planning authority", "Last 12 months", "Open for comment", "Latest received")
         open_note = "Open for comment counts use estimated closing dates. Always check the date on the council's website."
-        links = (f'<p><a class="btn" href="/">Search the map</a> <a class="btn alt" href="/guide">How to comment</a></p>\n')
+        links = (f'<p class="btns"><a class="btn" href="/">Search the map</a> <a class="btn alt" href="/guide">How to comment</a></p>\n')
     else:
         more = ("Mae pob cyngor yn penderfynu ceisiadau cynllunio yn ei ardal ei hun, ac eithrio yn y tri pharc cenedlaethol, "
                 "lle mae awdurdod y parc cenedlaethol yn eu penderfynu. Dewiswch awdurdod i weld ei geisiadau diweddaraf, "
@@ -514,7 +523,7 @@ def councils_page(lang, live, all_feats, areas, run, updated):
         cols = ("Awdurdod cynllunio", "12 mis diwethaf", "Ar agor am sylwadau", "Derbyniwyd ddiwethaf")
         open_note = ("Mae'r niferoedd sydd ar agor am sylwadau yn defnyddio dyddiadau cau amcangyfrifedig. "
                      "Gwiriwch y dyddiad ar wefan y cyngor bob amser.")
-        links = (f'<p><a class="btn" href="/?lang=cy">Chwilio\'r map</a> <a class="btn alt" href="/guide?lang=cy">Sut i roi sylw</a></p>\n')
+        links = (f'<p class="btns"><a class="btn" href="/?lang=cy">Chwilio\'r map</a> <a class="btn alt" href="/guide?lang=cy">Sut i roi sylw</a></p>\n')
     out = [head(lang, "councils", title, desc, ld), nav, f'<h1>{e(h1)}</h1>\n<p class="lede">{e(intro)}</p>\n',
            f'<p>{e(more)}</p>\n', links, updated_line(lang, run)]
     for kind in ("council", "park"):
