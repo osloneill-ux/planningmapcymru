@@ -105,3 +105,14 @@ Tests: `node --test tests/*.test.mjs` and `python3 -m unittest discover tests`.
   changes status or is about to close. Every email has an unsubscribe link.
 - Tests: `node --experimental-detect-module --test test/` (KV and Resend are mocked; no emails
   are sent).
+
+## Blog
+
+`https://map.planninghelp.cymru/blog`. 40 posts, English only, in `blog/posts/` in the order they go out.
+`.github/workflows/blog.yml` publishes the next one twice a day until none are left.
+
+- To change a post, edit its file in `blog/posts/` and commit to `main`. Published posts are rebuilt.
+- `{topic.hmo.n}` and similar are figures from `blog/stats.json`, worked out by `blog/stats.py` from `planning.db`.
+- To pause: GitHub > Actions > Blog posts > "..." > Disable workflow.
+- Posts that name Lle Architects carry a line saying the two are connected (`DISCLOSURE` in `build_blog.py`). Keep it.
+- To make the name a link once its site is live, set `LLE_URL` in `build_blog.py`.

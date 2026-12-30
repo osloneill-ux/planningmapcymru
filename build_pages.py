@@ -245,7 +245,7 @@ def foot(lang, support=True):
     # closed.js marks listed applications whose closing date has passed since the page was built.
     t, q = T[lang], ("?lang=cy" if lang == "cy" else "")
     return f"""<footer class="foot muted">
-<p><a href="/{q}">{e(t["map"])}</a> · <a href="{path_for("councils", lang)}">{e(t["allc"])}</a> · <a href="/guide{q}">{e(t["guide"])}</a> · <a href="/privacy{q}">{e(t["privacy"])}</a></p>
+<p><a href="/{q}">{e(t["map"])}</a> · <a href="{path_for("councils", lang)}">{e(t["allc"])}</a> · <a href="/guide{q}">{e(t["guide"])}</a>{'' if lang == "cy" else ' · <a href="/blog">Blog</a>'} · <a href="/privacy{q}">{e(t["privacy"])}</a></p>
 <p>{e(t["credit"])} <a href="https://www.planit.org.uk/" rel="noopener">PlanIt</a>. {e(t["by"])}: <a href="https://planninghelp.cymru/">planninghelp.cymru</a></p>
 </footer>
 </main>{'<script src="/support.js" defer></script><script src="/closed.js" defer></script>' if support else ''}</body></html>
