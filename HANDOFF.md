@@ -140,7 +140,7 @@ screen, no street addresses) that don't fit a map tool. Node 22 for those script
 - Workers AI (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`), Google sign-in required, 5 letters per
   person per day, 60 per day in total, 3 a minute per IP. KV namespace `planningmapcymru-usage`.
 - Waiting on Oliver: Google OAuth client and three Worker secrets (`GOOGLE_CLIENT_ID`,
-  `GOOGLE_CLIENT_SECRET`, `SESSION_SECRET`); README "Letter writer" has the steps.
+  `GOOGLE_CLIENT_SECRET`, `SESSION_SECRET`); SETUP.md "Letter writer" has the steps.
 - Email sign-in (Resend) deferred until there is a sending domain.
 
 ## Findings
@@ -274,7 +274,7 @@ To add a new file of council records:
 
 ## Supporters (19 December 2026, branch `feature/supporters`)
 - Oliver asked for a thank-you after 15 applications and a paywall after 30, on the link to the
-  council's site only. The map stays free. £6 a month or £50 for 12 months. README "Supporters" has the setup.
+  council's site only. The map stays free. £6 a month or £50 for 12 months. SETUP.md "Supporters" has the setup.
 - The council link carries `data-council-link` in three places: the map card, the application pages
   (`worker/pages.js`) and the council and town pages (`build_pages.py`, so they change at the next nightly run).
 - The count is per browser and never resets. The wall is a nudge: the data is public.
