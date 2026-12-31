@@ -216,7 +216,7 @@ screen, no street addresses) that don't fit a map tool. Node 22 for those script
   calendar months for all of Wales together, newest first, back to `BACKFILL_FROM` (default
   2015-01-01). The cursor is the one row in the `backfill` table (`done_to` = oldest date fully
   done, plus the month and page in progress). Stops 30 minutes before 06:00 UK, at 250 requests,
-  at `--max-minutes`, on a 403, CAPTCHA or repeated 429. Tests: `test/test_planit_update.py`
+  at `--max-minutes`, on a CAPTCHA, repeated 429, or a 403 that two more tries do not clear. Tests: `test/test_planit_update.py`
   (pretend PlanIt and clock; no requests).
 - Repository variables: `BACKFILL` (`on`/`off`, default on), `BACKFILL_FROM` and
   `BACKFILL_PER_NIGHT` (default 40; about 2 nights for the last 12 months, 24 back to 2015). The manual run

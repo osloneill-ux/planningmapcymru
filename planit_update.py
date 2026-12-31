@@ -22,7 +22,8 @@ A nightly run does three things, in this order, and stops early if it runs out o
 PlanIt's rules, which this script enforces and which must not be loosened:
 - requests only between 18:00 and 06:00 UK time (the run stops STOP_MARGIN minutes before 06:00)
 - DELAY (60 s) between requests, MAX_REQUESTS (250) at most per run, a User-Agent with a contact email
-- on a 403, a CAPTCHA or repeated 429s: stop at once and tell Oliver; never work around a block
+- on a 403 (PlanIt's are temporary): wait, then try again, at most RETRIES_403 times
+- on a CAPTCHA, repeated 403s or repeated 429s: stop at once and tell Oliver; never work around a block
 """
 import argparse, json, os, sqlite3, sys, time
 from datetime import date, datetime, timedelta
@@ -46,6 +47,7 @@ UK = ZoneInfo("Europe/London")
 PAGE_SIZE = int(os.environ.get("PLANIT_PAGE_SIZE", "500"))
 DELAY = 60               # seconds between requests (PlanIt guideline)
 MAX_REQUESTS = 250       # per run, everything together; PlanIt guideline is about 300 a day
+RETRIES_403 = 2          # tries after a 403, each after Retry-After or 5 minutes; they count as requests
 SAFETY = 10              # requests the area check and backfill always leave unused
 STOP_MARGIN = 30         # minutes before 06:00 UK time when the run stops asking
 REQUEST_ALLOWANCE = 120  # seconds allowed for one request (PlanIt can take up to 45 s to answer)
@@ -108,7 +110,7 @@ UPSERT = (f"INSERT INTO applications ({', '.join(COLS)}) VALUES ({', '.join(':' 
 
 
 class Refused(Exception):
-    """PlanIt refused (403, CAPTCHA, repeated 429): stop everything and tell Oliver."""
+    """PlanIt refused (CAPTCHA, repeated 403 or 429): stop everything and tell Oliver."""
 
 
 class BadRequest(Exception):
@@ -162,7 +164,7 @@ class Client:
         return None
 
     def get(self, params, url=BASE, reserve=0):
-        rate_limited = 0
+        rate_limited = forbidden = 0
         while True:
             why = self.room(reserve)
             if why:
@@ -178,15 +180,18 @@ class Client:
                 rate_limited += 1
                 if rate_limited >= 2:
                     raise Refused("repeated 429s from PlanIt - stop and contact PlanIt; do not retry or work around it")
+            if r.status_code == 403:
+                forbidden += 1
+                if forbidden > RETRIES_403 or "captcha" in r.text.lower():
+                    raise Refused("403 from PlanIt - stop and contact PlanIt; do not retry again or work around it")
+            if r.status_code in (403, 429):
                 try:
                     wait = int(r.headers.get("Retry-After", 300))
                 except ValueError:
                     wait = 300
-                print(f"  429 received, waiting {wait}s")
+                print(f"  {r.status_code} received, waiting {wait}s")
                 self.sleep(wait)
                 continue
-            if r.status_code == 403:
-                raise Refused("403 from PlanIt - stop and contact PlanIt; do not retry or work around it")
             if r.status_code == 400:
                 try:
                     msg = r.json().get("error", r.text[:300])
