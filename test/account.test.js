@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import worker from "../worker/index.js";
 import { runAlerts, renderEmail, cleanEmail } from "../worker/account.js";
 import { accountId, sign } from "../worker/auth.js";
+import { fakeCounters } from "../tests/counters.mjs";
 
 const ORIGIN = "https://map.planninghelp.cymru";
 
@@ -29,7 +30,7 @@ let env, mails, realFetch = globalThis.fetch;
 beforeEach(() => {
   mails = [];
   env = {
-    USAGE: memoryKV(),
+    USAGE: memoryKV(), COUNTERS: fakeCounters(),
     SESSION_SECRET: "test-secret-test-secret-test-secret",
     GOOGLE_CLIENT_ID: "gid", GOOGLE_CLIENT_SECRET: "gsecret",
     RESEND_API_KEY: "re_test", EMAIL_FROM: "Planning Map Cymru <hello@planninghelp.cymru>",
@@ -243,6 +244,12 @@ test("sign out clears the cookie", async () => {
   assert.match(r.headers.get("set-cookie"), /Max-Age=0/);
 });
 
+test("sign out never sends people to another website", async () => {
+  const to = async (next) => new URL((await worker.fetch(new Request("https://map.test/auth/logout?next=" + encodeURIComponent(next)), {})).headers.get("location"), "https://map.test/").href;
+  for (const bad of ["https://evil.test/", "//evil.test", "/\\evil.test", "/\t/evil.test", "/\n/evil.test", "/\r/evil.test"]) assert.equal(await to(bad), "https://map.test/", JSON.stringify(bad));
+  assert.equal(await to("/guide?lang=cy"), "https://map.test/guide?lang=cy");
+});
+
 test("email updates: switched off by ALERTS=false", async () => {
   env.ALERTS = "false";
   const { cookie } = await signInByEmail();
@@ -300,4 +307,15 @@ test("letter writer keeps working (draft needs sign-in, either method)", async (
   const { cookie } = await signInByEmail();
   const r = await req("/api/draft", { method: "POST", body, cookie });
   assert.equal(r.status, 200);
+});
+
+test("guesses and code requests sent all at once still count one by one", async () => {
+  const post = (path, body, i = 0) => req("/auth/email/" + path, { method: "POST", body, ip: "7.7.7." + i });
+  await post("start", { email: "p@example.org" });
+  const code = codeFrom(mails[0]) === "000000" ? "111111" : "000000";
+  const guesses = await Promise.all(Array.from({ length: 50 }, (_, i) => post("verify", { email: "p@example.org", code }, i)));
+  const heard = (await Promise.all(guesses.map(async (r) => [r.status, (await r.json()).error]))).filter(([status, error]) => status === 400 && error !== "expired");
+  assert.equal(heard.length, 5);
+  const starts = await Promise.all(Array.from({ length: 20 }, (_, i) => post("start", { email: "q@example.org" }, i)));
+  assert.equal(starts.filter((r) => r.status === 200).length, 5);
 });

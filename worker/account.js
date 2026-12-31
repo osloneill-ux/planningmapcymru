@@ -18,7 +18,8 @@
 // Kept in KV (USAGE), key "user:<id>" (see auth.js): email, first and last use, sign-in methods,
 // letters drafted, saved application ids with the status and closing date last seen, the email-updates
 // choice and its language. Expires 12 months after last use. Sign-in codes ("code:<id>") are stored
-// only as a hash and expire after 10 minutes; rate-limit counters expire after an hour.
+// only as a hash and expire after 10 minutes. Request and wrong-guess counts are in Durable Objects
+// (counter.js) and expire after an hour or less.
 //
 // Settings: RESEND_API_KEY (secret, from resend.com) and EMAIL_FROM (var). Without both, the
 // "Email me a code" option is hidden and only Google is offered. ALERTS (var) "true" turns on the
@@ -26,6 +27,7 @@
 
 import { currentUser, sign, touchUser, readUser, putUser, accountId, normEmail, setCookie, SESSION_COOKIE, SESSION_DAYS, configured as googleReady } from "./auth.js";
 import { supportStatus, endSupport } from "./support.js";
+import { take } from "./counter.js";
 
 const CODE_TTL = 600;          // a code works for 10 minutes
 const CODE_TRIES = 5;          // wrong guesses allowed per code
@@ -75,12 +77,7 @@ export function sameOrigin(request) {
   return request.headers.get("sec-fetch-site") === "same-origin";
 }
 
-async function limit(env, key, max, ttl) {
-  const n = Number(await env.USAGE.get(key)) || 0;
-  if (n >= max) return false;
-  await env.USAGE.put(key, String(n + 1), { expirationTtl: ttl });
-  return true;
-}
+const limit = async (env, key, max, ttl) => (await take(env, key, max, ttl)) > 0;
 
 // ---- Email: the Planning Help look, branded Planning Map Cymru, in both languages ----
 // blocks: [{ lang, lines: [..], items: [{ title, lines: [..], url }], button: { label, url } }]
@@ -220,7 +217,7 @@ export async function handleAccount(request, env, url = new URL(request.url), fe
       return json({ error: "too_many" }, 429);
     }
     const code = newCode();
-    await env.USAGE.put("code:" + id, JSON.stringify({ hash: await codeHash(env, id, code), tries: 0 }), { expirationTtl: CODE_TTL });
+    await env.USAGE.put("code:" + id, JSON.stringify({ hash: await codeHash(env, id, code) }), { expirationTtl: CODE_TTL });
     const blocks = lang === "cy" ? [CODE_MAIL.cy(code), CODE_MAIL.en(code)] : [CODE_MAIL.en(code), CODE_MAIL.cy(code)];
     const subject = lang === "cy" ? `${code} yw eich cod mewngofnodi / is your sign-in code` : `${code} is your sign-in code / yw eich cod mewngofnodi`;
     const ok = await sendEmail(env, email, subject, blocks);
@@ -236,12 +233,11 @@ export async function handleAccount(request, env, url = new URL(request.url), fe
     let rec = null;
     try { rec = JSON.parse((await env.USAGE.get("code:" + id)) || "null"); } catch {}
     if (!rec) return json({ error: "expired" }, 400);
-    if (rec.tries >= CODE_TRIES) { await env.USAGE.delete("code:" + id); return json({ error: "too_many_tries" }, 429); }
+    const go = await take(env, "try:" + rec.hash, CODE_TRIES, CODE_TTL);
+    if (!go) { await env.USAGE.delete("code:" + id); return json({ error: "too_many_tries" }, 429); }
     if (!same(rec.hash, await codeHash(env, id, code))) {
-      rec.tries++;
-      if (rec.tries >= CODE_TRIES) await env.USAGE.delete("code:" + id);
-      else await env.USAGE.put("code:" + id, JSON.stringify(rec), { expirationTtl: CODE_TTL });
-      return json({ error: rec.tries >= CODE_TRIES ? "too_many_tries" : "wrong_code" }, 400);
+      if (go >= CODE_TRIES) await env.USAGE.delete("code:" + id);
+      return json({ error: go >= CODE_TRIES ? "too_many_tries" : "wrong_code" }, 400);
     }
     await env.USAGE.delete("code:" + id); // single use
     const now = Math.floor(Date.now() / 1000);
@@ -263,7 +259,7 @@ export async function handleAccount(request, env, url = new URL(request.url), fe
     try { await endSupport(env, normEmail(user.email), id, fetchImpl); } catch (e) { console.error("Could not end support:", e.message); return json({ error: "support_failed" }, 502); }
     const old = user.sub && user.sub !== id ? user.sub : null;
     const day = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
-    const keys = ["user:" + id, "code:" + id, "rl:code:" + id, "u:" + id + ":" + day(0), "u:" + id + ":" + day(1)];
+    const keys = ["user:" + id, "code:" + id, "u:" + id + ":" + day(0), "u:" + id + ":" + day(1)];
     if (old) keys.push("user:" + old, "u:" + old + ":" + day(0), "u:" + old + ":" + day(1));
     for (const k of keys) await env.USAGE.delete(k);
     return json({ deleted: true }, 200, [setCookie(SESSION_COOKIE, "", 0)]);

@@ -63,8 +63,8 @@ export function cookie(request, name) {
 export const setCookie = (name, value, maxAge) =>
   `${name}=${encodeURIComponent(value)}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
 
-// Only same-site paths, never another website.
-const safeNext = (n) => (typeof n === "string" && n.startsWith("/") && !n.startsWith("//") && !n.includes("\\") ? n : "/");
+// Only same-site paths, never another website. Browsers drop tabs and line breaks, so "/<tab>/evil.com" would become "//evil.com".
+const safeNext = (n) => (typeof n === "string" && n.startsWith("/") && !n.startsWith("//") && !/[\x00-\x1f\\]/.test(n) ? n : "/");
 
 export const configured = (env) => !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && env.SESSION_SECRET);
 
