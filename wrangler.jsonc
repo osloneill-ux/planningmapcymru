@@ -5,6 +5,8 @@
 // planning.db and the Python scripts are outside site/, so they are never served.
 {
   "name": "planningmapcymru",
+  // Cloudflare's builds of pull requests need this. Left empty, so they get none of the live site's data or settings.
+  "previews": {},
   "main": "./worker/index.js",
   "compatibility_date": "2026-12-09",
   "assets": {
@@ -77,6 +79,9 @@
   "kv_namespaces": [
     { "binding": "USAGE", "id": "6173bbf2a3f34e288c57c1ae45d70338" }
   ],
+  // Counts sign-in codes and wrong guesses (worker/counter.js).
+  "durable_objects": { "bindings": [{ "name": "COUNTERS", "class_name": "Counter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }],
   // At most 3 drafts a minute from one internet address.
   "ratelimits": [
     { "name": "LIMITER", "namespace_id": "4101", "simple": { "limit": 3, "period": 60 } }
@@ -120,6 +125,7 @@
       "workers_dev": true,
       "ai": { "binding": "AI" },
       "kv_namespaces": [{ "binding": "USAGE" }],
+      "durable_objects": { "bindings": [{ "name": "COUNTERS", "class_name": "Counter" }] },
       "ratelimits": [
         { "name": "LIMITER", "namespace_id": "4102", "simple": { "limit": 3, "period": 60 } }
       ],

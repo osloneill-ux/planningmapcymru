@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import worker from "../worker/index.js";
+import { fakeCounters } from "../tests/counters.mjs";
 
 const port = +(process.argv[2] || 8788);
 const root = path.resolve(process.argv[3] || fileURLToPath(new URL("../site", import.meta.url)));
@@ -26,6 +27,7 @@ const env = {
     return new Response(fs.readFileSync(f), { headers: { "content-type": types[path.extname(f)] || "application/octet-stream" } });
   } },
   USAGE: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); }, delete: async (k) => { kv.delete(k); } },
+  COUNTERS: fakeCounters(),
   DAILY_CAP: "60", USER_DAILY_CAP: "5", ALERTS: "false",
   // Sign-in and payments can be tried against stand-in servers by setting these in the terminal.
   ...Object.fromEntries(["SESSION_SECRET", "RESEND_API_KEY", "EMAIL_FROM", "EMAIL_API_URL", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "STRIPE_API_URL"].filter((k) => process.env[k]).map((k) => [k, process.env[k]])),
