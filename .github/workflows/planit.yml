@@ -4,7 +4,7 @@ name: Nightly PlanIt update
 # requests (40 by default) collecting older applications, one month at a time for the whole of
 # Wales, newest month first.
 # PlanIt's rules are kept by planit_update.py: 60 s between requests, at most 250 a night, only
-# between 18:00 and 06:00 UK time, and it stops at once if PlanIt refuses (403).
+# between 18:00 and 06:00 UK time, and it stops if PlanIt keeps refusing (two more tries after a 403).
 #
 # Switches (GitHub: Settings > Secrets and variables > Actions > Variables):
 #   BACKFILL       "on" (the default) or "off" to stop collecting older applications

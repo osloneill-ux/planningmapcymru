@@ -273,12 +273,28 @@ class TestCursor(Base):
 
 
 class TestRefusal(Base):
-    def test_403_stops_everything(self):
+    def refuse(self, fail):
         clock = Clock(night())
-        fake = FakePlanIt(clock, make_records(date(2026, 1, 1), date(2026, 12, 10), 30, recent=date(2026, 12, 9)),
-                          fail={2: FakeResponse(403, {}, text="Forbidden")})
-        with self.assertRaises(pu.Refused):
-            pu.nightly(self.db, self.client(fake, clock), 3, True, "2026-01-01")
+        fake = FakePlanIt(clock, make_records(date(2026, 12, 1), date(2026, 12, 10), 30, recent=date(2026, 12, 9)), fail=fail)
+        return fake, lambda: pu.nightly(self.db, self.client(fake, clock), 3, False, "2026-01-01")
+
+    def test_temporary_403_after_a_429_is_retried_with_a_wait(self):
+        r403 = FakeResponse(403, {}, text="Forbidden")
+        fake, run = self.refuse({2: FakeResponse(429, {}, headers={"Retry-After": "120"}), 3: r403, 4: r403})
+        run()
+        times, params = [c[0] for c in fake.calls], [c[2] for c in fake.calls]
+        self.assertGreaterEqual((times[3] - times[2]).total_seconds(), 300)
+        self.assertGreaterEqual((times[4] - times[3]).total_seconds(), 300)
+        self.assertEqual(params[1], params[4])         # the same page again, so nothing is skipped
+
+    def test_repeated_403_stops(self):
+        fake, run = self.refuse({n: FakeResponse(403, {}, text="Forbidden") for n in range(2, 9)})
+        self.assertRaises(pu.Refused, run)
+        self.assertEqual(len(fake.calls), 2 + pu.RETRIES_403)
+
+    def test_403_with_a_captcha_stops_at_once(self):
+        fake, run = self.refuse({2: FakeResponse(403, {}, text="<html>Captcha</html>")})
+        self.assertRaises(pu.Refused, run)
         self.assertEqual(len(fake.calls), 2)
 
     def test_repeated_429_stops(self):
