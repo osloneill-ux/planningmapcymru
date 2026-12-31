@@ -1,0 +1,12332 @@
+{
+ "all": {
+  "n": 24386,
+  "ok": 19407,
+  "ref": 2099,
+  "wd": 899,
+  "und": 1389,
+  "rate": 90,
+  "refrate": 10,
+  "days": 60,
+  "ndays": 20149,
+  "in8": 47
+ },
+ "asof": "2026-12-30",
+ "year": {
+  "2017": 31616,
+  "2018": 31491,
+  "2019": 30289,
+  "2020": 29937,
+  "2021": 34673,
+  "2022": 30098,
+  "2023": 27244,
+  "2024": 25799,
+  "2025": 24386
+ },
+ "yearx": {
+  "2017": 28697,
+  "2018": 28462,
+  "2019": 27466,
+  "2020": 26853,
+  "2021": 31118,
+  "2022": 26946,
+  "2023": 24303,
+  "2024": 23747,
+  "2025": 23184
+ },
+ "month": {
+  "01": 2329,
+  "02": 2518,
+  "03": 2786,
+  "04": 2327,
+  "05": 2373,
+  "06": 2477,
+  "07": 2565,
+  "08": 2299,
+  "09": 2366,
+  "10": 2483,
+  "11": 2455,
+  "12": 1939
+ },
+ "type": {
+  "Advertising": {
+   "n": 533,
+   "ok": 438,
+   "ref": 57,
+   "wd": 13,
+   "und": 16,
+   "rate": 88,
+   "refrate": 12,
+   "days": 56,
+   "ndays": 468,
+   "in8": 50
+  },
+  "Amendment": {
+   "n": 2134,
+   "ok": 1707,
+   "ref": 238,
+   "wd": 91,
+   "und": 65,
+   "rate": 88,
+   "refrate": 12,
+   "days": 46,
+   "ndays": 1844,
+   "in8": 62
+  },
+  "Conditions": {
+   "n": 4498,
+   "ok": 3879,
+   "ref": 137,
+   "wd": 98,
+   "und": 256,
+   "rate": 97,
+   "refrate": 3,
+   "days": 56,
+   "ndays": 3599,
+   "in8": 52
+  },
+  "Full": {
+   "n": 12341,
+   "ok": 9428,
+   "ref": 1303,
+   "wd": 506,
+   "und": 775,
+   "rate": 88,
+   "refrate": 12,
+   "days": 72,
+   "ndays": 10087,
+   "in8": 34
+  },
+  "Heritage": {
+   "n": 902,
+   "ok": 634,
+   "ref": 61,
+   "wd": 74,
+   "und": 89,
+   "rate": 91,
+   "refrate": 9,
+   "days": 100,
+   "ndays": 688,
+   "in8": 18
+  },
+  "Other": {
+   "n": 845,
+   "ok": 705,
+   "ref": 59,
+   "wd": 21,
+   "und": 53,
+   "rate": 92,
+   "refrate": 8,
+   "days": 29,
+   "ndays": 781,
+   "in8": 74
+  },
+  "Outline": {
+   "n": 1769,
+   "ok": 1382,
+   "ref": 190,
+   "wd": 63,
+   "und": 106,
+   "rate": 88,
+   "refrate": 12,
+   "days": 36,
+   "ndays": 1490,
+   "in8": 72
+  },
+  "Telecoms": {
+   "n": 95,
+   "ok": 90,
+   "ref": 0,
+   "wd": 2,
+   "und": 3,
+   "rate": 100,
+   "refrate": 0,
+   "days": 6,
+   "ndays": 90,
+   "in8": 96
+  },
+  "Trees": {
+   "n": 1269,
+   "ok": 1144,
+   "ref": 54,
+   "wd": 31,
+   "und": 26,
+   "rate": 95,
+   "refrate": 5,
+   "days": 40,
+   "ndays": 1102,
+   "in8": 83
+  }
+ },
+ "area": {
+  "blaenau-gwent": {
+   "n": 331,
+   "ok": 245,
+   "ref": 11,
+   "wd": 17,
+   "und": 0,
+   "rate": 96,
+   "refrate": 4,
+   "days": null,
+   "ndays": 0,
+   "in8": null,
+   "name": "Blaenau Gwent",
+   "full": {
+    "n": 168,
+    "ok": 120,
+    "ref": 2,
+    "wd": 9,
+    "und": 0,
+    "rate": 98,
+    "refrate": 2,
+    "days": null,
+    "ndays": 0,
+    "in8": null
+   },
+   "types": {
+    "Full": 168,
+    "Conditions": 75,
+    "Amendment": 35,
+    "Outline": 23,
+    "Advertising": 16,
+    "Trees": 7,
+    "Other": 6,
+    "Heritage": 1
+   },
+   "towns": [],
+   "topics": {
+    "ext": {
+     "n": 55,
+     "ok": 40,
+     "ref": 0,
+     "wd": 4,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "single": {
+     "n": 38,
+     "ok": 27,
+     "ref": 0,
+     "wd": 3,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "two": {
+     "n": 9,
+     "ok": 7,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "loft": {
+     "n": 1,
+     "ok": 1,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "porch": {
+     "n": 4,
+     "ok": 1,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "conservatory": {
+     "n": 8,
+     "ok": 7,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "garage": {
+     "n": 27,
+     "ok": 21,
+     "ref": 0,
+     "wd": 2,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "annexe": {
+     "n": 1,
+     "ok": 1,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "garden": {
+     "n": 4,
+     "ok": 4,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "barn": {
+     "n": 0,
+     "ok": 0,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": null,
+     "refrate": null,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "holiday": {
+     "n": 1,
+     "ok": 1,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "solar": {
+     "n": 3,
+     "ok": 2,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "heatpump": {
+     "n": 3,
+     "ok": 2,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "windows": {
+     "n": 0,
+     "ok": 0,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": null,
+     "refrate": null,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "hmo": {
+     "n": 2,
+     "ok": 1,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "house": {
+     "n": 7,
+     "ok": 5,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "replacement": {
+     "n": 0,
+     "ok": 0,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": null,
+     "refrate": null,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "retro": {
+     "n": 16,
+     "ok": 13,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 93,
+     "refrate": 7,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "vary": {
+     "n": 20,
+     "ok": 15,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 88,
+     "refrate": 12,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "nma": {
+     "n": 31,
+     "ok": 26,
+     "ref": 1,
+     "wd": 1,
+     "und": 0,
+     "rate": 96,
+     "refrate": 4,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "discharge": {
+     "n": 66,
+     "ok": 50,
+     "ref": 1,
+     "wd": 2,
+     "und": 0,
+     "rate": 98,
+     "refrate": 2,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "farm": {
+     "n": 4,
+     "ok": 3,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 75,
+     "refrate": 25,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "balcony": {
+     "n": 3,
+     "ok": 2,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "access": {
+     "n": 1,
+     "ok": 1,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "cou": {
+     "n": 38,
+     "ok": 23,
+     "ref": 2,
+     "wd": 5,
+     "und": 0,
+     "rate": 92,
+     "refrate": 8,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "shopfront": {
+     "n": 6,
+     "ok": 2,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "fence": {
+     "n": 11,
+     "ok": 5,
+     "ref": 0,
+     "wd": 2,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "lawful": {
+     "n": 20,
+     "ok": 13,
+     "ref": 2,
+     "wd": 5,
+     "und": 0,
+     "rate": 87,
+     "refrate": 13,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "render": {
+     "n": 6,
+     "ok": 5,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "decking": {
+     "n": 3,
+     "ok": 3,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    }
+   }
+  },
+  "bridgend": {
+   "n": 795,
+   "ok": 575,
+   "ref": 74,
+   "wd": 29,
+   "und": 115,
+   "rate": 89,
+   "refrate": 11,
+   "days": 92,
+   "ndays": 680,
+   "in8": 23,
+   "name": "Bridgend",
+   "full": {
+    "n": 455,
+    "ok": 322,
+    "ref": 60,
+    "wd": 17,
+    "und": 56,
+    "rate": 84,
+    "refrate": 16,
+    "days": 104,
+    "ndays": 399,
+    "in8": 15
+   },
+   "types": {
+    "Full": 455,
+    "Conditions": 152,
+    "Outline": 58,
+    "Trees": 51,
+    "Amendment": 33,
+    "Other": 19,
+    "Advertising": 16,
+    "Heritage": 10,
+    "Telecoms": 1
+   },
+   "towns": [
+    [
+     "Porthcawl Town Council",
+     165
+    ],
+    [
+     "Bridgend Town Council",
+     124
+    ],
+    [
+     "Maesteg Town Council",
+     61
+    ],
+    [
+     "Coity Higher Community Council",
+     48
+    ],
+    [
+     "Pyle Community Council",
+     38
+    ],
+    [
+     "Brackla Community Council",
+     36
+    ],
+    [
+     "Cornelly Community Council",
+     33
+    ],
+    [
+     "Laleston Community Council",
+     32
+    ]
+   ],
+   "topics": {
+    "ext": {
+     "n": 235,
+     "ok": 193,
+     "ref": 20,
+     "wd": 6,
+     "und": 16,
+     "rate": 91,
+     "refrate": 9,
+     "days": 93,
+     "ndays": 219,
+     "in8": 16
+    },
+    "single": {
+     "n": 145,
+     "ok": 119,
+     "ref": 10,
+     "wd": 6,
+     "und": 10,
+     "rate": 92,
+     "refrate": 8,
+     "days": 93,
+     "ndays": 135,
+     "in8": 19
+    },
+    "two": {
+     "n": 49,
+     "ok": 37,
+     "ref": 5,
+     "wd": 1,
+     "und": 6,
+     "rate": 88,
+     "refrate": 12,
+     "days": 126,
+     "ndays": 43,
+     "in8": 12
+    },
+    "loft": {
+     "n": 49,
+     "ok": 38,
+     "ref": 7,
+     "wd": 1,
+     "und": 3,
+     "rate": 84,
+     "refrate": 16,
+     "days": 94,
+     "ndays": 46,
+     "in8": 15
+    },
+    "porch": {
+     "n": 28,
+     "ok": 24,
+     "ref": 4,
+     "wd": 0,
+     "und": 0,
+     "rate": 86,
+     "refrate": 14,
+     "days": 70,
+     "ndays": 28,
+     "in8": 32
+    },
+    "conservatory": {
+     "n": 25,
+     "ok": 24,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": 98,
+     "ndays": 25,
+     "in8": 8
+    },
+    "garage": {
+     "n": 87,
+     "ok": 63,
+     "ref": 15,
+     "wd": 2,
+     "und": 7,
+     "rate": 81,
+     "refrate": 19,
+     "days": 100,
+     "ndays": 80,
+     "in8": 11
+    },
+    "annexe": {
+     "n": 10,
+     "ok": 6,
+     "ref": 4,
+     "wd": 0,
+     "und": 0,
+     "rate": 60,
+     "refrate": 40,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "garden": {
+     "n": 9,
+     "ok": 5,
+     "ref": 4,
+     "wd": 0,
+     "und": 0,
+     "rate": 56,
+     "refrate": 44,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "barn": {
+     "n": 2,
+     "ok": 1,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 1,
+     "in8": null
+    },
+    "holiday": {
+     "n": 12,
+     "ok": 5,
+     "ref": 4,
+     "wd": 0,
+     "und": 3,
+     "rate": 56,
+     "refrate": 44,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "solar": {
+     "n": 5,
+     "ok": 5,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 5,
+     "in8": null
+    },
+    "heatpump": {
+     "n": 17,
+     "ok": 13,
+     "ref": 0,
+     "wd": 1,
+     "und": 3,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 14,
+     "in8": null
+    },
+    "windows": {
+     "n": 8,
+     "ok": 7,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "hmo": {
+     "n": 7,
+     "ok": 4,
+     "ref": 1,
+     "wd": 2,
+     "und": 0,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "house": {
+     "n": 24,
+     "ok": 13,
+     "ref": 6,
+     "wd": 2,
+     "und": 3,
+     "rate": 68,
+     "refrate": 32,
+     "days": 186,
+     "ndays": 21,
+     "in8": 10
+    },
+    "replacement": {
+     "n": 1,
+     "ok": 0,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 0,
+     "refrate": 100,
+     "days": null,
+     "ndays": 1,
+     "in8": null
+    },
+    "retro": {
+     "n": 52,
+     "ok": 29,
+     "ref": 13,
+     "wd": 1,
+     "und": 9,
+     "rate": 69,
+     "refrate": 31,
+     "days": 122,
+     "ndays": 43,
+     "in8": 12
+    },
+    "vary": {
+     "n": 36,
+     "ok": 26,
+     "ref": 4,
+     "wd": 1,
+     "und": 5,
+     "rate": 87,
+     "refrate": 13,
+     "days": 86,
+     "ndays": 31,
+     "in8": 23
+    },
+    "nma": {
+     "n": 23,
+     "ok": 17,
+     "ref": 1,
+     "wd": 3,
+     "und": 2,
+     "rate": 94,
+     "refrate": 6,
+     "days": 54,
+     "ndays": 21,
+     "in8": 52
+    },
+    "discharge": {
+     "n": 111,
+     "ok": 91,
+     "ref": 0,
+     "wd": 1,
+     "und": 18,
+     "rate": 100,
+     "refrate": 0,
+     "days": 85,
+     "ndays": 93,
+     "in8": 32
+    },
+    "farm": {
+     "n": 7,
+     "ok": 3,
+     "ref": 0,
+     "wd": 1,
+     "und": 3,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "balcony": {
+     "n": 17,
+     "ok": 13,
+     "ref": 2,
+     "wd": 0,
+     "und": 2,
+     "rate": 87,
+     "refrate": 13,
+     "days": null,
+     "ndays": 15,
+     "in8": null
+    },
+    "access": {
+     "n": 13,
+     "ok": 8,
+     "ref": 3,
+     "wd": 1,
+     "und": 1,
+     "rate": 73,
+     "refrate": 27,
+     "days": null,
+     "ndays": 12,
+     "in8": null
+    },
+    "cou": {
+     "n": 48,
+     "ok": 29,
+     "ref": 7,
+     "wd": 3,
+     "und": 9,
+     "rate": 81,
+     "refrate": 19,
+     "days": 112,
+     "ndays": 39,
+     "in8": 15
+    },
+    "shopfront": {
+     "n": 3,
+     "ok": 2,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "fence": {
+     "n": 11,
+     "ok": 9,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 82,
+     "refrate": 18,
+     "days": null,
+     "ndays": 11,
+     "in8": null
+    },
+    "lawful": {
+     "n": 38,
+     "ok": 30,
+     "ref": 2,
+     "wd": 1,
+     "und": 5,
+     "rate": 94,
+     "refrate": 6,
+     "days": 64,
+     "ndays": 33,
+     "in8": 24
+    },
+    "render": {
+     "n": 5,
+     "ok": 4,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "decking": {
+     "n": 7,
+     "ok": 7,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    }
+   }
+  },
+  "caerphilly": {
+   "n": 878,
+   "ok": 653,
+   "ref": 152,
+   "wd": 0,
+   "und": 69,
+   "rate": 81,
+   "refrate": 19,
+   "days": 55,
+   "ndays": 809,
+   "in8": 59,
+   "name": "Caerphilly",
+   "full": {
+    "n": 340,
+    "ok": 238,
+    "ref": 73,
+    "wd": 0,
+    "und": 29,
+    "rate": 77,
+    "refrate": 23,
+    "days": 55,
+    "ndays": 311,
+    "in8": 61
+   },
+   "types": {
+    "Full": 340,
+    "Conditions": 154,
+    "Amendment": 134,
+    "Other": 124,
+    "Outline": 81,
+    "Trees": 23,
+    "Advertising": 12,
+    "Heritage": 10
+   },
+   "towns": [],
+   "topics": {
+    "ext": {
+     "n": 200,
+     "ok": 146,
+     "ref": 50,
+     "wd": 0,
+     "und": 4,
+     "rate": 74,
+     "refrate": 26,
+     "days": 53,
+     "ndays": 196,
+     "in8": 73
+    },
+    "single": {
+     "n": 113,
+     "ok": 79,
+     "ref": 30,
+     "wd": 0,
+     "und": 2,
+     "rate": 72,
+     "refrate": 28,
+     "days": 52,
+     "ndays": 111,
+     "in8": 79
+    },
+    "two": {
+     "n": 61,
+     "ok": 38,
+     "ref": 22,
+     "wd": 0,
+     "und": 1,
+     "rate": 63,
+     "refrate": 37,
+     "days": 55,
+     "ndays": 60,
+     "in8": 70
+    },
+    "loft": {
+     "n": 32,
+     "ok": 22,
+     "ref": 9,
+     "wd": 0,
+     "und": 1,
+     "rate": 71,
+     "refrate": 29,
+     "days": 53,
+     "ndays": 31,
+     "in8": 71
+    },
+    "porch": {
+     "n": 29,
+     "ok": 19,
+     "ref": 9,
+     "wd": 0,
+     "und": 1,
+     "rate": 68,
+     "refrate": 32,
+     "days": 53,
+     "ndays": 28,
+     "in8": 79
+    },
+    "conservatory": {
+     "n": 15,
+     "ok": 12,
+     "ref": 3,
+     "wd": 0,
+     "und": 0,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 15,
+     "in8": null
+    },
+    "garage": {
+     "n": 77,
+     "ok": 57,
+     "ref": 17,
+     "wd": 0,
+     "und": 3,
+     "rate": 77,
+     "refrate": 23,
+     "days": 55,
+     "ndays": 74,
+     "in8": 57
+    },
+    "annexe": {
+     "n": 11,
+     "ok": 5,
+     "ref": 6,
+     "wd": 0,
+     "und": 0,
+     "rate": 45,
+     "refrate": 55,
+     "days": null,
+     "ndays": 11,
+     "in8": null
+    },
+    "garden": {
+     "n": 12,
+     "ok": 8,
+     "ref": 3,
+     "wd": 0,
+     "und": 1,
+     "rate": 73,
+     "refrate": 27,
+     "days": null,
+     "ndays": 11,
+     "in8": null
+    },
+    "barn": {
+     "n": 6,
+     "ok": 3,
+     "ref": 2,
+     "wd": 0,
+     "und": 1,
+     "rate": 60,
+     "refrate": 40,
+     "days": null,
+     "ndays": 5,
+     "in8": null
+    },
+    "holiday": {
+     "n": 7,
+     "ok": 3,
+     "ref": 2,
+     "wd": 0,
+     "und": 2,
+     "rate": 60,
+     "refrate": 40,
+     "days": null,
+     "ndays": 5,
+     "in8": null
+    },
+    "solar": {
+     "n": 8,
+     "ok": 7,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "heatpump": {
+     "n": 11,
+     "ok": 9,
+     "ref": 1,
+     "wd": 0,
+     "und": 1,
+     "rate": 90,
+     "refrate": 10,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "windows": {
+     "n": 3,
+     "ok": 2,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 3,
+     "in8": null
+    },
+    "hmo": {
+     "n": 14,
+     "ok": 11,
+     "ref": 1,
+     "wd": 0,
+     "und": 2,
+     "rate": 92,
+     "refrate": 8,
+     "days": null,
+     "ndays": 12,
+     "in8": null
+    },
+    "house": {
+     "n": 39,
+     "ok": 24,
+     "ref": 13,
+     "wd": 0,
+     "und": 2,
+     "rate": 65,
+     "refrate": 35,
+     "days": 60,
+     "ndays": 37,
+     "in8": 49
+    },
+    "replacement": {
+     "n": 1,
+     "ok": 1,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 1,
+     "in8": null
+    },
+    "retro": {
+     "n": 82,
+     "ok": 44,
+     "ref": 32,
+     "wd": 0,
+     "und": 3,
+     "rate": 58,
+     "refrate": 42,
+     "days": 62,
+     "ndays": 79,
+     "in8": 46
+    },
+    "vary": {
+     "n": 61,
+     "ok": 54,
+     "ref": 1,
+     "wd": 0,
+     "und": 6,
+     "rate": 98,
+     "refrate": 2,
+     "days": 65,
+     "ndays": 55,
+     "in8": 40
+    },
+    "nma": {
+     "n": 62,
+     "ok": 50,
+     "ref": 6,
+     "wd": 0,
+     "und": 5,
+     "rate": 89,
+     "refrate": 11,
+     "days": 27,
+     "ndays": 57,
+     "in8": 81
+    },
+    "discharge": {
+     "n": 158,
+     "ok": 147,
+     "ref": 0,
+     "wd": 0,
+     "und": 11,
+     "rate": 100,
+     "refrate": 0,
+     "days": 54,
+     "ndays": 147,
+     "in8": 54
+    },
+    "farm": {
+     "n": 10,
+     "ok": 6,
+     "ref": 3,
+     "wd": 0,
+     "und": 1,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "balcony": {
+     "n": 5,
+     "ok": 4,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 5,
+     "in8": null
+    },
+    "access": {
+     "n": 6,
+     "ok": 2,
+     "ref": 3,
+     "wd": 0,
+     "und": 1,
+     "rate": 40,
+     "refrate": 60,
+     "days": null,
+     "ndays": 5,
+     "in8": null
+    },
+    "cou": {
+     "n": 26,
+     "ok": 14,
+     "ref": 9,
+     "wd": 0,
+     "und": 2,
+     "rate": 61,
+     "refrate": 39,
+     "days": 66,
+     "ndays": 24,
+     "in8": 42
+    },
+    "shopfront": {
+     "n": 4,
+     "ok": 2,
+     "ref": 0,
+     "wd": 0,
+     "und": 2,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "fence": {
+     "n": 29,
+     "ok": 11,
+     "ref": 15,
+     "wd": 0,
+     "und": 2,
+     "rate": 42,
+     "refrate": 58,
+     "days": 72,
+     "ndays": 27,
+     "in8": 30
+    },
+    "lawful": {
+     "n": 65,
+     "ok": 49,
+     "ref": 13,
+     "wd": 0,
+     "und": 3,
+     "rate": 79,
+     "refrate": 21,
+     "days": 48,
+     "ndays": 62,
+     "in8": 87
+    },
+    "render": {
+     "n": 5,
+     "ok": 4,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "decking": {
+     "n": 6,
+     "ok": 3,
+     "ref": 3,
+     "wd": 0,
+     "und": 0,
+     "rate": 50,
+     "refrate": 50,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    }
+   }
+  },
+  "cardiff": {
+   "n": 2205,
+   "ok": 1985,
+   "ref": 89,
+   "wd": 58,
+   "und": 72,
+   "rate": 96,
+   "refrate": 4,
+   "days": 58,
+   "ndays": 2133,
+   "in8": 49,
+   "name": "Cardiff",
+   "full": {
+    "n": 1101,
+    "ok": 967,
+    "ref": 65,
+    "wd": 32,
+    "und": 37,
+    "rate": 94,
+    "refrate": 6,
+    "days": 75,
+    "ndays": 1064,
+    "in8": 34
+   },
+   "types": {
+    "Full": 1101,
+    "Conditions": 394,
+    "Trees": 185,
+    "Outline": 184,
+    "Amendment": 164,
+    "Advertising": 90,
+    "Heritage": 78,
+    "Other": 9
+   },
+   "towns": [],
+   "topics": {
+    "ext": {
+     "n": 688,
+     "ok": 626,
+     "ref": 36,
+     "wd": 14,
+     "und": 12,
+     "rate": 95,
+     "refrate": 5,
+     "days": 66,
+     "ndays": 676,
+     "in8": 42
+    },
+    "single": {
+     "n": 400,
+     "ok": 378,
+     "ref": 13,
+     "wd": 6,
+     "und": 3,
+     "rate": 97,
+     "refrate": 3,
+     "days": 56,
+     "ndays": 397,
+     "in8": 50
+    },
+    "two": {
+     "n": 119,
+     "ok": 102,
+     "ref": 11,
+     "wd": 4,
+     "und": 2,
+     "rate": 90,
+     "refrate": 10,
+     "days": 105,
+     "ndays": 117,
+     "in8": 16
+    },
+    "loft": {
+     "n": 248,
+     "ok": 222,
+     "ref": 19,
+     "wd": 5,
+     "und": 2,
+     "rate": 92,
+     "refrate": 8,
+     "days": 71,
+     "ndays": 246,
+     "in8": 36
+    },
+    "porch": {
+     "n": 51,
+     "ok": 49,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 96,
+     "refrate": 4,
+     "days": 63,
+     "ndays": 51,
+     "in8": 41
+    },
+    "conservatory": {
+     "n": 65,
+     "ok": 62,
+     "ref": 1,
+     "wd": 1,
+     "und": 1,
+     "rate": 98,
+     "refrate": 2,
+     "days": 50,
+     "ndays": 64,
+     "in8": 64
+    },
+    "garage": {
+     "n": 130,
+     "ok": 113,
+     "ref": 14,
+     "wd": 3,
+     "und": 0,
+     "rate": 89,
+     "refrate": 11,
+     "days": 72,
+     "ndays": 130,
+     "in8": 38
+    },
+    "annexe": {
+     "n": 24,
+     "ok": 20,
+     "ref": 1,
+     "wd": 2,
+     "und": 1,
+     "rate": 95,
+     "refrate": 5,
+     "days": 77,
+     "ndays": 23,
+     "in8": 43
+    },
+    "garden": {
+     "n": 24,
+     "ok": 22,
+     "ref": 1,
+     "wd": 1,
+     "und": 0,
+     "rate": 96,
+     "refrate": 4,
+     "days": 74,
+     "ndays": 24,
+     "in8": 42
+    },
+    "barn": {
+     "n": 2,
+     "ok": 2,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "holiday": {
+     "n": 3,
+     "ok": 1,
+     "ref": 1,
+     "wd": 0,
+     "und": 1,
+     "rate": 50,
+     "refrate": 50,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "solar": {
+     "n": 20,
+     "ok": 18,
+     "ref": 0,
+     "wd": 0,
+     "und": 2,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 18,
+     "in8": null
+    },
+    "heatpump": {
+     "n": 62,
+     "ok": 59,
+     "ref": 1,
+     "wd": 0,
+     "und": 2,
+     "rate": 98,
+     "refrate": 2,
+     "days": 62,
+     "ndays": 60,
+     "in8": 38
+    },
+    "windows": {
+     "n": 26,
+     "ok": 22,
+     "ref": 4,
+     "wd": 0,
+     "und": 0,
+     "rate": 85,
+     "refrate": 15,
+     "days": 88,
+     "ndays": 26,
+     "in8": 27
+    },
+    "hmo": {
+     "n": 54,
+     "ok": 44,
+     "ref": 6,
+     "wd": 3,
+     "und": 1,
+     "rate": 88,
+     "refrate": 12,
+     "days": 134,
+     "ndays": 53,
+     "in8": 17
+    },
+    "house": {
+     "n": 26,
+     "ok": 18,
+     "ref": 4,
+     "wd": 1,
+     "und": 3,
+     "rate": 82,
+     "refrate": 18,
+     "days": 127,
+     "ndays": 23,
+     "in8": 17
+    },
+    "replacement": {
+     "n": 1,
+     "ok": 1,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 1,
+     "in8": null
+    },
+    "retro": {
+     "n": 60,
+     "ok": 50,
+     "ref": 2,
+     "wd": 1,
+     "und": 7,
+     "rate": 96,
+     "refrate": 4,
+     "days": 87,
+     "ndays": 53,
+     "in8": 36
+    },
+    "vary": {
+     "n": 74,
+     "ok": 65,
+     "ref": 1,
+     "wd": 2,
+     "und": 6,
+     "rate": 98,
+     "refrate": 2,
+     "days": 79,
+     "ndays": 68,
+     "in8": 38
+    },
+    "nma": {
+     "n": 140,
+     "ok": 131,
+     "ref": 2,
+     "wd": 6,
+     "und": 1,
+     "rate": 98,
+     "refrate": 2,
+     "days": 45,
+     "ndays": 139,
+     "in8": 61
+    },
+    "discharge": {
+     "n": 334,
+     "ok": 315,
+     "ref": 1,
+     "wd": 5,
+     "und": 13,
+     "rate": 100,
+     "refrate": 0,
+     "days": 61,
+     "ndays": 321,
+     "in8": 47
+    },
+    "farm": {
+     "n": 4,
+     "ok": 2,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 50,
+     "refrate": 50,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "balcony": {
+     "n": 22,
+     "ok": 17,
+     "ref": 3,
+     "wd": 1,
+     "und": 1,
+     "rate": 85,
+     "refrate": 15,
+     "days": 83,
+     "ndays": 21,
+     "in8": 38
+    },
+    "access": {
+     "n": 6,
+     "ok": 5,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 83,
+     "refrate": 17,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "cou": {
+     "n": 140,
+     "ok": 117,
+     "ref": 6,
+     "wd": 5,
+     "und": 12,
+     "rate": 95,
+     "refrate": 5,
+     "days": 82,
+     "ndays": 128,
+     "in8": 33
+    },
+    "shopfront": {
+     "n": 27,
+     "ok": 26,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 96,
+     "refrate": 4,
+     "days": 35,
+     "ndays": 27,
+     "in8": 63
+    },
+    "fence": {
+     "n": 51,
+     "ok": 45,
+     "ref": 3,
+     "wd": 2,
+     "und": 1,
+     "rate": 94,
+     "refrate": 6,
+     "days": 56,
+     "ndays": 50,
+     "in8": 52
+    },
+    "lawful": {
+     "n": 5,
+     "ok": 5,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 5,
+     "in8": null
+    },
+    "render": {
+     "n": 20,
+     "ok": 17,
+     "ref": 1,
+     "wd": 0,
+     "und": 2,
+     "rate": 94,
+     "refrate": 6,
+     "days": null,
+     "ndays": 18,
+     "in8": null
+    },
+    "decking": {
+     "n": 7,
+     "ok": 7,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    }
+   }
+  },
+  "carmarthenshire": {
+   "n": 1548,
+   "ok": 1013,
+   "ref": 166,
+   "wd": 32,
+   "und": 337,
+   "rate": 86,
+   "refrate": 14,
+   "days": 50,
+   "ndays": 1209,
+   "in8": 59,
+   "name": "Carmarthenshire",
+   "full": {
+    "n": 863,
+    "ok": 501,
+    "ref": 112,
+    "wd": 20,
+    "und": 230,
+    "rate": 82,
+    "refrate": 18,
+    "days": 62,
+    "ndays": 632,
+    "in8": 44
+   },
+   "types": {
+    "Full": 863,
+    "Outline": 203,
+    "Conditions": 199,
+    "Amendment": 137,
+    "Heritage": 52,
+    "Trees": 45,
+    "Advertising": 27,
+    "Other": 22
+   },
+   "towns": [
+    [
+     "Carmarthen",
+     124
+    ],
+    [
+     "Llanelli Rural",
+     109
+    ],
+    [
+     "Llanelli",
+     77
+    ],
+    [
+     "Llandybie",
+     69
+    ],
+    [
+     "Llannon",
+     53
+    ],
+    [
+     "Pembrey and Burry Port Town",
+     45
+    ],
+    [
+     "Ammanford",
+     40
+    ],
+    [
+     "Gorslas",
+     39
+    ]
+   ],
+   "topics": {
+    "ext": {
+     "n": 276,
+     "ok": 183,
+     "ref": 31,
+     "wd": 2,
+     "und": 60,
+     "rate": 86,
+     "refrate": 14,
+     "days": 62,
+     "ndays": 215,
+     "in8": 42
+    },
+    "single": {
+     "n": 117,
+     "ok": 68,
+     "ref": 10,
+     "wd": 1,
+     "und": 38,
+     "rate": 87,
+     "refrate": 13,
+     "days": 58,
+     "ndays": 78,
+     "in8": 49
+    },
+    "two": {
+     "n": 61,
+     "ok": 35,
+     "ref": 8,
+     "wd": 1,
+     "und": 17,
+     "rate": 81,
+     "refrate": 19,
+     "days": 60,
+     "ndays": 44,
+     "in8": 48
+    },
+    "loft": {
+     "n": 21,
+     "ok": 11,
+     "ref": 4,
+     "wd": 2,
+     "und": 4,
+     "rate": 73,
+     "refrate": 27,
+     "days": null,
+     "ndays": 17,
+     "in8": null
+    },
+    "porch": {
+     "n": 19,
+     "ok": 13,
+     "ref": 1,
+     "wd": 1,
+     "und": 4,
+     "rate": 93,
+     "refrate": 7,
+     "days": null,
+     "ndays": 15,
+     "in8": null
+    },
+    "conservatory": {
+     "n": 20,
+     "ok": 19,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 19,
+     "in8": null
+    },
+    "garage": {
+     "n": 77,
+     "ok": 43,
+     "ref": 10,
+     "wd": 2,
+     "und": 22,
+     "rate": 81,
+     "refrate": 19,
+     "days": 57,
+     "ndays": 55,
+     "in8": 49
+    },
+    "annexe": {
+     "n": 23,
+     "ok": 14,
+     "ref": 1,
+     "wd": 0,
+     "und": 8,
+     "rate": 93,
+     "refrate": 7,
+     "days": null,
+     "ndays": 15,
+     "in8": null
+    },
+    "garden": {
+     "n": 10,
+     "ok": 5,
+     "ref": 1,
+     "wd": 0,
+     "und": 4,
+     "rate": 83,
+     "refrate": 17,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "barn": {
+     "n": 35,
+     "ok": 22,
+     "ref": 3,
+     "wd": 1,
+     "und": 9,
+     "rate": 88,
+     "refrate": 12,
+     "days": 94,
+     "ndays": 25,
+     "in8": 32
+    },
+    "holiday": {
+     "n": 42,
+     "ok": 24,
+     "ref": 7,
+     "wd": 0,
+     "und": 11,
+     "rate": 77,
+     "refrate": 23,
+     "days": 69,
+     "ndays": 31,
+     "in8": 39
+    },
+    "solar": {
+     "n": 32,
+     "ok": 20,
+     "ref": 2,
+     "wd": 2,
+     "und": 8,
+     "rate": 91,
+     "refrate": 9,
+     "days": 44,
+     "ndays": 24,
+     "in8": 75
+    },
+    "heatpump": {
+     "n": 18,
+     "ok": 6,
+     "ref": 3,
+     "wd": 4,
+     "und": 5,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 13,
+     "in8": null
+    },
+    "windows": {
+     "n": 15,
+     "ok": 10,
+     "ref": 2,
+     "wd": 0,
+     "und": 3,
+     "rate": 83,
+     "refrate": 17,
+     "days": null,
+     "ndays": 12,
+     "in8": null
+    },
+    "hmo": {
+     "n": 10,
+     "ok": 3,
+     "ref": 2,
+     "wd": 0,
+     "und": 5,
+     "rate": 60,
+     "refrate": 40,
+     "days": null,
+     "ndays": 5,
+     "in8": null
+    },
+    "house": {
+     "n": 105,
+     "ok": 42,
+     "ref": 17,
+     "wd": 6,
+     "und": 40,
+     "rate": 71,
+     "refrate": 29,
+     "days": 61,
+     "ndays": 65,
+     "in8": 45
+    },
+    "replacement": {
+     "n": 18,
+     "ok": 7,
+     "ref": 6,
+     "wd": 1,
+     "und": 4,
+     "rate": 54,
+     "refrate": 46,
+     "days": null,
+     "ndays": 14,
+     "in8": null
+    },
+    "retro": {
+     "n": 62,
+     "ok": 34,
+     "ref": 11,
+     "wd": 0,
+     "und": 17,
+     "rate": 76,
+     "refrate": 24,
+     "days": 62,
+     "ndays": 45,
+     "in8": 42
+    },
+    "vary": {
+     "n": 58,
+     "ok": 46,
+     "ref": 1,
+     "wd": 3,
+     "und": 8,
+     "rate": 98,
+     "refrate": 2,
+     "days": 54,
+     "ndays": 50,
+     "in8": 56
+    },
+    "nma": {
+     "n": 100,
+     "ok": 82,
+     "ref": 10,
+     "wd": 1,
+     "und": 7,
+     "rate": 89,
+     "refrate": 11,
+     "days": 24,
+     "ndays": 93,
+     "in8": 92
+    },
+    "discharge": {
+     "n": 139,
+     "ok": 110,
+     "ref": 0,
+     "wd": 1,
+     "und": 28,
+     "rate": 100,
+     "refrate": 0,
+     "days": 45,
+     "ndays": 111,
+     "in8": 70
+    },
+    "farm": {
+     "n": 119,
+     "ok": 93,
+     "ref": 7,
+     "wd": 1,
+     "und": 18,
+     "rate": 93,
+     "refrate": 7,
+     "days": 47,
+     "ndays": 101,
+     "in8": 63
+    },
+    "balcony": {
+     "n": 16,
+     "ok": 14,
+     "ref": 0,
+     "wd": 0,
+     "und": 2,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 14,
+     "in8": null
+    },
+    "access": {
+     "n": 23,
+     "ok": 14,
+     "ref": 2,
+     "wd": 0,
+     "und": 7,
+     "rate": 88,
+     "refrate": 12,
+     "days": null,
+     "ndays": 16,
+     "in8": null
+    },
+    "cou": {
+     "n": 122,
+     "ok": 63,
+     "ref": 16,
+     "wd": 7,
+     "und": 36,
+     "rate": 80,
+     "refrate": 20,
+     "days": 72,
+     "ndays": 86,
+     "in8": 40
+    },
+    "shopfront": {
+     "n": 6,
+     "ok": 6,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "fence": {
+     "n": 25,
+     "ok": 16,
+     "ref": 5,
+     "wd": 0,
+     "und": 4,
+     "rate": 76,
+     "refrate": 24,
+     "days": 54,
+     "ndays": 21,
+     "in8": 57
+    },
+    "lawful": {
+     "n": 39,
+     "ok": 26,
+     "ref": 11,
+     "wd": 0,
+     "und": 2,
+     "rate": 70,
+     "refrate": 30,
+     "days": 31,
+     "ndays": 37,
+     "in8": 89
+    },
+    "render": {
+     "n": 10,
+     "ok": 6,
+     "ref": 2,
+     "wd": 0,
+     "und": 2,
+     "rate": 75,
+     "refrate": 25,
+     "days": null,
+     "ndays": 8,
+     "in8": null
+    },
+    "decking": {
+     "n": 7,
+     "ok": 4,
+     "ref": 2,
+     "wd": 0,
+     "und": 1,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    }
+   }
+  },
+  "ceredigion": {
+   "n": 840,
+   "ok": 657,
+   "ref": 112,
+   "wd": 31,
+   "und": 0,
+   "rate": 85,
+   "refrate": 15,
+   "days": null,
+   "ndays": 0,
+   "in8": null,
+   "name": "Ceredigion",
+   "full": {
+    "n": 360,
+    "ok": 254,
+    "ref": 58,
+    "wd": 20,
+    "und": 0,
+    "rate": 81,
+    "refrate": 19,
+    "days": null,
+    "ndays": 0,
+    "in8": null
+   },
+   "types": {
+    "Full": 360,
+    "Conditions": 284,
+    "Amendment": 71,
+    "Outline": 63,
+    "Heritage": 42,
+    "Advertising": 10,
+    "Trees": 10
+   },
+   "towns": [
+    [
+     "Aberystwyth",
+     111
+    ],
+    [
+     "Cardigan",
+     69
+    ],
+    [
+     "Aberaeron",
+     40
+    ],
+    [
+     "New Quay",
+     33
+    ],
+    [
+     "Llandysul",
+     33
+    ],
+    [
+     "Penbryn",
+     32
+    ],
+    [
+     "Y Ferwig",
+     32
+    ],
+    [
+     "Ystrad Fflur",
+     29
+    ]
+   ],
+   "topics": {
+    "ext": {
+     "n": 121,
+     "ok": 89,
+     "ref": 18,
+     "wd": 9,
+     "und": 0,
+     "rate": 83,
+     "refrate": 17,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "single": {
+     "n": 27,
+     "ok": 19,
+     "ref": 6,
+     "wd": 1,
+     "und": 0,
+     "rate": 76,
+     "refrate": 24,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "two": {
+     "n": 12,
+     "ok": 10,
+     "ref": 1,
+     "wd": 1,
+     "und": 0,
+     "rate": 91,
+     "refrate": 9,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "loft": {
+     "n": 10,
+     "ok": 6,
+     "ref": 3,
+     "wd": 0,
+     "und": 0,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "porch": {
+     "n": 15,
+     "ok": 9,
+     "ref": 3,
+     "wd": 1,
+     "und": 0,
+     "rate": 75,
+     "refrate": 25,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "conservatory": {
+     "n": 9,
+     "ok": 6,
+     "ref": 3,
+     "wd": 0,
+     "und": 0,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "garage": {
+     "n": 34,
+     "ok": 21,
+     "ref": 7,
+     "wd": 3,
+     "und": 0,
+     "rate": 75,
+     "refrate": 25,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "annexe": {
+     "n": 6,
+     "ok": 3,
+     "ref": 3,
+     "wd": 0,
+     "und": 0,
+     "rate": 50,
+     "refrate": 50,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "garden": {
+     "n": 7,
+     "ok": 5,
+     "ref": 1,
+     "wd": 1,
+     "und": 0,
+     "rate": 83,
+     "refrate": 17,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "barn": {
+     "n": 12,
+     "ok": 5,
+     "ref": 2,
+     "wd": 1,
+     "und": 0,
+     "rate": 71,
+     "refrate": 29,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "holiday": {
+     "n": 19,
+     "ok": 8,
+     "ref": 7,
+     "wd": 1,
+     "und": 0,
+     "rate": 53,
+     "refrate": 47,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "solar": {
+     "n": 15,
+     "ok": 13,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 93,
+     "refrate": 7,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "heatpump": {
+     "n": 7,
+     "ok": 6,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "windows": {
+     "n": 9,
+     "ok": 5,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 71,
+     "refrate": 29,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "hmo": {
+     "n": 4,
+     "ok": 4,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "house": {
+     "n": 45,
+     "ok": 28,
+     "ref": 9,
+     "wd": 2,
+     "und": 0,
+     "rate": 76,
+     "refrate": 24,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "replacement": {
+     "n": 7,
+     "ok": 7,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "retro": {
+     "n": 15,
+     "ok": 11,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 85,
+     "refrate": 15,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "vary": {
+     "n": 33,
+     "ok": 23,
+     "ref": 5,
+     "wd": 3,
+     "und": 0,
+     "rate": 82,
+     "refrate": 18,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "nma": {
+     "n": 29,
+     "ok": 25,
+     "ref": 3,
+     "wd": 0,
+     "und": 0,
+     "rate": 89,
+     "refrate": 11,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "discharge": {
+     "n": 246,
+     "ok": 226,
+     "ref": 19,
+     "wd": 1,
+     "und": 0,
+     "rate": 92,
+     "refrate": 8,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "farm": {
+     "n": 66,
+     "ok": 57,
+     "ref": 6,
+     "wd": 1,
+     "und": 0,
+     "rate": 90,
+     "refrate": 10,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "balcony": {
+     "n": 3,
+     "ok": 3,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "access": {
+     "n": 12,
+     "ok": 4,
+     "ref": 5,
+     "wd": 0,
+     "und": 0,
+     "rate": 44,
+     "refrate": 56,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "cou": {
+     "n": 43,
+     "ok": 28,
+     "ref": 8,
+     "wd": 2,
+     "und": 0,
+     "rate": 78,
+     "refrate": 22,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "shopfront": {
+     "n": 3,
+     "ok": 2,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "fence": {
+     "n": 8,
+     "ok": 3,
+     "ref": 2,
+     "wd": 1,
+     "und": 0,
+     "rate": 60,
+     "refrate": 40,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "lawful": {
+     "n": 9,
+     "ok": 6,
+     "ref": 3,
+     "wd": 0,
+     "und": 0,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "render": {
+     "n": 8,
+     "ok": 7,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 88,
+     "refrate": 12,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "decking": {
+     "n": 0,
+     "ok": 0,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": null,
+     "refrate": null,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    }
+   }
+  },
+  "conwy": {
+   "n": 873,
+   "ok": 709,
+   "ref": 88,
+   "wd": 39,
+   "und": 36,
+   "rate": 89,
+   "refrate": 11,
+   "days": 83,
+   "ndays": 724,
+   "in8": 23,
+   "name": "Conwy",
+   "full": {
+    "n": 541,
+    "ok": 424,
+    "ref": 65,
+    "wd": 24,
+    "und": 28,
+    "rate": 87,
+    "refrate": 13,
+    "days": 92,
+    "ndays": 479,
+    "in8": 18
+   },
+   "types": {
+    "Full": 541,
+    "Conditions": 94,
+    "Amendment": 75,
+    "Trees": 65,
+    "Heritage": 47,
+    "Outline": 31,
+    "Advertising": 18,
+    "Other": 1,
+    "Telecoms": 1
+   },
+   "towns": [
+    [
+     "Cyngor Tref Colwyn Town Council",
+     167
+    ],
+    [
+     "Cyngor Tref Llandudno Town Council",
+     159
+    ],
+    [
+     "Cyngor Tref Conwy Town Council",
+     101
+    ],
+    [
+     "Cyngor Tref Towyn a Bae Cinmel Town Council",
+     53
+    ],
+    [
+     "Cyngor Tref Abergele Town Council",
+     49
+    ],
+    [
+     "Cyngor Tref Penmaenmawr Town Council",
+     34
+    ],
+    [
+     "Cyngor Cymuned Betws yn Rhos Community Council",
+     32
+    ],
+    [
+     "Cyngor Tref Llanrwst Town Council",
+     28
+    ]
+   ],
+   "topics": {
+    "ext": {
+     "n": 200,
+     "ok": 176,
+     "ref": 17,
+     "wd": 1,
+     "und": 6,
+     "rate": 91,
+     "refrate": 9,
+     "days": 75,
+     "ndays": 190,
+     "in8": 25
+    },
+    "single": {
+     "n": 66,
+     "ok": 61,
+     "ref": 4,
+     "wd": 1,
+     "und": 0,
+     "rate": 94,
+     "refrate": 6,
+     "days": 70,
+     "ndays": 64,
+     "in8": 33
+    },
+    "two": {
+     "n": 38,
+     "ok": 33,
+     "ref": 3,
+     "wd": 1,
+     "und": 1,
+     "rate": 92,
+     "refrate": 8,
+     "days": 80,
+     "ndays": 35,
+     "in8": 11
+    },
+    "loft": {
+     "n": 19,
+     "ok": 18,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 17,
+     "in8": null
+    },
+    "porch": {
+     "n": 23,
+     "ok": 21,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 91,
+     "refrate": 9,
+     "days": 68,
+     "ndays": 23,
+     "in8": 30
+    },
+    "conservatory": {
+     "n": 22,
+     "ok": 19,
+     "ref": 3,
+     "wd": 0,
+     "und": 0,
+     "rate": 86,
+     "refrate": 14,
+     "days": 64,
+     "ndays": 22,
+     "in8": 36
+    },
+    "garage": {
+     "n": 60,
+     "ok": 50,
+     "ref": 7,
+     "wd": 1,
+     "und": 2,
+     "rate": 88,
+     "refrate": 12,
+     "days": 79,
+     "ndays": 55,
+     "in8": 20
+    },
+    "annexe": {
+     "n": 12,
+     "ok": 8,
+     "ref": 3,
+     "wd": 0,
+     "und": 1,
+     "rate": 73,
+     "refrate": 27,
+     "days": null,
+     "ndays": 11,
+     "in8": null
+    },
+    "garden": {
+     "n": 5,
+     "ok": 4,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 5,
+     "in8": null
+    },
+    "barn": {
+     "n": 6,
+     "ok": 2,
+     "ref": 1,
+     "wd": 1,
+     "und": 2,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 3,
+     "in8": null
+    },
+    "holiday": {
+     "n": 29,
+     "ok": 16,
+     "ref": 6,
+     "wd": 4,
+     "und": 3,
+     "rate": 73,
+     "refrate": 27,
+     "days": 98,
+     "ndays": 21,
+     "in8": 14
+    },
+    "solar": {
+     "n": 18,
+     "ok": 13,
+     "ref": 2,
+     "wd": 1,
+     "und": 2,
+     "rate": 87,
+     "refrate": 13,
+     "days": null,
+     "ndays": 14,
+     "in8": null
+    },
+    "heatpump": {
+     "n": 8,
+     "ok": 5,
+     "ref": 1,
+     "wd": 2,
+     "und": 0,
+     "rate": 83,
+     "refrate": 17,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "windows": {
+     "n": 14,
+     "ok": 13,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 13,
+     "in8": null
+    },
+    "hmo": {
+     "n": 4,
+     "ok": 2,
+     "ref": 1,
+     "wd": 1,
+     "und": 0,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 3,
+     "in8": null
+    },
+    "house": {
+     "n": 40,
+     "ok": 28,
+     "ref": 4,
+     "wd": 3,
+     "und": 5,
+     "rate": 88,
+     "refrate": 12,
+     "days": 78,
+     "ndays": 32,
+     "in8": 22
+    },
+    "replacement": {
+     "n": 4,
+     "ok": 1,
+     "ref": 2,
+     "wd": 1,
+     "und": 0,
+     "rate": 33,
+     "refrate": 67,
+     "days": null,
+     "ndays": 3,
+     "in8": null
+    },
+    "retro": {
+     "n": 37,
+     "ok": 25,
+     "ref": 8,
+     "wd": 2,
+     "und": 2,
+     "rate": 76,
+     "refrate": 24,
+     "days": 98,
+     "ndays": 33,
+     "in8": 12
+    },
+    "vary": {
+     "n": 72,
+     "ok": 49,
+     "ref": 13,
+     "wd": 3,
+     "und": 7,
+     "rate": 79,
+     "refrate": 21,
+     "days": 81,
+     "ndays": 60,
+     "in8": 25
+    },
+    "nma": {
+     "n": 52,
+     "ok": 43,
+     "ref": 2,
+     "wd": 6,
+     "und": 1,
+     "rate": 96,
+     "refrate": 4,
+     "days": 46,
+     "ndays": 45,
+     "in8": 56
+    },
+    "discharge": {
+     "n": 8,
+     "ok": 2,
+     "ref": 3,
+     "wd": 2,
+     "und": 1,
+     "rate": 40,
+     "refrate": 60,
+     "days": null,
+     "ndays": 5,
+     "in8": null
+    },
+    "farm": {
+     "n": 42,
+     "ok": 34,
+     "ref": 4,
+     "wd": 1,
+     "und": 3,
+     "rate": 89,
+     "refrate": 11,
+     "days": 66,
+     "ndays": 38,
+     "in8": 45
+    },
+    "balcony": {
+     "n": 18,
+     "ok": 15,
+     "ref": 3,
+     "wd": 0,
+     "und": 0,
+     "rate": 83,
+     "refrate": 17,
+     "days": null,
+     "ndays": 18,
+     "in8": null
+    },
+    "access": {
+     "n": 11,
+     "ok": 9,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "cou": {
+     "n": 72,
+     "ok": 53,
+     "ref": 13,
+     "wd": 1,
+     "und": 5,
+     "rate": 80,
+     "refrate": 20,
+     "days": 104,
+     "ndays": 66,
+     "in8": 11
+    },
+    "shopfront": {
+     "n": 7,
+     "ok": 7,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "fence": {
+     "n": 10,
+     "ok": 8,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "lawful": {
+     "n": 23,
+     "ok": 16,
+     "ref": 5,
+     "wd": 2,
+     "und": 0,
+     "rate": 76,
+     "refrate": 24,
+     "days": 58,
+     "ndays": 21,
+     "in8": 43
+    },
+    "render": {
+     "n": 11,
+     "ok": 10,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 91,
+     "refrate": 9,
+     "days": null,
+     "ndays": 11,
+     "in8": null
+    },
+    "decking": {
+     "n": 5,
+     "ok": 4,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    }
+   }
+  },
+  "denbighshire": {
+   "n": 577,
+   "ok": 346,
+   "ref": 25,
+   "wd": 16,
+   "und": 1,
+   "rate": 93,
+   "refrate": 7,
+   "days": null,
+   "ndays": 0,
+   "in8": null,
+   "name": "Denbighshire",
+   "full": {
+    "n": 305,
+    "ok": 164,
+    "ref": 19,
+    "wd": 13,
+    "und": 1,
+    "rate": 90,
+    "refrate": 10,
+    "days": null,
+    "ndays": 0,
+    "in8": null
+   },
+   "types": {
+    "Full": 305,
+    "Conditions": 116,
+    "Amendment": 39,
+    "Trees": 37,
+    "Outline": 36,
+    "Heritage": 29,
+    "Advertising": 11,
+    "Other": 4
+   },
+   "towns": [
+    [
+     "Prestatyn TC (43)",
+     69
+    ],
+    [
+     "Rhyl TC (45)",
+     69
+    ],
+    [
+     "Denbigh TC (01)",
+     50
+    ],
+    [
+     "Ruthin TC (02)",
+     42
+    ],
+    [
+     "Llangollen TC (03)",
+     32
+    ],
+    [
+     "St. Asaph CC (46)",
+     30
+    ],
+    [
+     "Llanfair DC (20)",
+     26
+    ],
+    [
+     "Bodelwyddan CC (40)",
+     21
+    ]
+   ],
+   "topics": {
+    "ext": {
+     "n": 138,
+     "ok": 87,
+     "ref": 10,
+     "wd": 3,
+     "und": 0,
+     "rate": 90,
+     "refrate": 10,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "single": {
+     "n": 61,
+     "ok": 45,
+     "ref": 2,
+     "wd": 2,
+     "und": 0,
+     "rate": 96,
+     "refrate": 4,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "two": {
+     "n": 24,
+     "ok": 14,
+     "ref": 3,
+     "wd": 0,
+     "und": 0,
+     "rate": 82,
+     "refrate": 18,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "loft": {
+     "n": 19,
+     "ok": 6,
+     "ref": 3,
+     "wd": 2,
+     "und": 0,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "porch": {
+     "n": 10,
+     "ok": 7,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 88,
+     "refrate": 12,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "conservatory": {
+     "n": 16,
+     "ok": 9,
+     "ref": 4,
+     "wd": 0,
+     "und": 0,
+     "rate": 69,
+     "refrate": 31,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "garage": {
+     "n": 19,
+     "ok": 13,
+     "ref": 2,
+     "wd": 1,
+     "und": 0,
+     "rate": 87,
+     "refrate": 13,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "annexe": {
+     "n": 8,
+     "ok": 4,
+     "ref": 0,
+     "wd": 2,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "garden": {
+     "n": 5,
+     "ok": 4,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "barn": {
+     "n": 4,
+     "ok": 0,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": null,
+     "refrate": null,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "holiday": {
+     "n": 16,
+     "ok": 4,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "solar": {
+     "n": 4,
+     "ok": 3,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "heatpump": {
+     "n": 7,
+     "ok": 5,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "windows": {
+     "n": 8,
+     "ok": 5,
+     "ref": 0,
+     "wd": 2,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "hmo": {
+     "n": 2,
+     "ok": 1,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 50,
+     "refrate": 50,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "house": {
+     "n": 82,
+     "ok": 54,
+     "ref": 7,
+     "wd": 2,
+     "und": 0,
+     "rate": 89,
+     "refrate": 11,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "replacement": {
+     "n": 7,
+     "ok": 2,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "retro": {
+     "n": 15,
+     "ok": 9,
+     "ref": 1,
+     "wd": 1,
+     "und": 0,
+     "rate": 90,
+     "refrate": 10,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "vary": {
+     "n": 22,
+     "ok": 12,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 92,
+     "refrate": 8,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "nma": {
+     "n": 23,
+     "ok": 20,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "discharge": {
+     "n": 0,
+     "ok": 0,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": null,
+     "refrate": null,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "farm": {
+     "n": 31,
+     "ok": 15,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "balcony": {
+     "n": 11,
+     "ok": 4,
+     "ref": 4,
+     "wd": 1,
+     "und": 0,
+     "rate": 50,
+     "refrate": 50,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "access": {
+     "n": 7,
+     "ok": 5,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 83,
+     "refrate": 17,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "cou": {
+     "n": 43,
+     "ok": 15,
+     "ref": 3,
+     "wd": 7,
+     "und": 0,
+     "rate": 83,
+     "refrate": 17,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "shopfront": {
+     "n": 5,
+     "ok": 2,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "fence": {
+     "n": 4,
+     "ok": 1,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "lawful": {
+     "n": 22,
+     "ok": 15,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 94,
+     "refrate": 6,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "render": {
+     "n": 2,
+     "ok": 1,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "decking": {
+     "n": 7,
+     "ok": 2,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    }
+   }
+  },
+  "flintshire": {
+   "n": 1012,
+   "ok": 755,
+   "ref": 110,
+   "wd": 90,
+   "und": 35,
+   "rate": 87,
+   "refrate": 13,
+   "days": 56,
+   "ndays": 924,
+   "in8": 52,
+   "name": "Flintshire",
+   "full": {
+    "n": 518,
+    "ok": 378,
+    "ref": 59,
+    "wd": 48,
+    "und": 24,
+    "rate": 86,
+    "refrate": 14,
+    "days": 62,
+    "ndays": 470,
+    "in8": 44
+   },
+   "types": {
+    "Full": 518,
+    "Conditions": 181,
+    "Outline": 111,
+    "Amendment": 101,
+    "Heritage": 35,
+    "Trees": 32,
+    "Advertising": 23,
+    "Other": 9,
+    "Telecoms": 2
+   },
+   "towns": [
+    [
+     "Flintshire Community Flint Town Council",
+     73
+    ],
+    [
+     "Flintshire Community Hawarden Community Council",
+     68
+    ],
+    [
+     "Flintshire Community Buckley Town Council",
+     66
+    ],
+    [
+     "Flintshire Community Connah's Quay Town Council",
+     59
+    ],
+    [
+     "Flintshire Community Mold Town Council",
+     54
+    ],
+    [
+     "Flintshire Community Llanasa Community Council",
+     46
+    ],
+    [
+     "Flintshire Community Sealand Community Council",
+     39
+    ],
+    [
+     "Flintshire Community Shotton Town Council",
+     38
+    ]
+   ],
+   "topics": {
+    "ext": {
+     "n": 256,
+     "ok": 219,
+     "ref": 17,
+     "wd": 12,
+     "und": 7,
+     "rate": 93,
+     "refrate": 7,
+     "days": 53,
+     "ndays": 248,
+     "in8": 65
+    },
+    "single": {
+     "n": 143,
+     "ok": 127,
+     "ref": 7,
+     "wd": 5,
+     "und": 4,
+     "rate": 95,
+     "refrate": 5,
+     "days": 53,
+     "ndays": 139,
+     "in8": 68
+    },
+    "two": {
+     "n": 68,
+     "ok": 47,
+     "ref": 10,
+     "wd": 7,
+     "und": 2,
+     "rate": 82,
+     "refrate": 18,
+     "days": 55,
+     "ndays": 63,
+     "in8": 59
+    },
+    "loft": {
+     "n": 23,
+     "ok": 20,
+     "ref": 3,
+     "wd": 0,
+     "und": 0,
+     "rate": 87,
+     "refrate": 13,
+     "days": 48,
+     "ndays": 23,
+     "in8": 78
+    },
+    "porch": {
+     "n": 23,
+     "ok": 19,
+     "ref": 1,
+     "wd": 2,
+     "und": 1,
+     "rate": 95,
+     "refrate": 5,
+     "days": 56,
+     "ndays": 22,
+     "in8": 68
+    },
+    "conservatory": {
+     "n": 23,
+     "ok": 18,
+     "ref": 5,
+     "wd": 0,
+     "und": 0,
+     "rate": 78,
+     "refrate": 22,
+     "days": 53,
+     "ndays": 23,
+     "in8": 83
+    },
+    "garage": {
+     "n": 89,
+     "ok": 74,
+     "ref": 5,
+     "wd": 6,
+     "und": 3,
+     "rate": 94,
+     "refrate": 6,
+     "days": 55,
+     "ndays": 84,
+     "in8": 56
+    },
+    "annexe": {
+     "n": 7,
+     "ok": 5,
+     "ref": 1,
+     "wd": 1,
+     "und": 0,
+     "rate": 83,
+     "refrate": 17,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "garden": {
+     "n": 12,
+     "ok": 10,
+     "ref": 1,
+     "wd": 1,
+     "und": 0,
+     "rate": 91,
+     "refrate": 9,
+     "days": null,
+     "ndays": 12,
+     "in8": null
+    },
+    "barn": {
+     "n": 8,
+     "ok": 4,
+     "ref": 3,
+     "wd": 1,
+     "und": 0,
+     "rate": 57,
+     "refrate": 43,
+     "days": null,
+     "ndays": 8,
+     "in8": null
+    },
+    "holiday": {
+     "n": 20,
+     "ok": 12,
+     "ref": 5,
+     "wd": 2,
+     "und": 1,
+     "rate": 71,
+     "refrate": 29,
+     "days": null,
+     "ndays": 17,
+     "in8": null
+    },
+    "solar": {
+     "n": 7,
+     "ok": 5,
+     "ref": 1,
+     "wd": 1,
+     "und": 0,
+     "rate": 83,
+     "refrate": 17,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "heatpump": {
+     "n": 9,
+     "ok": 8,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 89,
+     "refrate": 11,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "windows": {
+     "n": 18,
+     "ok": 5,
+     "ref": 7,
+     "wd": 4,
+     "und": 2,
+     "rate": 42,
+     "refrate": 58,
+     "days": null,
+     "ndays": 14,
+     "in8": null
+    },
+    "hmo": {
+     "n": 16,
+     "ok": 7,
+     "ref": 5,
+     "wd": 2,
+     "und": 1,
+     "rate": 58,
+     "refrate": 42,
+     "days": null,
+     "ndays": 13,
+     "in8": null
+    },
+    "house": {
+     "n": 44,
+     "ok": 23,
+     "ref": 9,
+     "wd": 9,
+     "und": 2,
+     "rate": 72,
+     "refrate": 28,
+     "days": 76,
+     "ndays": 39,
+     "in8": 38
+    },
+    "replacement": {
+     "n": 4,
+     "ok": 1,
+     "ref": 1,
+     "wd": 2,
+     "und": 0,
+     "rate": 50,
+     "refrate": 50,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "retro": {
+     "n": 35,
+     "ok": 20,
+     "ref": 7,
+     "wd": 4,
+     "und": 1,
+     "rate": 74,
+     "refrate": 26,
+     "days": 84,
+     "ndays": 29,
+     "in8": 21
+    },
+    "vary": {
+     "n": 29,
+     "ok": 19,
+     "ref": 2,
+     "wd": 3,
+     "und": 2,
+     "rate": 90,
+     "refrate": 10,
+     "days": 104,
+     "ndays": 23,
+     "in8": 26
+    },
+    "nma": {
+     "n": 53,
+     "ok": 43,
+     "ref": 7,
+     "wd": 1,
+     "und": 2,
+     "rate": 86,
+     "refrate": 14,
+     "days": 26,
+     "ndays": 51,
+     "in8": 90
+    },
+    "discharge": {
+     "n": 146,
+     "ok": 130,
+     "ref": 3,
+     "wd": 10,
+     "und": 1,
+     "rate": 98,
+     "refrate": 2,
+     "days": 49,
+     "ndays": 136,
+     "in8": 60
+    },
+    "farm": {
+     "n": 26,
+     "ok": 16,
+     "ref": 4,
+     "wd": 5,
+     "und": 0,
+     "rate": 80,
+     "refrate": 20,
+     "days": 72,
+     "ndays": 23,
+     "in8": 39
+    },
+    "balcony": {
+     "n": 6,
+     "ok": 6,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "access": {
+     "n": 16,
+     "ok": 8,
+     "ref": 2,
+     "wd": 3,
+     "und": 1,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 12,
+     "in8": null
+    },
+    "cou": {
+     "n": 85,
+     "ok": 41,
+     "ref": 22,
+     "wd": 16,
+     "und": 5,
+     "rate": 65,
+     "refrate": 35,
+     "days": 93,
+     "ndays": 74,
+     "in8": 11
+    },
+    "shopfront": {
+     "n": 2,
+     "ok": 1,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "fence": {
+     "n": 23,
+     "ok": 18,
+     "ref": 3,
+     "wd": 2,
+     "und": 0,
+     "rate": 86,
+     "refrate": 14,
+     "days": 69,
+     "ndays": 23,
+     "in8": 35
+    },
+    "lawful": {
+     "n": 34,
+     "ok": 29,
+     "ref": 5,
+     "wd": 0,
+     "und": 0,
+     "rate": 85,
+     "refrate": 15,
+     "days": 54,
+     "ndays": 34,
+     "in8": 62
+    },
+    "render": {
+     "n": 13,
+     "ok": 12,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 13,
+     "in8": null
+    },
+    "decking": {
+     "n": 0,
+     "ok": 0,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": null,
+     "refrate": null,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    }
+   }
+  },
+  "gwynedd": {
+   "n": 844,
+   "ok": 590,
+   "ref": 70,
+   "wd": 13,
+   "und": 1,
+   "rate": 89,
+   "refrate": 11,
+   "days": null,
+   "ndays": 0,
+   "in8": null,
+   "name": "Gwynedd",
+   "full": {
+    "n": 551,
+    "ok": 375,
+    "ref": 47,
+    "wd": 9,
+    "und": 0,
+    "rate": 89,
+    "refrate": 11,
+    "days": null,
+    "ndays": 0,
+    "in8": null
+   },
+   "types": {
+    "Full": 551,
+    "Conditions": 126,
+    "Amendment": 55,
+    "Outline": 42,
+    "Heritage": 39,
+    "Trees": 21,
+    "Advertising": 9,
+    "Telecoms": 1
+   },
+   "towns": [
+    [
+     "Caernarfon",
+     61
+    ],
+    [
+     "Llanengan",
+     52
+    ],
+    [
+     "Nefyn",
+     38
+    ],
+    [
+     "Llanddeiniolen",
+     34
+    ],
+    [
+     "Bangor",
+     34
+    ],
+    [
+     "Llannor",
+     34
+    ],
+    [
+     "Porthmadog",
+     30
+    ],
+    [
+     "Llandwrog",
+     27
+    ]
+   ],
+   "topics": {
+    "ext": {
+     "n": 209,
+     "ok": 163,
+     "ref": 11,
+     "wd": 1,
+     "und": 0,
+     "rate": 94,
+     "refrate": 6,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "single": {
+     "n": 90,
+     "ok": 71,
+     "ref": 5,
+     "wd": 0,
+     "und": 0,
+     "rate": 93,
+     "refrate": 7,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "two": {
+     "n": 61,
+     "ok": 41,
+     "ref": 3,
+     "wd": 1,
+     "und": 0,
+     "rate": 93,
+     "refrate": 7,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "loft": {
+     "n": 30,
+     "ok": 22,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 92,
+     "refrate": 8,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "porch": {
+     "n": 20,
+     "ok": 18,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 95,
+     "refrate": 5,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "conservatory": {
+     "n": 16,
+     "ok": 12,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "garage": {
+     "n": 43,
+     "ok": 35,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 97,
+     "refrate": 3,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "annexe": {
+     "n": 10,
+     "ok": 5,
+     "ref": 3,
+     "wd": 1,
+     "und": 0,
+     "rate": 62,
+     "refrate": 38,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "garden": {
+     "n": 5,
+     "ok": 5,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "barn": {
+     "n": 8,
+     "ok": 4,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "holiday": {
+     "n": 36,
+     "ok": 9,
+     "ref": 13,
+     "wd": 5,
+     "und": 0,
+     "rate": 41,
+     "refrate": 59,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "solar": {
+     "n": 28,
+     "ok": 22,
+     "ref": 3,
+     "wd": 0,
+     "und": 0,
+     "rate": 88,
+     "refrate": 12,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "heatpump": {
+     "n": 44,
+     "ok": 40,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 95,
+     "refrate": 5,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "windows": {
+     "n": 12,
+     "ok": 8,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 89,
+     "refrate": 11,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "hmo": {
+     "n": 5,
+     "ok": 3,
+     "ref": 1,
+     "wd": 1,
+     "und": 0,
+     "rate": 75,
+     "refrate": 25,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "house": {
+     "n": 38,
+     "ok": 20,
+     "ref": 6,
+     "wd": 0,
+     "und": 0,
+     "rate": 77,
+     "refrate": 23,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "replacement": {
+     "n": 4,
+     "ok": 2,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "retro": {
+     "n": 21,
+     "ok": 14,
+     "ref": 2,
+     "wd": 1,
+     "und": 0,
+     "rate": 88,
+     "refrate": 12,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "vary": {
+     "n": 20,
+     "ok": 16,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 94,
+     "refrate": 6,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "nma": {
+     "n": 25,
+     "ok": 22,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 92,
+     "refrate": 8,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "discharge": {
+     "n": 90,
+     "ok": 81,
+     "ref": 1,
+     "wd": 2,
+     "und": 0,
+     "rate": 99,
+     "refrate": 1,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "farm": {
+     "n": 56,
+     "ok": 32,
+     "ref": 5,
+     "wd": 1,
+     "und": 0,
+     "rate": 86,
+     "refrate": 14,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "balcony": {
+     "n": 21,
+     "ok": 14,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "access": {
+     "n": 21,
+     "ok": 14,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 93,
+     "refrate": 7,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "cou": {
+     "n": 67,
+     "ok": 32,
+     "ref": 12,
+     "wd": 5,
+     "und": 0,
+     "rate": 73,
+     "refrate": 27,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "shopfront": {
+     "n": 4,
+     "ok": 3,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "fence": {
+     "n": 8,
+     "ok": 4,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "lawful": {
+     "n": 15,
+     "ok": 7,
+     "ref": 4,
+     "wd": 0,
+     "und": 0,
+     "rate": 64,
+     "refrate": 36,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "render": {
+     "n": 11,
+     "ok": 9,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 82,
+     "refrate": 18,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "decking": {
+     "n": 3,
+     "ok": 1,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    }
+   }
+  },
+  "isle-of-anglesey": {
+   "n": 887,
+   "ok": 754,
+   "ref": 53,
+   "wd": 41,
+   "und": 23,
+   "rate": 93,
+   "refrate": 7,
+   "days": 66,
+   "ndays": 848,
+   "in8": 38,
+   "name": "Isle of Anglesey",
+   "full": {
+    "n": 376,
+    "ok": 315,
+    "ref": 17,
+    "wd": 25,
+    "und": 14,
+    "rate": 95,
+    "refrate": 5,
+    "days": 77,
+    "ndays": 357,
+    "in8": 21
+   },
+   "types": {
+    "Full": 376,
+    "Amendment": 184,
+    "Conditions": 140,
+    "Outline": 95,
+    "Heritage": 42,
+    "Trees": 26,
+    "Advertising": 14,
+    "Other": 10
+   },
+   "towns": [
+    [
+     "Holyhead",
+     79
+    ],
+    [
+     "Llanfaelog",
+     63
+    ],
+    [
+     "Llanfair M.E.",
+     62
+    ],
+    [
+     "Trearddur",
+     51
+    ],
+    [
+     "Llangefni",
+     41
+    ],
+    [
+     "Amlwch",
+     40
+    ],
+    [
+     "Menai Bridge",
+     34
+    ],
+    [
+     "Moelfre",
+     31
+    ]
+   ],
+   "topics": {
+    "ext": {
+     "n": 223,
+     "ok": 203,
+     "ref": 2,
+     "wd": 12,
+     "und": 4,
+     "rate": 99,
+     "refrate": 1,
+     "days": 65,
+     "ndays": 217,
+     "in8": 30
+    },
+    "single": {
+     "n": 6,
+     "ok": 6,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "two": {
+     "n": 2,
+     "ok": 1,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 1,
+     "in8": null
+    },
+    "loft": {
+     "n": 4,
+     "ok": 3,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 3,
+     "in8": null
+    },
+    "porch": {
+     "n": 3,
+     "ok": 3,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 3,
+     "in8": null
+    },
+    "conservatory": {
+     "n": 8,
+     "ok": 8,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 8,
+     "in8": null
+    },
+    "garage": {
+     "n": 63,
+     "ok": 53,
+     "ref": 4,
+     "wd": 3,
+     "und": 1,
+     "rate": 93,
+     "refrate": 7,
+     "days": 77,
+     "ndays": 60,
+     "in8": 35
+    },
+    "annexe": {
+     "n": 22,
+     "ok": 18,
+     "ref": 3,
+     "wd": 1,
+     "und": 0,
+     "rate": 86,
+     "refrate": 14,
+     "days": 118,
+     "ndays": 22,
+     "in8": 27
+    },
+    "garden": {
+     "n": 2,
+     "ok": 2,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "barn": {
+     "n": 15,
+     "ok": 10,
+     "ref": 1,
+     "wd": 3,
+     "und": 0,
+     "rate": 91,
+     "refrate": 9,
+     "days": null,
+     "ndays": 14,
+     "in8": null
+    },
+    "holiday": {
+     "n": 47,
+     "ok": 21,
+     "ref": 14,
+     "wd": 7,
+     "und": 4,
+     "rate": 60,
+     "refrate": 40,
+     "days": 98,
+     "ndays": 42,
+     "in8": 21
+    },
+    "solar": {
+     "n": 28,
+     "ok": 25,
+     "ref": 1,
+     "wd": 1,
+     "und": 0,
+     "rate": 96,
+     "refrate": 4,
+     "days": 68,
+     "ndays": 27,
+     "in8": 30
+    },
+    "heatpump": {
+     "n": 31,
+     "ok": 30,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": 54,
+     "ndays": 31,
+     "in8": 68
+    },
+    "windows": {
+     "n": 5,
+     "ok": 5,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 5,
+     "in8": null
+    },
+    "hmo": {
+     "n": 2,
+     "ok": 2,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "house": {
+     "n": 49,
+     "ok": 34,
+     "ref": 5,
+     "wd": 5,
+     "und": 5,
+     "rate": 87,
+     "refrate": 13,
+     "days": 140,
+     "ndays": 44,
+     "in8": 23
+    },
+    "replacement": {
+     "n": 22,
+     "ok": 18,
+     "ref": 0,
+     "wd": 2,
+     "und": 2,
+     "rate": 100,
+     "refrate": 0,
+     "days": 92,
+     "ndays": 20,
+     "in8": 35
+    },
+    "retro": {
+     "n": 89,
+     "ok": 76,
+     "ref": 7,
+     "wd": 1,
+     "und": 2,
+     "rate": 92,
+     "refrate": 8,
+     "days": 63,
+     "ndays": 84,
+     "in8": 39
+    },
+    "vary": {
+     "n": 62,
+     "ok": 50,
+     "ref": 4,
+     "wd": 4,
+     "und": 2,
+     "rate": 93,
+     "refrate": 7,
+     "days": 65,
+     "ndays": 58,
+     "in8": 40
+    },
+    "nma": {
+     "n": 0,
+     "ok": 0,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": null,
+     "refrate": null,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "discharge": {
+     "n": 79,
+     "ok": 76,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 99,
+     "refrate": 1,
+     "days": 40,
+     "ndays": 77,
+     "in8": 70
+    },
+    "farm": {
+     "n": 62,
+     "ok": 52,
+     "ref": 5,
+     "wd": 1,
+     "und": 1,
+     "rate": 91,
+     "refrate": 9,
+     "days": 55,
+     "ndays": 58,
+     "in8": 55
+    },
+    "balcony": {
+     "n": 24,
+     "ok": 22,
+     "ref": 1,
+     "wd": 0,
+     "und": 1,
+     "rate": 96,
+     "refrate": 4,
+     "days": 82,
+     "ndays": 23,
+     "in8": 9
+    },
+    "access": {
+     "n": 23,
+     "ok": 12,
+     "ref": 5,
+     "wd": 3,
+     "und": 3,
+     "rate": 71,
+     "refrate": 29,
+     "days": 186,
+     "ndays": 20,
+     "in8": 15
+    },
+    "cou": {
+     "n": 54,
+     "ok": 41,
+     "ref": 9,
+     "wd": 0,
+     "und": 1,
+     "rate": 82,
+     "refrate": 18,
+     "days": 98,
+     "ndays": 50,
+     "in8": 16
+    },
+    "shopfront": {
+     "n": 0,
+     "ok": 0,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": null,
+     "refrate": null,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "fence": {
+     "n": 9,
+     "ok": 9,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "lawful": {
+     "n": 54,
+     "ok": 37,
+     "ref": 7,
+     "wd": 5,
+     "und": 3,
+     "rate": 84,
+     "refrate": 16,
+     "days": 136,
+     "ndays": 49,
+     "in8": 18
+    },
+    "render": {
+     "n": 3,
+     "ok": 2,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 3,
+     "in8": null
+    },
+    "decking": {
+     "n": 1,
+     "ok": 1,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 1,
+     "in8": null
+    }
+   }
+  },
+  "merthyr-tydfil": {
+   "n": 347,
+   "ok": 282,
+   "ref": 26,
+   "wd": 8,
+   "und": 0,
+   "rate": 92,
+   "refrate": 8,
+   "days": 48,
+   "ndays": 316,
+   "in8": 73,
+   "name": "Merthyr Tydfil",
+   "full": {
+    "n": 205,
+    "ok": 168,
+    "ref": 19,
+    "wd": 4,
+    "und": 0,
+    "rate": 90,
+    "refrate": 10,
+    "days": 50,
+    "ndays": 191,
+    "in8": 72
+   },
+   "types": {
+    "Full": 205,
+    "Conditions": 70,
+    "Other": 30,
+    "Amendment": 14,
+    "Advertising": 11,
+    "Heritage": 8,
+    "Trees": 5,
+    "Outline": 4
+   },
+   "towns": [],
+   "topics": {
+    "ext": {
+     "n": 85,
+     "ok": 72,
+     "ref": 7,
+     "wd": 2,
+     "und": 0,
+     "rate": 91,
+     "refrate": 9,
+     "days": 48,
+     "ndays": 81,
+     "in8": 84
+    },
+    "single": {
+     "n": 43,
+     "ok": 40,
+     "ref": 3,
+     "wd": 0,
+     "und": 0,
+     "rate": 93,
+     "refrate": 7,
+     "days": 43,
+     "ndays": 43,
+     "in8": 86
+    },
+    "two": {
+     "n": 27,
+     "ok": 23,
+     "ref": 2,
+     "wd": 1,
+     "und": 0,
+     "rate": 92,
+     "refrate": 8,
+     "days": 47,
+     "ndays": 26,
+     "in8": 88
+    },
+    "loft": {
+     "n": 9,
+     "ok": 7,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 78,
+     "refrate": 22,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "porch": {
+     "n": 5,
+     "ok": 4,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 5,
+     "in8": null
+    },
+    "conservatory": {
+     "n": 4,
+     "ok": 3,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "garage": {
+     "n": 30,
+     "ok": 25,
+     "ref": 2,
+     "wd": 1,
+     "und": 0,
+     "rate": 93,
+     "refrate": 7,
+     "days": 50,
+     "ndays": 28,
+     "in8": 75
+    },
+    "annexe": {
+     "n": 5,
+     "ok": 5,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 5,
+     "in8": null
+    },
+    "garden": {
+     "n": 4,
+     "ok": 3,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 75,
+     "refrate": 25,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "barn": {
+     "n": 4,
+     "ok": 3,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 3,
+     "in8": null
+    },
+    "holiday": {
+     "n": 2,
+     "ok": 2,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "solar": {
+     "n": 12,
+     "ok": 12,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 12,
+     "in8": null
+    },
+    "heatpump": {
+     "n": 4,
+     "ok": 4,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "windows": {
+     "n": 3,
+     "ok": 3,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 3,
+     "in8": null
+    },
+    "hmo": {
+     "n": 9,
+     "ok": 0,
+     "ref": 9,
+     "wd": 0,
+     "und": 0,
+     "rate": 0,
+     "refrate": 100,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "house": {
+     "n": 8,
+     "ok": 4,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "replacement": {
+     "n": 2,
+     "ok": 0,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 0,
+     "refrate": 100,
+     "days": null,
+     "ndays": 1,
+     "in8": null
+    },
+    "retro": {
+     "n": 22,
+     "ok": 18,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 18,
+     "in8": null
+    },
+    "vary": {
+     "n": 9,
+     "ok": 7,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "nma": {
+     "n": 13,
+     "ok": 11,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 85,
+     "refrate": 15,
+     "days": null,
+     "ndays": 13,
+     "in8": null
+    },
+    "discharge": {
+     "n": 63,
+     "ok": 52,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": 38,
+     "ndays": 53,
+     "in8": 64
+    },
+    "farm": {
+     "n": 2,
+     "ok": 1,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "balcony": {
+     "n": 6,
+     "ok": 3,
+     "ref": 1,
+     "wd": 2,
+     "und": 0,
+     "rate": 75,
+     "refrate": 25,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "access": {
+     "n": 4,
+     "ok": 4,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "cou": {
+     "n": 41,
+     "ok": 30,
+     "ref": 8,
+     "wd": 2,
+     "und": 0,
+     "rate": 79,
+     "refrate": 21,
+     "days": 49,
+     "ndays": 40,
+     "in8": 65
+    },
+    "shopfront": {
+     "n": 7,
+     "ok": 4,
+     "ref": 2,
+     "wd": 1,
+     "und": 0,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "fence": {
+     "n": 9,
+     "ok": 6,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "lawful": {
+     "n": 9,
+     "ok": 7,
+     "ref": 0,
+     "wd": 2,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "render": {
+     "n": 3,
+     "ok": 2,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "decking": {
+     "n": 4,
+     "ok": 2,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 50,
+     "refrate": 50,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    }
+   }
+  },
+  "monmouthshire": {
+   "n": 1207,
+   "ok": 1064,
+   "ref": 30,
+   "wd": 31,
+   "und": 80,
+   "rate": 97,
+   "refrate": 3,
+   "days": 48,
+   "ndays": 1127,
+   "in8": 56,
+   "name": "Monmouthshire",
+   "full": {
+    "n": 507,
+    "ok": 438,
+    "ref": 16,
+    "wd": 15,
+    "und": 37,
+    "rate": 96,
+    "refrate": 4,
+    "days": 72,
+    "ndays": 470,
+    "in8": 38
+   },
+   "types": {
+    "Full": 507,
+    "Trees": 194,
+    "Conditions": 193,
+    "Outline": 94,
+    "Amendment": 89,
+    "Heritage": 73,
+    "Other": 44,
+    "Advertising": 13
+   },
+   "towns": [
+    [
+     "Abergavenny Town Council",
+     155
+    ],
+    [
+     "Monmouth Town Council",
+     122
+    ],
+    [
+     "Chepstow Town Council",
+     97
+    ],
+    [
+     "Trellech United Community Council",
+     81
+    ],
+    [
+     "Usk Town Council",
+     61
+    ],
+    [
+     "Llangybi Fawr Community Council",
+     56
+    ],
+    [
+     "Mitchel Troy Community Council",
+     49
+    ],
+    [
+     "Magor With Undy Town Council",
+     47
+    ]
+   ],
+   "topics": {
+    "ext": {
+     "n": 223,
+     "ok": 203,
+     "ref": 6,
+     "wd": 6,
+     "und": 7,
+     "rate": 97,
+     "refrate": 3,
+     "days": 56,
+     "ndays": 216,
+     "in8": 50
+    },
+    "single": {
+     "n": 126,
+     "ok": 116,
+     "ref": 5,
+     "wd": 2,
+     "und": 2,
+     "rate": 96,
+     "refrate": 4,
+     "days": 53,
+     "ndays": 124,
+     "in8": 53
+    },
+    "two": {
+     "n": 47,
+     "ok": 42,
+     "ref": 0,
+     "wd": 2,
+     "und": 2,
+     "rate": 100,
+     "refrate": 0,
+     "days": 71,
+     "ndays": 45,
+     "in8": 33
+    },
+    "loft": {
+     "n": 31,
+     "ok": 29,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 94,
+     "refrate": 6,
+     "days": 68,
+     "ndays": 31,
+     "in8": 39
+    },
+    "porch": {
+     "n": 31,
+     "ok": 30,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": 49,
+     "ndays": 31,
+     "in8": 55
+    },
+    "conservatory": {
+     "n": 27,
+     "ok": 27,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": 39,
+     "ndays": 27,
+     "in8": 67
+    },
+    "garage": {
+     "n": 95,
+     "ok": 82,
+     "ref": 5,
+     "wd": 6,
+     "und": 2,
+     "rate": 94,
+     "refrate": 6,
+     "days": 55,
+     "ndays": 93,
+     "in8": 53
+    },
+    "annexe": {
+     "n": 14,
+     "ok": 14,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 14,
+     "in8": null
+    },
+    "garden": {
+     "n": 26,
+     "ok": 22,
+     "ref": 3,
+     "wd": 1,
+     "und": 0,
+     "rate": 88,
+     "refrate": 12,
+     "days": 46,
+     "ndays": 26,
+     "in8": 58
+    },
+    "barn": {
+     "n": 20,
+     "ok": 12,
+     "ref": 0,
+     "wd": 1,
+     "und": 7,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 13,
+     "in8": null
+    },
+    "holiday": {
+     "n": 20,
+     "ok": 11,
+     "ref": 0,
+     "wd": 2,
+     "und": 7,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 13,
+     "in8": null
+    },
+    "solar": {
+     "n": 25,
+     "ok": 19,
+     "ref": 3,
+     "wd": 1,
+     "und": 2,
+     "rate": 86,
+     "refrate": 14,
+     "days": 75,
+     "ndays": 23,
+     "in8": 30
+    },
+    "heatpump": {
+     "n": 10,
+     "ok": 9,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "windows": {
+     "n": 15,
+     "ok": 13,
+     "ref": 0,
+     "wd": 1,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 14,
+     "in8": null
+    },
+    "hmo": {
+     "n": 3,
+     "ok": 3,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 3,
+     "in8": null
+    },
+    "house": {
+     "n": 39,
+     "ok": 29,
+     "ref": 0,
+     "wd": 4,
+     "und": 6,
+     "rate": 100,
+     "refrate": 0,
+     "days": 119,
+     "ndays": 33,
+     "in8": 42
+    },
+    "replacement": {
+     "n": 4,
+     "ok": 4,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "retro": {
+     "n": 40,
+     "ok": 28,
+     "ref": 4,
+     "wd": 0,
+     "und": 8,
+     "rate": 88,
+     "refrate": 12,
+     "days": 88,
+     "ndays": 32,
+     "in8": 25
+    },
+    "vary": {
+     "n": 10,
+     "ok": 8,
+     "ref": 0,
+     "wd": 0,
+     "und": 2,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 8,
+     "in8": null
+    },
+    "nma": {
+     "n": 31,
+     "ok": 31,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": 20,
+     "ndays": 31,
+     "in8": 94
+    },
+    "discharge": {
+     "n": 153,
+     "ok": 135,
+     "ref": 0,
+     "wd": 3,
+     "und": 14,
+     "rate": 100,
+     "refrate": 0,
+     "days": 52,
+     "ndays": 139,
+     "in8": 55
+    },
+    "farm": {
+     "n": 63,
+     "ok": 44,
+     "ref": 7,
+     "wd": 0,
+     "und": 12,
+     "rate": 86,
+     "refrate": 14,
+     "days": 82,
+     "ndays": 51,
+     "in8": 45
+    },
+    "balcony": {
+     "n": 10,
+     "ok": 9,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 90,
+     "refrate": 10,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "access": {
+     "n": 12,
+     "ok": 9,
+     "ref": 1,
+     "wd": 2,
+     "und": 0,
+     "rate": 90,
+     "refrate": 10,
+     "days": null,
+     "ndays": 12,
+     "in8": null
+    },
+    "cou": {
+     "n": 76,
+     "ok": 64,
+     "ref": 2,
+     "wd": 2,
+     "und": 8,
+     "rate": 97,
+     "refrate": 3,
+     "days": 118,
+     "ndays": 68,
+     "in8": 21
+    },
+    "shopfront": {
+     "n": 6,
+     "ok": 5,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 5,
+     "in8": null
+    },
+    "fence": {
+     "n": 36,
+     "ok": 27,
+     "ref": 4,
+     "wd": 1,
+     "und": 4,
+     "rate": 87,
+     "refrate": 13,
+     "days": 62,
+     "ndays": 32,
+     "in8": 44
+    },
+    "lawful": {
+     "n": 11,
+     "ok": 9,
+     "ref": 0,
+     "wd": 0,
+     "und": 2,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "render": {
+     "n": 29,
+     "ok": 28,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 97,
+     "refrate": 3,
+     "days": 51,
+     "ndays": 29,
+     "in8": 55
+    },
+    "decking": {
+     "n": 10,
+     "ok": 7,
+     "ref": 0,
+     "wd": 0,
+     "und": 3,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    }
+   }
+  },
+  "neath-port-talbot": {
+   "n": 731,
+   "ok": 647,
+   "ref": 23,
+   "wd": 32,
+   "und": 29,
+   "rate": 97,
+   "refrate": 3,
+   "days": 60,
+   "ndays": 702,
+   "in8": 47,
+   "name": "Neath Port Talbot",
+   "full": {
+    "n": 355,
+    "ok": 305,
+    "ref": 12,
+    "wd": 17,
+    "und": 21,
+    "rate": 96,
+    "refrate": 4,
+    "days": 76,
+    "ndays": 334,
+    "in8": 29
+   },
+   "types": {
+    "Full": 355,
+    "Conditions": 152,
+    "Outline": 103,
+    "Amendment": 42,
+    "Trees": 41,
+    "Advertising": 18,
+    "Other": 13,
+    "Heritage": 7
+   },
+   "towns": [
+    [
+     "Port Talbot",
+     284
+    ],
+    [
+     "Neath Town Council",
+     95
+    ],
+    [
+     "Blaenhonddan Community Council",
+     60
+    ],
+    [
+     "Coedffranc Town Council",
+     47
+    ],
+    [
+     "Cilybebyll Community Council",
+     42
+    ],
+    [
+     "Pontardawe Town Council",
+     31
+    ],
+    [
+     "Glynneath Town Council",
+     24
+    ],
+    [
+     "Gwaun Cae Gurwen Community Council",
+     21
+    ]
+   ],
+   "topics": {
+    "ext": {
+     "n": 195,
+     "ok": 182,
+     "ref": 8,
+     "wd": 3,
+     "und": 2,
+     "rate": 96,
+     "refrate": 4,
+     "days": 62,
+     "ndays": 193,
+     "in8": 46
+    },
+    "single": {
+     "n": 132,
+     "ok": 123,
+     "ref": 5,
+     "wd": 2,
+     "und": 2,
+     "rate": 96,
+     "refrate": 4,
+     "days": 55,
+     "ndays": 130,
+     "in8": 52
+    },
+    "two": {
+     "n": 39,
+     "ok": 36,
+     "ref": 1,
+     "wd": 1,
+     "und": 1,
+     "rate": 97,
+     "refrate": 3,
+     "days": 72,
+     "ndays": 38,
+     "in8": 29
+    },
+    "loft": {
+     "n": 23,
+     "ok": 20,
+     "ref": 3,
+     "wd": 0,
+     "und": 0,
+     "rate": 87,
+     "refrate": 13,
+     "days": 58,
+     "ndays": 23,
+     "in8": 48
+    },
+    "porch": {
+     "n": 10,
+     "ok": 10,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "conservatory": {
+     "n": 17,
+     "ok": 16,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 17,
+     "in8": null
+    },
+    "garage": {
+     "n": 49,
+     "ok": 44,
+     "ref": 0,
+     "wd": 2,
+     "und": 3,
+     "rate": 100,
+     "refrate": 0,
+     "days": 68,
+     "ndays": 46,
+     "in8": 28
+    },
+    "annexe": {
+     "n": 9,
+     "ok": 9,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "garden": {
+     "n": 10,
+     "ok": 10,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "barn": {
+     "n": 4,
+     "ok": 4,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "holiday": {
+     "n": 4,
+     "ok": 3,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 3,
+     "in8": null
+    },
+    "solar": {
+     "n": 14,
+     "ok": 11,
+     "ref": 3,
+     "wd": 0,
+     "und": 0,
+     "rate": 79,
+     "refrate": 21,
+     "days": null,
+     "ndays": 14,
+     "in8": null
+    },
+    "heatpump": {
+     "n": 10,
+     "ok": 8,
+     "ref": 0,
+     "wd": 1,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "windows": {
+     "n": 7,
+     "ok": 7,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "hmo": {
+     "n": 8,
+     "ok": 3,
+     "ref": 4,
+     "wd": 1,
+     "und": 0,
+     "rate": 43,
+     "refrate": 57,
+     "days": null,
+     "ndays": 8,
+     "in8": null
+    },
+    "house": {
+     "n": 21,
+     "ok": 12,
+     "ref": 3,
+     "wd": 1,
+     "und": 5,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 16,
+     "in8": null
+    },
+    "replacement": {
+     "n": 1,
+     "ok": 0,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": null,
+     "refrate": null,
+     "days": null,
+     "ndays": 1,
+     "in8": null
+    },
+    "retro": {
+     "n": 61,
+     "ok": 49,
+     "ref": 5,
+     "wd": 3,
+     "und": 4,
+     "rate": 91,
+     "refrate": 9,
+     "days": 100,
+     "ndays": 57,
+     "in8": 28
+    },
+    "vary": {
+     "n": 36,
+     "ok": 31,
+     "ref": 0,
+     "wd": 1,
+     "und": 4,
+     "rate": 100,
+     "refrate": 0,
+     "days": 62,
+     "ndays": 32,
+     "in8": 38
+    },
+    "nma": {
+     "n": 34,
+     "ok": 32,
+     "ref": 0,
+     "wd": 2,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": 23,
+     "ndays": 34,
+     "in8": 79
+    },
+    "discharge": {
+     "n": 53,
+     "ok": 52,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": 48,
+     "ndays": 52,
+     "in8": 60
+    },
+    "farm": {
+     "n": 6,
+     "ok": 5,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 83,
+     "refrate": 17,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "balcony": {
+     "n": 6,
+     "ok": 5,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 83,
+     "refrate": 17,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "access": {
+     "n": 11,
+     "ok": 6,
+     "ref": 2,
+     "wd": 2,
+     "und": 1,
+     "rate": 75,
+     "refrate": 25,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "cou": {
+     "n": 59,
+     "ok": 42,
+     "ref": 5,
+     "wd": 7,
+     "und": 5,
+     "rate": 89,
+     "refrate": 11,
+     "days": 86,
+     "ndays": 54,
+     "in8": 22
+    },
+    "shopfront": {
+     "n": 11,
+     "ok": 10,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "fence": {
+     "n": 26,
+     "ok": 22,
+     "ref": 3,
+     "wd": 1,
+     "und": 0,
+     "rate": 88,
+     "refrate": 12,
+     "days": 104,
+     "ndays": 26,
+     "in8": 23
+    },
+    "lawful": {
+     "n": 57,
+     "ok": 50,
+     "ref": 4,
+     "wd": 3,
+     "und": 0,
+     "rate": 93,
+     "refrate": 7,
+     "days": 31,
+     "ndays": 57,
+     "in8": 74
+    },
+    "render": {
+     "n": 3,
+     "ok": 1,
+     "ref": 0,
+     "wd": 1,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "decking": {
+     "n": 18,
+     "ok": 17,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 18,
+     "in8": null
+    }
+   }
+  },
+  "newport": {
+   "n": 1029,
+   "ok": 780,
+   "ref": 193,
+   "wd": 33,
+   "und": 17,
+   "rate": 80,
+   "refrate": 20,
+   "days": 66,
+   "ndays": 1011,
+   "in8": 39,
+   "name": "Newport",
+   "full": {
+    "n": 499,
+    "ok": 359,
+    "ref": 117,
+    "wd": 11,
+    "und": 11,
+    "rate": 75,
+    "refrate": 25,
+    "days": 77,
+    "ndays": 488,
+    "in8": 26
+   },
+   "types": {
+    "Full": 499,
+    "Conditions": 265,
+    "Outline": 86,
+    "Amendment": 56,
+    "Heritage": 39,
+    "Advertising": 39,
+    "Trees": 30,
+    "Other": 15
+   },
+   "towns": [
+    [
+     "Rogerstone Community Council",
+     76
+    ],
+    [
+     "Graig Community Council",
+     44
+    ],
+    [
+     "Llanwern Community Council",
+     37
+    ],
+    [
+     "Bishton Community Council",
+     36
+    ],
+    [
+     "Coedkernew Community Council",
+     35
+    ],
+    [
+     "Marshfield Community Council",
+     33
+    ],
+    [
+     "Langstone Community Council",
+     28
+    ],
+    [
+     "Nash Community Council",
+     18
+    ]
+   ],
+   "topics": {
+    "ext": {
+     "n": 190,
+     "ok": 149,
+     "ref": 36,
+     "wd": 2,
+     "und": 3,
+     "rate": 81,
+     "refrate": 19,
+     "days": 66,
+     "ndays": 187,
+     "in8": 35
+    },
+    "single": {
+     "n": 137,
+     "ok": 120,
+     "ref": 14,
+     "wd": 1,
+     "und": 2,
+     "rate": 90,
+     "refrate": 10,
+     "days": 64,
+     "ndays": 135,
+     "in8": 39
+    },
+    "two": {
+     "n": 41,
+     "ok": 30,
+     "ref": 11,
+     "wd": 0,
+     "und": 0,
+     "rate": 73,
+     "refrate": 27,
+     "days": 75,
+     "ndays": 41,
+     "in8": 20
+    },
+    "loft": {
+     "n": 38,
+     "ok": 25,
+     "ref": 13,
+     "wd": 0,
+     "und": 0,
+     "rate": 66,
+     "refrate": 34,
+     "days": 71,
+     "ndays": 38,
+     "in8": 32
+    },
+    "porch": {
+     "n": 30,
+     "ok": 23,
+     "ref": 7,
+     "wd": 0,
+     "und": 0,
+     "rate": 77,
+     "refrate": 23,
+     "days": 70,
+     "ndays": 30,
+     "in8": 33
+    },
+    "conservatory": {
+     "n": 18,
+     "ok": 17,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 94,
+     "refrate": 6,
+     "days": null,
+     "ndays": 18,
+     "in8": null
+    },
+    "garage": {
+     "n": 71,
+     "ok": 50,
+     "ref": 16,
+     "wd": 3,
+     "und": 2,
+     "rate": 76,
+     "refrate": 24,
+     "days": 70,
+     "ndays": 69,
+     "in8": 29
+    },
+    "annexe": {
+     "n": 12,
+     "ok": 6,
+     "ref": 5,
+     "wd": 1,
+     "und": 0,
+     "rate": 55,
+     "refrate": 45,
+     "days": null,
+     "ndays": 12,
+     "in8": null
+    },
+    "garden": {
+     "n": 16,
+     "ok": 16,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 16,
+     "in8": null
+    },
+    "barn": {
+     "n": 3,
+     "ok": 2,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 3,
+     "in8": null
+    },
+    "holiday": {
+     "n": 4,
+     "ok": 3,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 75,
+     "refrate": 25,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "solar": {
+     "n": 10,
+     "ok": 8,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 89,
+     "refrate": 11,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "heatpump": {
+     "n": 15,
+     "ok": 15,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 15,
+     "in8": null
+    },
+    "windows": {
+     "n": 13,
+     "ok": 10,
+     "ref": 1,
+     "wd": 1,
+     "und": 1,
+     "rate": 91,
+     "refrate": 9,
+     "days": null,
+     "ndays": 12,
+     "in8": null
+    },
+    "hmo": {
+     "n": 31,
+     "ok": 9,
+     "ref": 20,
+     "wd": 0,
+     "und": 1,
+     "rate": 31,
+     "refrate": 69,
+     "days": 73,
+     "ndays": 30,
+     "in8": 17
+    },
+    "house": {
+     "n": 16,
+     "ok": 5,
+     "ref": 9,
+     "wd": 1,
+     "und": 1,
+     "rate": 36,
+     "refrate": 64,
+     "days": null,
+     "ndays": 15,
+     "in8": null
+    },
+    "replacement": {
+     "n": 1,
+     "ok": 0,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 0,
+     "refrate": 100,
+     "days": null,
+     "ndays": 1,
+     "in8": null
+    },
+    "retro": {
+     "n": 76,
+     "ok": 40,
+     "ref": 33,
+     "wd": 1,
+     "und": 1,
+     "rate": 55,
+     "refrate": 45,
+     "days": 91,
+     "ndays": 75,
+     "in8": 20
+    },
+    "vary": {
+     "n": 106,
+     "ok": 83,
+     "ref": 20,
+     "wd": 3,
+     "und": 0,
+     "rate": 81,
+     "refrate": 19,
+     "days": 56,
+     "ndays": 106,
+     "in8": 55
+    },
+    "nma": {
+     "n": 25,
+     "ok": 20,
+     "ref": 3,
+     "wd": 2,
+     "und": 0,
+     "rate": 87,
+     "refrate": 13,
+     "days": 31,
+     "ndays": 25,
+     "in8": 84
+    },
+    "discharge": {
+     "n": 230,
+     "ok": 213,
+     "ref": 7,
+     "wd": 6,
+     "und": 4,
+     "rate": 97,
+     "refrate": 3,
+     "days": 54,
+     "ndays": 226,
+     "in8": 55
+    },
+    "farm": {
+     "n": 10,
+     "ok": 6,
+     "ref": 3,
+     "wd": 1,
+     "und": 0,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "balcony": {
+     "n": 7,
+     "ok": 5,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 71,
+     "refrate": 29,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "access": {
+     "n": 9,
+     "ok": 7,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 78,
+     "refrate": 22,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "cou": {
+     "n": 105,
+     "ok": 59,
+     "ref": 38,
+     "wd": 6,
+     "und": 1,
+     "rate": 61,
+     "refrate": 39,
+     "days": 86,
+     "ndays": 104,
+     "in8": 13
+    },
+    "shopfront": {
+     "n": 14,
+     "ok": 3,
+     "ref": 11,
+     "wd": 0,
+     "und": 0,
+     "rate": 21,
+     "refrate": 79,
+     "days": null,
+     "ndays": 14,
+     "in8": null
+    },
+    "fence": {
+     "n": 26,
+     "ok": 16,
+     "ref": 9,
+     "wd": 1,
+     "und": 0,
+     "rate": 64,
+     "refrate": 36,
+     "days": 86,
+     "ndays": 26,
+     "in8": 8
+    },
+    "lawful": {
+     "n": 84,
+     "ok": 61,
+     "ref": 21,
+     "wd": 1,
+     "und": 1,
+     "rate": 74,
+     "refrate": 26,
+     "days": 59,
+     "ndays": 83,
+     "in8": 48
+    },
+    "render": {
+     "n": 12,
+     "ok": 9,
+     "ref": 1,
+     "wd": 0,
+     "und": 2,
+     "rate": 90,
+     "refrate": 10,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "decking": {
+     "n": 18,
+     "ok": 14,
+     "ref": 4,
+     "wd": 0,
+     "und": 0,
+     "rate": 78,
+     "refrate": 22,
+     "days": null,
+     "ndays": 18,
+     "in8": null
+    }
+   }
+  },
+  "pembrokeshire": {
+   "n": 1037,
+   "ok": 814,
+   "ref": 108,
+   "wd": 42,
+   "und": 58,
+   "rate": 88,
+   "refrate": 12,
+   "days": 62,
+   "ndays": 964,
+   "in8": 42,
+   "name": "Pembrokeshire",
+   "full": {
+    "n": 529,
+    "ok": 406,
+    "ref": 61,
+    "wd": 28,
+    "und": 31,
+    "rate": 87,
+    "refrate": 13,
+    "days": 70,
+    "ndays": 495,
+    "in8": 30
+   },
+   "types": {
+    "Full": 529,
+    "Amendment": 188,
+    "Conditions": 167,
+    "Heritage": 42,
+    "Other": 39,
+    "Outline": 39,
+    "Trees": 17,
+    "Advertising": 16
+   },
+   "towns": [
+    [
+     "HT_Haverfordwest",
+     122
+    ],
+    [
+     "HT_Milford_Haven",
+     57
+    ],
+    [
+     "HT_Pembroke_Dock",
+     45
+    ],
+    [
+     "HT_Fishguard",
+     38
+    ],
+    [
+     "HT_Pembroke",
+     29
+    ],
+    [
+     "RT_Narbeth",
+     25
+    ],
+    [
+     "LLV_Waterston",
+     15
+    ],
+    [
+     "SV_Cosheston",
+     15
+    ]
+   ],
+   "topics": {
+    "ext": {
+     "n": 184,
+     "ok": 153,
+     "ref": 19,
+     "wd": 8,
+     "und": 4,
+     "rate": 89,
+     "refrate": 11,
+     "days": 66,
+     "ndays": 180,
+     "in8": 36
+    },
+    "single": {
+     "n": 48,
+     "ok": 41,
+     "ref": 3,
+     "wd": 4,
+     "und": 0,
+     "rate": 93,
+     "refrate": 7,
+     "days": 66,
+     "ndays": 48,
+     "in8": 35
+    },
+    "two": {
+     "n": 16,
+     "ok": 14,
+     "ref": 1,
+     "wd": 0,
+     "und": 1,
+     "rate": 93,
+     "refrate": 7,
+     "days": null,
+     "ndays": 15,
+     "in8": null
+    },
+    "loft": {
+     "n": 14,
+     "ok": 10,
+     "ref": 3,
+     "wd": 1,
+     "und": 0,
+     "rate": 77,
+     "refrate": 23,
+     "days": null,
+     "ndays": 14,
+     "in8": null
+    },
+    "porch": {
+     "n": 10,
+     "ok": 9,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 90,
+     "refrate": 10,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "conservatory": {
+     "n": 2,
+     "ok": 2,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "garage": {
+     "n": 62,
+     "ok": 46,
+     "ref": 11,
+     "wd": 3,
+     "und": 2,
+     "rate": 81,
+     "refrate": 19,
+     "days": 70,
+     "ndays": 60,
+     "in8": 35
+    },
+    "annexe": {
+     "n": 16,
+     "ok": 12,
+     "ref": 4,
+     "wd": 0,
+     "und": 0,
+     "rate": 75,
+     "refrate": 25,
+     "days": null,
+     "ndays": 16,
+     "in8": null
+    },
+    "garden": {
+     "n": 10,
+     "ok": 6,
+     "ref": 3,
+     "wd": 1,
+     "und": 0,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "barn": {
+     "n": 18,
+     "ok": 11,
+     "ref": 1,
+     "wd": 2,
+     "und": 4,
+     "rate": 92,
+     "refrate": 8,
+     "days": null,
+     "ndays": 14,
+     "in8": null
+    },
+    "holiday": {
+     "n": 23,
+     "ok": 18,
+     "ref": 5,
+     "wd": 0,
+     "und": 0,
+     "rate": 78,
+     "refrate": 22,
+     "days": 79,
+     "ndays": 23,
+     "in8": 30
+    },
+    "solar": {
+     "n": 20,
+     "ok": 17,
+     "ref": 0,
+     "wd": 1,
+     "und": 2,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 18,
+     "in8": null
+    },
+    "heatpump": {
+     "n": 8,
+     "ok": 8,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 8,
+     "in8": null
+    },
+    "windows": {
+     "n": 17,
+     "ok": 12,
+     "ref": 5,
+     "wd": 0,
+     "und": 0,
+     "rate": 71,
+     "refrate": 29,
+     "days": null,
+     "ndays": 17,
+     "in8": null
+    },
+    "hmo": {
+     "n": 2,
+     "ok": 1,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "house": {
+     "n": 41,
+     "ok": 17,
+     "ref": 11,
+     "wd": 5,
+     "und": 7,
+     "rate": 61,
+     "refrate": 39,
+     "days": 75,
+     "ndays": 33,
+     "in8": 27
+    },
+    "replacement": {
+     "n": 5,
+     "ok": 3,
+     "ref": 1,
+     "wd": 0,
+     "und": 1,
+     "rate": 75,
+     "refrate": 25,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "retro": {
+     "n": 23,
+     "ok": 14,
+     "ref": 7,
+     "wd": 0,
+     "und": 2,
+     "rate": 67,
+     "refrate": 33,
+     "days": 88,
+     "ndays": 21,
+     "in8": 14
+    },
+    "vary": {
+     "n": 72,
+     "ok": 54,
+     "ref": 6,
+     "wd": 4,
+     "und": 5,
+     "rate": 90,
+     "refrate": 10,
+     "days": 61,
+     "ndays": 64,
+     "in8": 45
+    },
+    "nma": {
+     "n": 61,
+     "ok": 50,
+     "ref": 9,
+     "wd": 1,
+     "und": 1,
+     "rate": 85,
+     "refrate": 15,
+     "days": 27,
+     "ndays": 60,
+     "in8": 87
+    },
+    "discharge": {
+     "n": 162,
+     "ok": 139,
+     "ref": 4,
+     "wd": 3,
+     "und": 8,
+     "rate": 97,
+     "refrate": 3,
+     "days": 54,
+     "ndays": 146,
+     "in8": 62
+    },
+    "farm": {
+     "n": 59,
+     "ok": 47,
+     "ref": 3,
+     "wd": 4,
+     "und": 5,
+     "rate": 94,
+     "refrate": 6,
+     "days": 56,
+     "ndays": 54,
+     "in8": 50
+    },
+    "balcony": {
+     "n": 6,
+     "ok": 5,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 83,
+     "refrate": 17,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "access": {
+     "n": 8,
+     "ok": 5,
+     "ref": 2,
+     "wd": 1,
+     "und": 0,
+     "rate": 71,
+     "refrate": 29,
+     "days": null,
+     "ndays": 8,
+     "in8": null
+    },
+    "cou": {
+     "n": 85,
+     "ok": 61,
+     "ref": 9,
+     "wd": 12,
+     "und": 2,
+     "rate": 87,
+     "refrate": 13,
+     "days": 76,
+     "ndays": 82,
+     "in8": 27
+    },
+    "shopfront": {
+     "n": 4,
+     "ok": 3,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 3,
+     "in8": null
+    },
+    "fence": {
+     "n": 7,
+     "ok": 6,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 86,
+     "refrate": 14,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "lawful": {
+     "n": 22,
+     "ok": 18,
+     "ref": 4,
+     "wd": 0,
+     "und": 0,
+     "rate": 82,
+     "refrate": 18,
+     "days": 68,
+     "ndays": 22,
+     "in8": 41
+    },
+    "render": {
+     "n": 3,
+     "ok": 3,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 3,
+     "in8": null
+    },
+    "decking": {
+     "n": 2,
+     "ok": 2,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    }
+   }
+  },
+  "powys": {
+   "n": 1411,
+   "ok": 1097,
+   "ref": 150,
+   "wd": 89,
+   "und": 53,
+   "rate": 88,
+   "refrate": 12,
+   "days": 63,
+   "ndays": 1352,
+   "in8": 43,
+   "name": "Powys",
+   "full": {
+    "n": 685,
+    "ok": 520,
+    "ref": 91,
+    "wd": 46,
+    "und": 28,
+    "rate": 85,
+    "refrate": 15,
+    "days": 81,
+    "ndays": 655,
+    "in8": 26
+   },
+   "types": {
+    "Full": 685,
+    "Conditions": 345,
+    "Other": 120,
+    "Heritage": 94,
+    "Amendment": 93,
+    "Outline": 57,
+    "Advertising": 11,
+    "Trees": 4,
+    "Telecoms": 2
+   },
+   "towns": [
+    [
+     "Ystradgynlais",
+     64
+    ],
+    [
+     "Welshpool",
+     62
+    ],
+    [
+     "Newtown And Llanllwchaiarn",
+     52
+    ],
+    [
+     "Meifod",
+     42
+    ],
+    [
+     "Churchstoke",
+     40
+    ],
+    [
+     "Llanidloes",
+     34
+    ],
+    [
+     "Llanrhaeadr-Ym-Mochant",
+     32
+    ],
+    [
+     "Machynlleth",
+     29
+    ]
+   ],
+   "topics": {
+    "ext": {
+     "n": 216,
+     "ok": 158,
+     "ref": 33,
+     "wd": 17,
+     "und": 8,
+     "rate": 83,
+     "refrate": 17,
+     "days": 65,
+     "ndays": 207,
+     "in8": 40
+    },
+    "single": {
+     "n": 29,
+     "ok": 19,
+     "ref": 7,
+     "wd": 3,
+     "und": 0,
+     "rate": 73,
+     "refrate": 27,
+     "days": 58,
+     "ndays": 29,
+     "in8": 48
+    },
+    "two": {
+     "n": 26,
+     "ok": 16,
+     "ref": 5,
+     "wd": 3,
+     "und": 2,
+     "rate": 76,
+     "refrate": 24,
+     "days": 56,
+     "ndays": 24,
+     "in8": 54
+    },
+    "loft": {
+     "n": 6,
+     "ok": 4,
+     "ref": 1,
+     "wd": 1,
+     "und": 0,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "porch": {
+     "n": 16,
+     "ok": 8,
+     "ref": 5,
+     "wd": 2,
+     "und": 1,
+     "rate": 62,
+     "refrate": 38,
+     "days": null,
+     "ndays": 15,
+     "in8": null
+    },
+    "conservatory": {
+     "n": 16,
+     "ok": 12,
+     "ref": 3,
+     "wd": 1,
+     "und": 0,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 16,
+     "in8": null
+    },
+    "garage": {
+     "n": 81,
+     "ok": 55,
+     "ref": 9,
+     "wd": 9,
+     "und": 7,
+     "rate": 86,
+     "refrate": 14,
+     "days": 72,
+     "ndays": 74,
+     "in8": 39
+    },
+    "annexe": {
+     "n": 12,
+     "ok": 10,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 83,
+     "refrate": 17,
+     "days": null,
+     "ndays": 12,
+     "in8": null
+    },
+    "garden": {
+     "n": 4,
+     "ok": 1,
+     "ref": 3,
+     "wd": 0,
+     "und": 0,
+     "rate": 25,
+     "refrate": 75,
+     "days": null,
+     "ndays": 3,
+     "in8": null
+    },
+    "barn": {
+     "n": 33,
+     "ok": 22,
+     "ref": 4,
+     "wd": 6,
+     "und": 1,
+     "rate": 85,
+     "refrate": 15,
+     "days": 135,
+     "ndays": 31,
+     "in8": 10
+    },
+    "holiday": {
+     "n": 53,
+     "ok": 41,
+     "ref": 5,
+     "wd": 5,
+     "und": 2,
+     "rate": 89,
+     "refrate": 11,
+     "days": 104,
+     "ndays": 50,
+     "in8": 12
+    },
+    "solar": {
+     "n": 24,
+     "ok": 16,
+     "ref": 6,
+     "wd": 2,
+     "und": 0,
+     "rate": 73,
+     "refrate": 27,
+     "days": 78,
+     "ndays": 24,
+     "in8": 33
+    },
+    "heatpump": {
+     "n": 22,
+     "ok": 14,
+     "ref": 5,
+     "wd": 3,
+     "und": 0,
+     "rate": 74,
+     "refrate": 26,
+     "days": 110,
+     "ndays": 22,
+     "in8": 27
+    },
+    "windows": {
+     "n": 27,
+     "ok": 20,
+     "ref": 1,
+     "wd": 6,
+     "und": 0,
+     "rate": 95,
+     "refrate": 5,
+     "days": 98,
+     "ndays": 27,
+     "in8": 11
+    },
+    "hmo": {
+     "n": 0,
+     "ok": 0,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": null,
+     "refrate": null,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "house": {
+     "n": 70,
+     "ok": 47,
+     "ref": 16,
+     "wd": 4,
+     "und": 3,
+     "rate": 75,
+     "refrate": 25,
+     "days": 112,
+     "ndays": 66,
+     "in8": 9
+    },
+    "replacement": {
+     "n": 17,
+     "ok": 13,
+     "ref": 4,
+     "wd": 0,
+     "und": 0,
+     "rate": 76,
+     "refrate": 24,
+     "days": null,
+     "ndays": 17,
+     "in8": null
+    },
+    "retro": {
+     "n": 86,
+     "ok": 56,
+     "ref": 16,
+     "wd": 6,
+     "und": 8,
+     "rate": 78,
+     "refrate": 22,
+     "days": 88,
+     "ndays": 78,
+     "in8": 19
+    },
+    "vary": {
+     "n": 83,
+     "ok": 50,
+     "ref": 13,
+     "wd": 11,
+     "und": 9,
+     "rate": 79,
+     "refrate": 21,
+     "days": 71,
+     "ndays": 74,
+     "in8": 32
+    },
+    "nma": {
+     "n": 74,
+     "ok": 70,
+     "ref": 2,
+     "wd": 2,
+     "und": 0,
+     "rate": 97,
+     "refrate": 3,
+     "days": 18,
+     "ndays": 73,
+     "in8": 81
+    },
+    "discharge": {
+     "n": 270,
+     "ok": 217,
+     "ref": 24,
+     "wd": 6,
+     "und": 2,
+     "rate": 90,
+     "refrate": 10,
+     "days": 49,
+     "ndays": 266,
+     "in8": 62
+    },
+    "farm": {
+     "n": 151,
+     "ok": 140,
+     "ref": 5,
+     "wd": 3,
+     "und": 3,
+     "rate": 97,
+     "refrate": 3,
+     "days": 52,
+     "ndays": 147,
+     "in8": 53
+    },
+    "balcony": {
+     "n": 7,
+     "ok": 6,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 86,
+     "refrate": 14,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "access": {
+     "n": 56,
+     "ok": 30,
+     "ref": 15,
+     "wd": 7,
+     "und": 3,
+     "rate": 67,
+     "refrate": 33,
+     "days": 139,
+     "ndays": 53,
+     "in8": 17
+    },
+    "cou": {
+     "n": 83,
+     "ok": 65,
+     "ref": 8,
+     "wd": 7,
+     "und": 3,
+     "rate": 89,
+     "refrate": 11,
+     "days": 104,
+     "ndays": 79,
+     "in8": 11
+    },
+    "shopfront": {
+     "n": 3,
+     "ok": 3,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 3,
+     "in8": null
+    },
+    "fence": {
+     "n": 7,
+     "ok": 6,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 86,
+     "refrate": 14,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "lawful": {
+     "n": 18,
+     "ok": 14,
+     "ref": 2,
+     "wd": 0,
+     "und": 1,
+     "rate": 88,
+     "refrate": 12,
+     "days": null,
+     "ndays": 17,
+     "in8": null
+    },
+    "render": {
+     "n": 8,
+     "ok": 5,
+     "ref": 2,
+     "wd": 1,
+     "und": 0,
+     "rate": 71,
+     "refrate": 29,
+     "days": null,
+     "ndays": 8,
+     "in8": null
+    },
+    "decking": {
+     "n": 4,
+     "ok": 4,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    }
+   }
+  },
+  "rhondda-cynon-taf": {
+   "n": 1202,
+   "ok": 1036,
+   "ref": 70,
+   "wd": 15,
+   "und": 81,
+   "rate": 94,
+   "refrate": 6,
+   "days": 55,
+   "ndays": 1119,
+   "in8": 56,
+   "name": "Rhondda Cynon Taf",
+   "full": {
+    "n": 673,
+    "ok": 570,
+    "ref": 48,
+    "wd": 8,
+    "und": 47,
+    "rate": 92,
+    "refrate": 8,
+    "days": 56,
+    "ndays": 625,
+    "in8": 50
+   },
+   "types": {
+    "Full": 673,
+    "Conditions": 220,
+    "Telecoms": 81,
+    "Outline": 79,
+    "Amendment": 69,
+    "Advertising": 30,
+    "Trees": 26,
+    "Heritage": 13,
+    "Other": 11
+   },
+   "towns": [],
+   "topics": {
+    "ext": {
+     "n": 304,
+     "ok": 282,
+     "ref": 9,
+     "wd": 2,
+     "und": 11,
+     "rate": 97,
+     "refrate": 3,
+     "days": 50,
+     "ndays": 293,
+     "in8": 69
+    },
+    "single": {
+     "n": 116,
+     "ok": 109,
+     "ref": 7,
+     "wd": 0,
+     "und": 0,
+     "rate": 94,
+     "refrate": 6,
+     "days": 48,
+     "ndays": 116,
+     "in8": 75
+    },
+    "two": {
+     "n": 95,
+     "ok": 83,
+     "ref": 2,
+     "wd": 3,
+     "und": 7,
+     "rate": 98,
+     "refrate": 2,
+     "days": 51,
+     "ndays": 88,
+     "in8": 64
+    },
+    "loft": {
+     "n": 46,
+     "ok": 41,
+     "ref": 5,
+     "wd": 0,
+     "und": 0,
+     "rate": 89,
+     "refrate": 11,
+     "days": 37,
+     "ndays": 46,
+     "in8": 78
+    },
+    "porch": {
+     "n": 13,
+     "ok": 13,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 13,
+     "in8": null
+    },
+    "conservatory": {
+     "n": 16,
+     "ok": 16,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 16,
+     "in8": null
+    },
+    "garage": {
+     "n": 106,
+     "ok": 93,
+     "ref": 5,
+     "wd": 2,
+     "und": 6,
+     "rate": 95,
+     "refrate": 5,
+     "days": 55,
+     "ndays": 100,
+     "in8": 54
+    },
+    "annexe": {
+     "n": 11,
+     "ok": 10,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "garden": {
+     "n": 12,
+     "ok": 11,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 92,
+     "refrate": 8,
+     "days": null,
+     "ndays": 12,
+     "in8": null
+    },
+    "barn": {
+     "n": 3,
+     "ok": 2,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 3,
+     "in8": null
+    },
+    "holiday": {
+     "n": 0,
+     "ok": 0,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": null,
+     "refrate": null,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "solar": {
+     "n": 16,
+     "ok": 10,
+     "ref": 1,
+     "wd": 0,
+     "und": 5,
+     "rate": 91,
+     "refrate": 9,
+     "days": null,
+     "ndays": 11,
+     "in8": null
+    },
+    "heatpump": {
+     "n": 16,
+     "ok": 16,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 16,
+     "in8": null
+    },
+    "windows": {
+     "n": 4,
+     "ok": 4,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "hmo": {
+     "n": 10,
+     "ok": 5,
+     "ref": 4,
+     "wd": 0,
+     "und": 1,
+     "rate": 56,
+     "refrate": 44,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "house": {
+     "n": 38,
+     "ok": 15,
+     "ref": 14,
+     "wd": 1,
+     "und": 8,
+     "rate": 52,
+     "refrate": 48,
+     "days": 114,
+     "ndays": 30,
+     "in8": 10
+    },
+    "replacement": {
+     "n": 0,
+     "ok": 0,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": null,
+     "refrate": null,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "retro": {
+     "n": 43,
+     "ok": 35,
+     "ref": 5,
+     "wd": 0,
+     "und": 3,
+     "rate": 88,
+     "refrate": 12,
+     "days": 72,
+     "ndays": 40,
+     "in8": 30
+    },
+    "vary": {
+     "n": 31,
+     "ok": 29,
+     "ref": 1,
+     "wd": 0,
+     "und": 1,
+     "rate": 97,
+     "refrate": 3,
+     "days": 62,
+     "ndays": 30,
+     "in8": 43
+    },
+    "nma": {
+     "n": 51,
+     "ok": 46,
+     "ref": 2,
+     "wd": 1,
+     "und": 2,
+     "rate": 96,
+     "refrate": 4,
+     "days": 18,
+     "ndays": 49,
+     "in8": 88
+    },
+    "discharge": {
+     "n": 185,
+     "ok": 166,
+     "ref": 0,
+     "wd": 0,
+     "und": 19,
+     "rate": 100,
+     "refrate": 0,
+     "days": 62,
+     "ndays": 166,
+     "in8": 45
+    },
+    "farm": {
+     "n": 2,
+     "ok": 2,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "balcony": {
+     "n": 17,
+     "ok": 16,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 94,
+     "refrate": 6,
+     "days": null,
+     "ndays": 17,
+     "in8": null
+    },
+    "access": {
+     "n": 10,
+     "ok": 9,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 90,
+     "refrate": 10,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "cou": {
+     "n": 105,
+     "ok": 83,
+     "ref": 11,
+     "wd": 2,
+     "und": 9,
+     "rate": 88,
+     "refrate": 12,
+     "days": 75,
+     "ndays": 96,
+     "in8": 34
+    },
+    "shopfront": {
+     "n": 13,
+     "ok": 11,
+     "ref": 0,
+     "wd": 0,
+     "und": 2,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 11,
+     "in8": null
+    },
+    "fence": {
+     "n": 21,
+     "ok": 15,
+     "ref": 0,
+     "wd": 1,
+     "und": 5,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 15,
+     "in8": null
+    },
+    "lawful": {
+     "n": 12,
+     "ok": 9,
+     "ref": 1,
+     "wd": 2,
+     "und": 0,
+     "rate": 90,
+     "refrate": 10,
+     "days": null,
+     "ndays": 12,
+     "in8": null
+    },
+    "render": {
+     "n": 4,
+     "ok": 4,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "decking": {
+     "n": 12,
+     "ok": 10,
+     "ref": 0,
+     "wd": 1,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    }
+   }
+  },
+  "swansea": {
+   "n": 2087,
+   "ok": 1669,
+   "ref": 237,
+   "wd": 41,
+   "und": 135,
+   "rate": 88,
+   "refrate": 12,
+   "days": 56,
+   "ndays": 1952,
+   "in8": 54,
+   "name": "Swansea",
+   "full": {
+    "n": 952,
+    "ok": 723,
+    "ref": 154,
+    "wd": 16,
+    "und": 57,
+    "rate": 82,
+    "refrate": 18,
+    "days": 63,
+    "ndays": 895,
+    "in8": 40
+   },
+   "types": {
+    "Full": 952,
+    "Conditions": 365,
+    "Other": 208,
+    "Amendment": 165,
+    "Outline": 157,
+    "Trees": 148,
+    "Heritage": 45,
+    "Advertising": 45,
+    "Telecoms": 2
+   },
+   "towns": [
+    [
+     "Mumbles Community Council",
+     303
+    ],
+    [
+     "Llwchwr Town Council",
+     54
+    ],
+    [
+     "Killay Community Council",
+     53
+    ],
+    [
+     "Bishopston Community Council",
+     44
+    ],
+    [
+     "Pennard Community Council",
+     43
+    ],
+    [
+     "Pontarddulais Town Council",
+     41
+    ],
+    [
+     "Gorseinon Town Council",
+     40
+    ],
+    [
+     "Rhossili Community Council",
+     34
+    ]
+   ],
+   "topics": {
+    "ext": {
+     "n": 583,
+     "ok": 492,
+     "ref": 77,
+     "wd": 3,
+     "und": 10,
+     "rate": 86,
+     "refrate": 14,
+     "days": 54,
+     "ndays": 573,
+     "in8": 57
+    },
+    "single": {
+     "n": 343,
+     "ok": 297,
+     "ref": 41,
+     "wd": 0,
+     "und": 4,
+     "rate": 88,
+     "refrate": 12,
+     "days": 53,
+     "ndays": 339,
+     "in8": 57
+    },
+    "two": {
+     "n": 154,
+     "ok": 123,
+     "ref": 25,
+     "wd": 3,
+     "und": 3,
+     "rate": 83,
+     "refrate": 17,
+     "days": 61,
+     "ndays": 151,
+     "in8": 44
+    },
+    "loft": {
+     "n": 118,
+     "ok": 98,
+     "ref": 17,
+     "wd": 0,
+     "und": 3,
+     "rate": 85,
+     "refrate": 15,
+     "days": 55,
+     "ndays": 115,
+     "in8": 55
+    },
+    "porch": {
+     "n": 60,
+     "ok": 53,
+     "ref": 7,
+     "wd": 0,
+     "und": 0,
+     "rate": 88,
+     "refrate": 12,
+     "days": 53,
+     "ndays": 60,
+     "in8": 57
+    },
+    "conservatory": {
+     "n": 42,
+     "ok": 40,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 95,
+     "refrate": 5,
+     "days": 52,
+     "ndays": 42,
+     "in8": 62
+    },
+    "garage": {
+     "n": 191,
+     "ok": 157,
+     "ref": 24,
+     "wd": 2,
+     "und": 8,
+     "rate": 87,
+     "refrate": 13,
+     "days": 55,
+     "ndays": 183,
+     "in8": 52
+    },
+    "annexe": {
+     "n": 31,
+     "ok": 26,
+     "ref": 4,
+     "wd": 1,
+     "und": 0,
+     "rate": 87,
+     "refrate": 13,
+     "days": 57,
+     "ndays": 31,
+     "in8": 45
+    },
+    "garden": {
+     "n": 17,
+     "ok": 16,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 94,
+     "refrate": 6,
+     "days": null,
+     "ndays": 17,
+     "in8": null
+    },
+    "barn": {
+     "n": 12,
+     "ok": 7,
+     "ref": 2,
+     "wd": 0,
+     "und": 3,
+     "rate": 78,
+     "refrate": 22,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "holiday": {
+     "n": 38,
+     "ok": 21,
+     "ref": 5,
+     "wd": 0,
+     "und": 11,
+     "rate": 81,
+     "refrate": 19,
+     "days": 62,
+     "ndays": 27,
+     "in8": 48
+    },
+    "solar": {
+     "n": 62,
+     "ok": 52,
+     "ref": 8,
+     "wd": 1,
+     "und": 1,
+     "rate": 87,
+     "refrate": 13,
+     "days": 58,
+     "ndays": 61,
+     "in8": 49
+    },
+    "heatpump": {
+     "n": 45,
+     "ok": 42,
+     "ref": 1,
+     "wd": 2,
+     "und": 0,
+     "rate": 98,
+     "refrate": 2,
+     "days": 57,
+     "ndays": 45,
+     "in8": 49
+    },
+    "windows": {
+     "n": 28,
+     "ok": 25,
+     "ref": 1,
+     "wd": 2,
+     "und": 0,
+     "rate": 96,
+     "refrate": 4,
+     "days": 57,
+     "ndays": 28,
+     "in8": 46
+    },
+    "hmo": {
+     "n": 84,
+     "ok": 45,
+     "ref": 30,
+     "wd": 3,
+     "und": 5,
+     "rate": 60,
+     "refrate": 40,
+     "days": 63,
+     "ndays": 79,
+     "in8": 42
+    },
+    "house": {
+     "n": 74,
+     "ok": 52,
+     "ref": 11,
+     "wd": 0,
+     "und": 11,
+     "rate": 83,
+     "refrate": 17,
+     "days": 117,
+     "ndays": 63,
+     "in8": 14
+    },
+    "replacement": {
+     "n": 11,
+     "ok": 8,
+     "ref": 2,
+     "wd": 0,
+     "und": 1,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "retro": {
+     "n": 86,
+     "ok": 67,
+     "ref": 12,
+     "wd": 0,
+     "und": 7,
+     "rate": 85,
+     "refrate": 15,
+     "days": 59,
+     "ndays": 79,
+     "in8": 47
+    },
+    "vary": {
+     "n": 95,
+     "ok": 74,
+     "ref": 3,
+     "wd": 6,
+     "und": 12,
+     "rate": 96,
+     "refrate": 4,
+     "days": 63,
+     "ndays": 83,
+     "in8": 45
+    },
+    "nma": {
+     "n": 69,
+     "ok": 56,
+     "ref": 6,
+     "wd": 3,
+     "und": 3,
+     "rate": 90,
+     "refrate": 10,
+     "days": 28,
+     "ndays": 66,
+     "in8": 77
+    },
+    "discharge": {
+     "n": 319,
+     "ok": 277,
+     "ref": 1,
+     "wd": 5,
+     "und": 33,
+     "rate": 100,
+     "refrate": 0,
+     "days": 56,
+     "ndays": 286,
+     "in8": 52
+    },
+    "farm": {
+     "n": 18,
+     "ok": 13,
+     "ref": 2,
+     "wd": 0,
+     "und": 3,
+     "rate": 87,
+     "refrate": 13,
+     "days": null,
+     "ndays": 15,
+     "in8": null
+    },
+    "balcony": {
+     "n": 79,
+     "ok": 64,
+     "ref": 13,
+     "wd": 1,
+     "und": 1,
+     "rate": 83,
+     "refrate": 17,
+     "days": 58,
+     "ndays": 78,
+     "in8": 47
+    },
+    "access": {
+     "n": 38,
+     "ok": 28,
+     "ref": 5,
+     "wd": 0,
+     "und": 5,
+     "rate": 85,
+     "refrate": 15,
+     "days": 69,
+     "ndays": 33,
+     "in8": 30
+    },
+    "cou": {
+     "n": 148,
+     "ok": 97,
+     "ref": 36,
+     "wd": 3,
+     "und": 11,
+     "rate": 73,
+     "refrate": 27,
+     "days": 85,
+     "ndays": 137,
+     "in8": 26
+    },
+    "shopfront": {
+     "n": 29,
+     "ok": 22,
+     "ref": 6,
+     "wd": 1,
+     "und": 0,
+     "rate": 79,
+     "refrate": 21,
+     "days": 74,
+     "ndays": 29,
+     "in8": 38
+    },
+    "fence": {
+     "n": 39,
+     "ok": 31,
+     "ref": 3,
+     "wd": 1,
+     "und": 4,
+     "rate": 91,
+     "refrate": 9,
+     "days": 62,
+     "ndays": 35,
+     "in8": 43
+    },
+    "lawful": {
+     "n": 197,
+     "ok": 145,
+     "ref": 42,
+     "wd": 4,
+     "und": 6,
+     "rate": 78,
+     "refrate": 22,
+     "days": 44,
+     "ndays": 191,
+     "in8": 71
+    },
+    "render": {
+     "n": 36,
+     "ok": 34,
+     "ref": 0,
+     "wd": 1,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": 57,
+     "ndays": 35,
+     "in8": 49
+    },
+    "decking": {
+     "n": 18,
+     "ok": 16,
+     "ref": 1,
+     "wd": 0,
+     "und": 1,
+     "rate": 94,
+     "refrate": 6,
+     "days": null,
+     "ndays": 17,
+     "in8": null
+    }
+   }
+  },
+  "torfaen": {
+   "n": 536,
+   "ok": 455,
+   "ref": 33,
+   "wd": 21,
+   "und": 27,
+   "rate": 93,
+   "refrate": 7,
+   "days": 54,
+   "ndays": 509,
+   "in8": 55,
+   "name": "Torfaen",
+   "full": {
+    "n": 270,
+    "ok": 225,
+    "ref": 21,
+    "wd": 11,
+    "und": 13,
+    "rate": 91,
+    "refrate": 9,
+    "days": 64,
+    "ndays": 257,
+    "in8": 44
+   },
+   "types": {
+    "Full": 270,
+    "Conditions": 117,
+    "Outline": 52,
+    "Amendment": 33,
+    "Trees": 27,
+    "Advertising": 23,
+    "Heritage": 11,
+    "Other": 3
+   },
+   "towns": [
+    [
+     "Pontypool Community Council",
+     204
+    ],
+    [
+     "Cwmbran Community Council",
+     199
+    ],
+    [
+     "Blaenavon Town Council",
+     58
+    ],
+    [
+     "Croesyceiliog And Llanyrafon CC",
+     47
+    ],
+    [
+     "Ponthir Community Council",
+     15
+    ],
+    [
+     "Henllys Community Council",
+     13
+    ]
+   ],
+   "topics": {
+    "ext": {
+     "n": 113,
+     "ok": 102,
+     "ref": 7,
+     "wd": 2,
+     "und": 2,
+     "rate": 94,
+     "refrate": 6,
+     "days": 55,
+     "ndays": 111,
+     "in8": 55
+    },
+    "single": {
+     "n": 71,
+     "ok": 63,
+     "ref": 7,
+     "wd": 1,
+     "und": 0,
+     "rate": 90,
+     "refrate": 10,
+     "days": 50,
+     "ndays": 71,
+     "in8": 62
+    },
+    "two": {
+     "n": 37,
+     "ok": 33,
+     "ref": 2,
+     "wd": 1,
+     "und": 1,
+     "rate": 94,
+     "refrate": 6,
+     "days": 58,
+     "ndays": 36,
+     "in8": 44
+    },
+    "loft": {
+     "n": 15,
+     "ok": 14,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 93,
+     "refrate": 7,
+     "days": null,
+     "ndays": 15,
+     "in8": null
+    },
+    "porch": {
+     "n": 17,
+     "ok": 15,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 88,
+     "refrate": 12,
+     "days": null,
+     "ndays": 17,
+     "in8": null
+    },
+    "conservatory": {
+     "n": 5,
+     "ok": 5,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 5,
+     "in8": null
+    },
+    "garage": {
+     "n": 51,
+     "ok": 46,
+     "ref": 4,
+     "wd": 1,
+     "und": 0,
+     "rate": 92,
+     "refrate": 8,
+     "days": 76,
+     "ndays": 51,
+     "in8": 37
+    },
+    "annexe": {
+     "n": 8,
+     "ok": 6,
+     "ref": 1,
+     "wd": 0,
+     "und": 1,
+     "rate": 86,
+     "refrate": 14,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "garden": {
+     "n": 7,
+     "ok": 7,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "barn": {
+     "n": 3,
+     "ok": 2,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "holiday": {
+     "n": 3,
+     "ok": 0,
+     "ref": 2,
+     "wd": 0,
+     "und": 1,
+     "rate": 0,
+     "refrate": 100,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "solar": {
+     "n": 10,
+     "ok": 8,
+     "ref": 0,
+     "wd": 0,
+     "und": 2,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 8,
+     "in8": null
+    },
+    "heatpump": {
+     "n": 6,
+     "ok": 5,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "windows": {
+     "n": 8,
+     "ok": 6,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 75,
+     "refrate": 25,
+     "days": null,
+     "ndays": 8,
+     "in8": null
+    },
+    "hmo": {
+     "n": 0,
+     "ok": 0,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": null,
+     "refrate": null,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "house": {
+     "n": 11,
+     "ok": 8,
+     "ref": 2,
+     "wd": 0,
+     "und": 1,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "replacement": {
+     "n": 2,
+     "ok": 1,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 50,
+     "refrate": 50,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "retro": {
+     "n": 38,
+     "ok": 27,
+     "ref": 6,
+     "wd": 1,
+     "und": 4,
+     "rate": 82,
+     "refrate": 18,
+     "days": 85,
+     "ndays": 34,
+     "in8": 26
+    },
+    "vary": {
+     "n": 18,
+     "ok": 17,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 17,
+     "in8": null
+    },
+    "nma": {
+     "n": 25,
+     "ok": 21,
+     "ref": 0,
+     "wd": 3,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": 28,
+     "ndays": 24,
+     "in8": 71
+    },
+    "discharge": {
+     "n": 86,
+     "ok": 80,
+     "ref": 0,
+     "wd": 0,
+     "und": 6,
+     "rate": 100,
+     "refrate": 0,
+     "days": 42,
+     "ndays": 80,
+     "in8": 66
+    },
+    "farm": {
+     "n": 11,
+     "ok": 6,
+     "ref": 3,
+     "wd": 1,
+     "und": 1,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "balcony": {
+     "n": 2,
+     "ok": 1,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 50,
+     "refrate": 50,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "access": {
+     "n": 3,
+     "ok": 1,
+     "ref": 0,
+     "wd": 0,
+     "und": 2,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 1,
+     "in8": null
+    },
+    "cou": {
+     "n": 35,
+     "ok": 27,
+     "ref": 5,
+     "wd": 2,
+     "und": 1,
+     "rate": 84,
+     "refrate": 16,
+     "days": 96,
+     "ndays": 34,
+     "in8": 32
+    },
+    "shopfront": {
+     "n": 5,
+     "ok": 4,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "fence": {
+     "n": 12,
+     "ok": 8,
+     "ref": 3,
+     "wd": 0,
+     "und": 1,
+     "rate": 73,
+     "refrate": 27,
+     "days": null,
+     "ndays": 11,
+     "in8": null
+    },
+    "lawful": {
+     "n": 2,
+     "ok": 2,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "render": {
+     "n": 4,
+     "ok": 2,
+     "ref": 1,
+     "wd": 1,
+     "und": 0,
+     "rate": 67,
+     "refrate": 33,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "decking": {
+     "n": 5,
+     "ok": 3,
+     "ref": 1,
+     "wd": 1,
+     "und": 0,
+     "rate": 75,
+     "refrate": 25,
+     "days": null,
+     "ndays": 5,
+     "in8": null
+    }
+   }
+  },
+  "vale-of-glamorgan": {
+   "n": 1486,
+   "ok": 1228,
+   "ref": 98,
+   "wd": 87,
+   "und": 69,
+   "rate": 93,
+   "refrate": 7,
+   "days": 66,
+   "ndays": 1404,
+   "in8": 41,
+   "name": "Vale of Glamorgan",
+   "full": {
+    "n": 821,
+    "ok": 688,
+    "ref": 61,
+    "wd": 45,
+    "und": 27,
+    "rate": 92,
+    "refrate": 8,
+    "days": 77,
+    "ndays": 787,
+    "in8": 26
+   },
+   "types": {
+    "Full": 821,
+    "Conditions": 195,
+    "Amendment": 182,
+    "Trees": 151,
+    "Heritage": 55,
+    "Outline": 36,
+    "Advertising": 27,
+    "Other": 18,
+    "Telecoms": 1
+   },
+   "towns": [
+    [
+     "Penarth Town Council",
+     299
+    ],
+    [
+     "Barry Town Council",
+     269
+    ],
+    [
+     "Cowbridge with Llanblethian Town Council",
+     128
+    ],
+    [
+     "Dinas Powys Community Council",
+     88
+    ],
+    [
+     "Llantwit Major Town Council",
+     68
+    ],
+    [
+     "Sully Community Council",
+     65
+    ],
+    [
+     "St. Brides Major Community Council",
+     51
+    ],
+    [
+     "St. Nicholas & Bonvilston Community Council",
+     46
+    ]
+   ],
+   "topics": {
+    "ext": {
+     "n": 372,
+     "ok": 319,
+     "ref": 23,
+     "wd": 22,
+     "und": 8,
+     "rate": 93,
+     "refrate": 7,
+     "days": 71,
+     "ndays": 361,
+     "in8": 32
+    },
+    "single": {
+     "n": 204,
+     "ok": 186,
+     "ref": 11,
+     "wd": 5,
+     "und": 2,
+     "rate": 94,
+     "refrate": 6,
+     "days": 66,
+     "ndays": 202,
+     "in8": 34
+    },
+    "two": {
+     "n": 104,
+     "ok": 86,
+     "ref": 9,
+     "wd": 6,
+     "und": 3,
+     "rate": 91,
+     "refrate": 9,
+     "days": 73,
+     "ndays": 100,
+     "in8": 28
+    },
+    "loft": {
+     "n": 94,
+     "ok": 80,
+     "ref": 10,
+     "wd": 3,
+     "und": 1,
+     "rate": 89,
+     "refrate": 11,
+     "days": 85,
+     "ndays": 93,
+     "in8": 25
+    },
+    "porch": {
+     "n": 55,
+     "ok": 51,
+     "ref": 2,
+     "wd": 1,
+     "und": 1,
+     "rate": 96,
+     "refrate": 4,
+     "days": 64,
+     "ndays": 54,
+     "in8": 33
+    },
+    "conservatory": {
+     "n": 35,
+     "ok": 29,
+     "ref": 4,
+     "wd": 1,
+     "und": 1,
+     "rate": 88,
+     "refrate": 12,
+     "days": 65,
+     "ndays": 34,
+     "in8": 35
+    },
+    "garage": {
+     "n": 134,
+     "ok": 112,
+     "ref": 9,
+     "wd": 8,
+     "und": 5,
+     "rate": 93,
+     "refrate": 7,
+     "days": 72,
+     "ndays": 127,
+     "in8": 30
+    },
+    "annexe": {
+     "n": 23,
+     "ok": 20,
+     "ref": 1,
+     "wd": 0,
+     "und": 2,
+     "rate": 95,
+     "refrate": 5,
+     "days": 74,
+     "ndays": 21,
+     "in8": 19
+    },
+    "garden": {
+     "n": 29,
+     "ok": 21,
+     "ref": 4,
+     "wd": 4,
+     "und": 0,
+     "rate": 84,
+     "refrate": 16,
+     "days": 71,
+     "ndays": 28,
+     "in8": 32
+    },
+    "barn": {
+     "n": 10,
+     "ok": 5,
+     "ref": 1,
+     "wd": 1,
+     "und": 3,
+     "rate": 83,
+     "refrate": 17,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "holiday": {
+     "n": 9,
+     "ok": 5,
+     "ref": 2,
+     "wd": 0,
+     "und": 2,
+     "rate": 71,
+     "refrate": 29,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "solar": {
+     "n": 27,
+     "ok": 25,
+     "ref": 0,
+     "wd": 1,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": 78,
+     "ndays": 26,
+     "in8": 38
+    },
+    "heatpump": {
+     "n": 26,
+     "ok": 23,
+     "ref": 0,
+     "wd": 1,
+     "und": 2,
+     "rate": 100,
+     "refrate": 0,
+     "days": 84,
+     "ndays": 24,
+     "in8": 21
+    },
+    "windows": {
+     "n": 23,
+     "ok": 22,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": 126,
+     "ndays": 23,
+     "in8": 13
+    },
+    "hmo": {
+     "n": 1,
+     "ok": 1,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 1,
+     "in8": null
+    },
+    "house": {
+     "n": 33,
+     "ok": 20,
+     "ref": 10,
+     "wd": 2,
+     "und": 1,
+     "rate": 67,
+     "refrate": 33,
+     "days": 82,
+     "ndays": 32,
+     "in8": 34
+    },
+    "replacement": {
+     "n": 4,
+     "ok": 3,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 75,
+     "refrate": 25,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "retro": {
+     "n": 54,
+     "ok": 39,
+     "ref": 7,
+     "wd": 3,
+     "und": 5,
+     "rate": 85,
+     "refrate": 15,
+     "days": 129,
+     "ndays": 47,
+     "in8": 17
+    },
+    "vary": {
+     "n": 68,
+     "ok": 57,
+     "ref": 3,
+     "wd": 5,
+     "und": 2,
+     "rate": 95,
+     "refrate": 5,
+     "days": 60,
+     "ndays": 64,
+     "in8": 47
+    },
+    "nma": {
+     "n": 83,
+     "ok": 66,
+     "ref": 9,
+     "wd": 5,
+     "und": 3,
+     "rate": 88,
+     "refrate": 12,
+     "days": 28,
+     "ndays": 78,
+     "in8": 81
+    },
+    "discharge": {
+     "n": 191,
+     "ok": 170,
+     "ref": 0,
+     "wd": 3,
+     "und": 14,
+     "rate": 100,
+     "refrate": 0,
+     "days": 43,
+     "ndays": 176,
+     "in8": 64
+    },
+    "farm": {
+     "n": 19,
+     "ok": 9,
+     "ref": 7,
+     "wd": 1,
+     "und": 2,
+     "rate": 56,
+     "refrate": 44,
+     "days": null,
+     "ndays": 16,
+     "in8": null
+    },
+    "balcony": {
+     "n": 64,
+     "ok": 59,
+     "ref": 4,
+     "wd": 1,
+     "und": 0,
+     "rate": 94,
+     "refrate": 6,
+     "days": 80,
+     "ndays": 64,
+     "in8": 23
+    },
+    "access": {
+     "n": 9,
+     "ok": 8,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 8,
+     "in8": null
+    },
+    "cou": {
+     "n": 79,
+     "ok": 52,
+     "ref": 15,
+     "wd": 10,
+     "und": 2,
+     "rate": 78,
+     "refrate": 22,
+     "days": 96,
+     "ndays": 77,
+     "in8": 16
+    },
+    "shopfront": {
+     "n": 5,
+     "ok": 5,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 5,
+     "in8": null
+    },
+    "fence": {
+     "n": 40,
+     "ok": 34,
+     "ref": 3,
+     "wd": 3,
+     "und": 0,
+     "rate": 92,
+     "refrate": 8,
+     "days": 82,
+     "ndays": 40,
+     "in8": 38
+    },
+    "lawful": {
+     "n": 10,
+     "ok": 8,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "render": {
+     "n": 20,
+     "ok": 16,
+     "ref": 1,
+     "wd": 2,
+     "und": 1,
+     "rate": 94,
+     "refrate": 6,
+     "days": null,
+     "ndays": 19,
+     "in8": null
+    },
+    "decking": {
+     "n": 5,
+     "ok": 4,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 5,
+     "in8": null
+    }
+   }
+  },
+  "wrexham": {
+   "n": 881,
+   "ok": 725,
+   "ref": 47,
+   "wd": 47,
+   "und": 58,
+   "rate": 94,
+   "refrate": 6,
+   "days": 63,
+   "ndays": 823,
+   "in8": 44,
+   "name": "Wrexham",
+   "full": {
+    "n": 462,
+    "ok": 363,
+    "ref": 34,
+    "wd": 30,
+    "und": 34,
+    "rate": 91,
+    "refrate": 9,
+    "days": 82,
+    "ndays": 428,
+    "in8": 32
+   },
+   "types": {
+    "Full": 462,
+    "Conditions": 187,
+    "Trees": 63,
+    "Amendment": 53,
+    "Outline": 46,
+    "Heritage": 35,
+    "Advertising": 31,
+    "Telecoms": 2,
+    "Other": 2
+   },
+   "towns": [
+    [
+     "Rhosddu/Rhos-ddu",
+     92
+    ],
+    [
+     "Offa/Offa",
+     74
+    ],
+    [
+     "Gresford/Gresffordd",
+     46
+    ],
+    [
+     "Acton/Acton",
+     42
+    ],
+    [
+     "Rossett/Yr Orsedd",
+     39
+    ],
+    [
+     "Caia Park/Parc Caia",
+     35
+    ],
+    [
+     "Chirk/Y Waun",
+     34
+    ],
+    [
+     "Gwersyllt/Gwersyllt",
+     33
+    ]
+   ],
+   "topics": {
+    "ext": {
+     "n": 155,
+     "ok": 143,
+     "ref": 6,
+     "wd": 3,
+     "und": 3,
+     "rate": 96,
+     "refrate": 4,
+     "days": 56,
+     "ndays": 152,
+     "in8": 50
+    },
+    "single": {
+     "n": 104,
+     "ok": 99,
+     "ref": 1,
+     "wd": 3,
+     "und": 1,
+     "rate": 99,
+     "refrate": 1,
+     "days": 56,
+     "ndays": 103,
+     "in8": 52
+    },
+    "two": {
+     "n": 32,
+     "ok": 29,
+     "ref": 3,
+     "wd": 0,
+     "und": 0,
+     "rate": 91,
+     "refrate": 9,
+     "days": 62,
+     "ndays": 32,
+     "in8": 38
+    },
+    "loft": {
+     "n": 9,
+     "ok": 8,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "porch": {
+     "n": 18,
+     "ok": 18,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 18,
+     "in8": null
+    },
+    "conservatory": {
+     "n": 20,
+     "ok": 19,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 95,
+     "refrate": 5,
+     "days": 52,
+     "ndays": 20,
+     "in8": 60
+    },
+    "garage": {
+     "n": 62,
+     "ok": 56,
+     "ref": 1,
+     "wd": 3,
+     "und": 2,
+     "rate": 98,
+     "refrate": 2,
+     "days": 62,
+     "ndays": 60,
+     "in8": 42
+    },
+    "annexe": {
+     "n": 17,
+     "ok": 14,
+     "ref": 1,
+     "wd": 1,
+     "und": 1,
+     "rate": 93,
+     "refrate": 7,
+     "days": null,
+     "ndays": 16,
+     "in8": null
+    },
+    "garden": {
+     "n": 7,
+     "ok": 5,
+     "ref": 0,
+     "wd": 2,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "barn": {
+     "n": 21,
+     "ok": 15,
+     "ref": 3,
+     "wd": 1,
+     "und": 2,
+     "rate": 83,
+     "refrate": 17,
+     "days": null,
+     "ndays": 19,
+     "in8": null
+    },
+    "holiday": {
+     "n": 10,
+     "ok": 6,
+     "ref": 1,
+     "wd": 0,
+     "und": 3,
+     "rate": 86,
+     "refrate": 14,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "solar": {
+     "n": 6,
+     "ok": 5,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "heatpump": {
+     "n": 15,
+     "ok": 14,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 15,
+     "in8": null
+    },
+    "windows": {
+     "n": 23,
+     "ok": 18,
+     "ref": 3,
+     "wd": 1,
+     "und": 1,
+     "rate": 86,
+     "refrate": 14,
+     "days": 100,
+     "ndays": 22,
+     "in8": 18
+    },
+    "hmo": {
+     "n": 10,
+     "ok": 5,
+     "ref": 3,
+     "wd": 1,
+     "und": 1,
+     "rate": 62,
+     "refrate": 38,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "house": {
+     "n": 36,
+     "ok": 14,
+     "ref": 7,
+     "wd": 6,
+     "und": 9,
+     "rate": 67,
+     "refrate": 33,
+     "days": 193,
+     "ndays": 27,
+     "in8": 19
+    },
+    "replacement": {
+     "n": 6,
+     "ok": 4,
+     "ref": 0,
+     "wd": 2,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "retro": {
+     "n": 7,
+     "ok": 4,
+     "ref": 1,
+     "wd": 0,
+     "und": 2,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 5,
+     "in8": null
+    },
+    "vary": {
+     "n": 40,
+     "ok": 30,
+     "ref": 3,
+     "wd": 4,
+     "und": 3,
+     "rate": 91,
+     "refrate": 9,
+     "days": 56,
+     "ndays": 37,
+     "in8": 51
+    },
+    "nma": {
+     "n": 42,
+     "ok": 42,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": 25,
+     "ndays": 42,
+     "in8": 79
+    },
+    "discharge": {
+     "n": 144,
+     "ok": 136,
+     "ref": 0,
+     "wd": 0,
+     "und": 6,
+     "rate": 100,
+     "refrate": 0,
+     "days": 48,
+     "ndays": 138,
+     "in8": 59
+    },
+    "farm": {
+     "n": 39,
+     "ok": 36,
+     "ref": 3,
+     "wd": 0,
+     "und": 0,
+     "rate": 92,
+     "refrate": 8,
+     "days": 64,
+     "ndays": 39,
+     "in8": 49
+    },
+    "balcony": {
+     "n": 4,
+     "ok": 4,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "access": {
+     "n": 28,
+     "ok": 19,
+     "ref": 7,
+     "wd": 1,
+     "und": 1,
+     "rate": 73,
+     "refrate": 27,
+     "days": 103,
+     "ndays": 27,
+     "in8": 15
+    },
+    "cou": {
+     "n": 93,
+     "ok": 54,
+     "ref": 9,
+     "wd": 13,
+     "und": 17,
+     "rate": 86,
+     "refrate": 14,
+     "days": 164,
+     "ndays": 76,
+     "in8": 9
+    },
+    "shopfront": {
+     "n": 2,
+     "ok": 0,
+     "ref": 1,
+     "wd": 0,
+     "und": 1,
+     "rate": 0,
+     "refrate": 100,
+     "days": null,
+     "ndays": 1,
+     "in8": null
+    },
+    "fence": {
+     "n": 14,
+     "ok": 7,
+     "ref": 3,
+     "wd": 2,
+     "und": 2,
+     "rate": 70,
+     "refrate": 30,
+     "days": null,
+     "ndays": 12,
+     "in8": null
+    },
+    "lawful": {
+     "n": 12,
+     "ok": 9,
+     "ref": 2,
+     "wd": 1,
+     "und": 0,
+     "rate": 82,
+     "refrate": 18,
+     "days": null,
+     "ndays": 12,
+     "in8": null
+    },
+    "render": {
+     "n": 2,
+     "ok": 2,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 2,
+     "in8": null
+    },
+    "decking": {
+     "n": 4,
+     "ok": 4,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    }
+   }
+  },
+  "bannau-brycheiniog": {
+   "n": 538,
+   "ok": 420,
+   "ref": 33,
+   "wd": 32,
+   "und": 53,
+   "rate": 93,
+   "refrate": 7,
+   "days": 72,
+   "ndays": 485,
+   "in8": 38,
+   "name": "Bannau Brycheiniog National Park",
+   "full": {
+    "n": 225,
+    "ok": 162,
+    "ref": 18,
+    "wd": 17,
+    "und": 28,
+    "rate": 90,
+    "refrate": 10,
+    "days": 116,
+    "ndays": 197,
+    "in8": 16
+   },
+   "types": {
+    "Full": 225,
+    "Conditions": 92,
+    "Outline": 74,
+    "Heritage": 38,
+    "Other": 38,
+    "Amendment": 37,
+    "Trees": 25,
+    "Advertising": 7,
+    "Telecoms": 2
+   },
+   "towns": [],
+   "topics": {
+    "ext": {
+     "n": 93,
+     "ok": 72,
+     "ref": 6,
+     "wd": 7,
+     "und": 8,
+     "rate": 92,
+     "refrate": 8,
+     "days": 90,
+     "ndays": 85,
+     "in8": 24
+    },
+    "single": {
+     "n": 28,
+     "ok": 21,
+     "ref": 2,
+     "wd": 3,
+     "und": 2,
+     "rate": 91,
+     "refrate": 9,
+     "days": 70,
+     "ndays": 26,
+     "in8": 27
+    },
+    "two": {
+     "n": 14,
+     "ok": 8,
+     "ref": 2,
+     "wd": 1,
+     "und": 3,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 11,
+     "in8": null
+    },
+    "loft": {
+     "n": 7,
+     "ok": 7,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "porch": {
+     "n": 7,
+     "ok": 3,
+     "ref": 1,
+     "wd": 2,
+     "und": 1,
+     "rate": 75,
+     "refrate": 25,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "conservatory": {
+     "n": 7,
+     "ok": 7,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "garage": {
+     "n": 33,
+     "ok": 27,
+     "ref": 2,
+     "wd": 1,
+     "und": 3,
+     "rate": 93,
+     "refrate": 7,
+     "days": 96,
+     "ndays": 30,
+     "in8": 20
+    },
+    "annexe": {
+     "n": 9,
+     "ok": 7,
+     "ref": 1,
+     "wd": 0,
+     "und": 1,
+     "rate": 88,
+     "refrate": 12,
+     "days": null,
+     "ndays": 8,
+     "in8": null
+    },
+    "garden": {
+     "n": 5,
+     "ok": 4,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 5,
+     "in8": null
+    },
+    "barn": {
+     "n": 15,
+     "ok": 10,
+     "ref": 0,
+     "wd": 3,
+     "und": 2,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 13,
+     "in8": null
+    },
+    "holiday": {
+     "n": 27,
+     "ok": 15,
+     "ref": 4,
+     "wd": 2,
+     "und": 6,
+     "rate": 79,
+     "refrate": 21,
+     "days": 78,
+     "ndays": 21,
+     "in8": 38
+    },
+    "solar": {
+     "n": 18,
+     "ok": 12,
+     "ref": 2,
+     "wd": 3,
+     "und": 1,
+     "rate": 86,
+     "refrate": 14,
+     "days": null,
+     "ndays": 17,
+     "in8": null
+    },
+    "heatpump": {
+     "n": 8,
+     "ok": 7,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 8,
+     "in8": null
+    },
+    "windows": {
+     "n": 9,
+     "ok": 7,
+     "ref": 0,
+     "wd": 2,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "hmo": {
+     "n": 0,
+     "ok": 0,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": null,
+     "refrate": null,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "house": {
+     "n": 24,
+     "ok": 9,
+     "ref": 1,
+     "wd": 4,
+     "und": 10,
+     "rate": 90,
+     "refrate": 10,
+     "days": null,
+     "ndays": 14,
+     "in8": null
+    },
+    "replacement": {
+     "n": 1,
+     "ok": 1,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 1,
+     "in8": null
+    },
+    "retro": {
+     "n": 18,
+     "ok": 14,
+     "ref": 2,
+     "wd": 1,
+     "und": 1,
+     "rate": 88,
+     "refrate": 12,
+     "days": null,
+     "ndays": 17,
+     "in8": null
+    },
+    "vary": {
+     "n": 14,
+     "ok": 11,
+     "ref": 1,
+     "wd": 1,
+     "und": 1,
+     "rate": 92,
+     "refrate": 8,
+     "days": null,
+     "ndays": 13,
+     "in8": null
+    },
+    "nma": {
+     "n": 1,
+     "ok": 1,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 1,
+     "in8": null
+    },
+    "discharge": {
+     "n": 77,
+     "ok": 70,
+     "ref": 3,
+     "wd": 0,
+     "und": 4,
+     "rate": 96,
+     "refrate": 4,
+     "days": 67,
+     "ndays": 73,
+     "in8": 41
+    },
+    "farm": {
+     "n": 39,
+     "ok": 30,
+     "ref": 2,
+     "wd": 3,
+     "und": 4,
+     "rate": 94,
+     "refrate": 6,
+     "days": 55,
+     "ndays": 35,
+     "in8": 57
+    },
+    "balcony": {
+     "n": 4,
+     "ok": 3,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 3,
+     "in8": null
+    },
+    "access": {
+     "n": 11,
+     "ok": 6,
+     "ref": 1,
+     "wd": 0,
+     "und": 4,
+     "rate": 86,
+     "refrate": 14,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "cou": {
+     "n": 32,
+     "ok": 24,
+     "ref": 2,
+     "wd": 3,
+     "und": 3,
+     "rate": 92,
+     "refrate": 8,
+     "days": 96,
+     "ndays": 29,
+     "in8": 34
+    },
+    "shopfront": {
+     "n": 0,
+     "ok": 0,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": null,
+     "refrate": null,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "fence": {
+     "n": 11,
+     "ok": 8,
+     "ref": 1,
+     "wd": 0,
+     "und": 2,
+     "rate": 89,
+     "refrate": 11,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "lawful": {
+     "n": 6,
+     "ok": 5,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 83,
+     "refrate": 17,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "render": {
+     "n": 11,
+     "ok": 8,
+     "ref": 1,
+     "wd": 2,
+     "und": 0,
+     "rate": 89,
+     "refrate": 11,
+     "days": null,
+     "ndays": 11,
+     "in8": null
+    },
+    "decking": {
+     "n": 0,
+     "ok": 0,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": null,
+     "refrate": null,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    }
+   }
+  },
+  "eryri": {
+   "n": 413,
+   "ok": 346,
+   "ref": 26,
+   "wd": 23,
+   "und": 18,
+   "rate": 93,
+   "refrate": 7,
+   "days": 71,
+   "ndays": 390,
+   "in8": 35,
+   "name": "Eryri National Park",
+   "full": {
+    "n": 266,
+    "ok": 214,
+    "ref": 23,
+    "wd": 18,
+    "und": 11,
+    "rate": 90,
+    "refrate": 10,
+    "days": 76,
+    "ndays": 251,
+    "in8": 30
+   },
+   "types": {
+    "Full": 266,
+    "Conditions": 75,
+    "Heritage": 30,
+    "Amendment": 28,
+    "Outline": 8,
+    "Advertising": 6
+   },
+   "towns": [
+    [
+     "Dolgellau",
+     46
+    ],
+    [
+     "Dyffryn Ardudwy",
+     33
+    ],
+    [
+     "Harlech",
+     27
+    ],
+    [
+     "Aberdovey",
+     27
+    ],
+    [
+     "Talsarnau",
+     15
+    ],
+    [
+     "Trawsfynydd",
+     13
+    ],
+    [
+     "Maentwrog",
+     13
+    ],
+    [
+     "Beddgelert",
+     11
+    ]
+   ],
+   "topics": {
+    "ext": {
+     "n": 65,
+     "ok": 58,
+     "ref": 1,
+     "wd": 5,
+     "und": 1,
+     "rate": 98,
+     "refrate": 2,
+     "days": 78,
+     "ndays": 64,
+     "in8": 39
+    },
+    "single": {
+     "n": 25,
+     "ok": 23,
+     "ref": 1,
+     "wd": 1,
+     "und": 0,
+     "rate": 96,
+     "refrate": 4,
+     "days": 73,
+     "ndays": 25,
+     "in8": 44
+    },
+    "two": {
+     "n": 15,
+     "ok": 12,
+     "ref": 2,
+     "wd": 1,
+     "und": 0,
+     "rate": 86,
+     "refrate": 14,
+     "days": null,
+     "ndays": 14,
+     "in8": null
+    },
+    "loft": {
+     "n": 6,
+     "ok": 6,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "porch": {
+     "n": 10,
+     "ok": 10,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "conservatory": {
+     "n": 7,
+     "ok": 6,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "garage": {
+     "n": 26,
+     "ok": 22,
+     "ref": 2,
+     "wd": 2,
+     "und": 0,
+     "rate": 92,
+     "refrate": 8,
+     "days": 70,
+     "ndays": 25,
+     "in8": 36
+    },
+    "annexe": {
+     "n": 7,
+     "ok": 6,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "garden": {
+     "n": 4,
+     "ok": 3,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "barn": {
+     "n": 11,
+     "ok": 8,
+     "ref": 1,
+     "wd": 1,
+     "und": 1,
+     "rate": 89,
+     "refrate": 11,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "holiday": {
+     "n": 30,
+     "ok": 21,
+     "ref": 5,
+     "wd": 2,
+     "und": 2,
+     "rate": 81,
+     "refrate": 19,
+     "days": 90,
+     "ndays": 27,
+     "in8": 4
+    },
+    "solar": {
+     "n": 26,
+     "ok": 22,
+     "ref": 0,
+     "wd": 3,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": 61,
+     "ndays": 25,
+     "in8": 40
+    },
+    "heatpump": {
+     "n": 26,
+     "ok": 22,
+     "ref": 0,
+     "wd": 3,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": 67,
+     "ndays": 25,
+     "in8": 36
+    },
+    "windows": {
+     "n": 13,
+     "ok": 12,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 13,
+     "in8": null
+    },
+    "hmo": {
+     "n": 1,
+     "ok": 0,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 0,
+     "refrate": 100,
+     "days": null,
+     "ndays": 1,
+     "in8": null
+    },
+    "house": {
+     "n": 19,
+     "ok": 11,
+     "ref": 4,
+     "wd": 2,
+     "und": 2,
+     "rate": 73,
+     "refrate": 27,
+     "days": null,
+     "ndays": 17,
+     "in8": null
+    },
+    "replacement": {
+     "n": 0,
+     "ok": 0,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": null,
+     "refrate": null,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "retro": {
+     "n": 38,
+     "ok": 33,
+     "ref": 0,
+     "wd": 2,
+     "und": 3,
+     "rate": 100,
+     "refrate": 0,
+     "days": 91,
+     "ndays": 35,
+     "in8": 20
+    },
+    "vary": {
+     "n": 13,
+     "ok": 13,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 13,
+     "in8": null
+    },
+    "nma": {
+     "n": 11,
+     "ok": 10,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "discharge": {
+     "n": 60,
+     "ok": 58,
+     "ref": 0,
+     "wd": 0,
+     "und": 2,
+     "rate": 100,
+     "refrate": 0,
+     "days": 38,
+     "ndays": 58,
+     "in8": 72
+    },
+    "farm": {
+     "n": 9,
+     "ok": 8,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 89,
+     "refrate": 11,
+     "days": null,
+     "ndays": 9,
+     "in8": null
+    },
+    "balcony": {
+     "n": 13,
+     "ok": 10,
+     "ref": 1,
+     "wd": 2,
+     "und": 0,
+     "rate": 91,
+     "refrate": 9,
+     "days": null,
+     "ndays": 13,
+     "in8": null
+    },
+    "access": {
+     "n": 7,
+     "ok": 4,
+     "ref": 1,
+     "wd": 1,
+     "und": 1,
+     "rate": 80,
+     "refrate": 20,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "cou": {
+     "n": 21,
+     "ok": 14,
+     "ref": 5,
+     "wd": 1,
+     "und": 1,
+     "rate": 74,
+     "refrate": 26,
+     "days": 90,
+     "ndays": 20,
+     "in8": 10
+    },
+    "shopfront": {
+     "n": 1,
+     "ok": 1,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 1,
+     "in8": null
+    },
+    "fence": {
+     "n": 5,
+     "ok": 4,
+     "ref": 0,
+     "wd": 0,
+     "und": 1,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 3,
+     "in8": null
+    },
+    "lawful": {
+     "n": 17,
+     "ok": 14,
+     "ref": 1,
+     "wd": 2,
+     "und": 0,
+     "rate": 93,
+     "refrate": 7,
+     "days": null,
+     "ndays": 17,
+     "in8": null
+    },
+    "render": {
+     "n": 19,
+     "ok": 19,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 19,
+     "in8": null
+    },
+    "decking": {
+     "n": 4,
+     "ok": 3,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 75,
+     "refrate": 25,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    }
+   }
+  },
+  "pembrokeshire-coast": {
+   "n": 691,
+   "ok": 562,
+   "ref": 75,
+   "wd": 32,
+   "und": 22,
+   "rate": 88,
+   "refrate": 12,
+   "days": 70,
+   "ndays": 668,
+   "in8": 40,
+   "name": "Pembrokeshire Coast National Park",
+   "full": {
+    "n": 314,
+    "ok": 229,
+    "ref": 51,
+    "wd": 23,
+    "und": 11,
+    "rate": 82,
+    "refrate": 18,
+    "days": 104,
+    "ndays": 302,
+    "in8": 17
+   },
+   "types": {
+    "Full": 314,
+    "Conditions": 140,
+    "Other": 100,
+    "Amendment": 57,
+    "Trees": 36,
+    "Heritage": 27,
+    "Advertising": 10,
+    "Outline": 7
+   },
+   "towns": [
+    [
+     "Tenby",
+     73
+    ],
+    [
+     "Saundersfoot",
+     64
+    ],
+    [
+     "St Davids and the Cathedral Close",
+     63
+    ],
+    [
+     "Nevern",
+     52
+    ],
+    [
+     "Newport",
+     46
+    ],
+    [
+     "The Havens",
+     35
+    ],
+    [
+     "Manorbier",
+     35
+    ],
+    [
+     "Nolton & Roch",
+     31
+    ]
+   ],
+   "topics": {
+    "ext": {
+     "n": 106,
+     "ok": 78,
+     "ref": 21,
+     "wd": 4,
+     "und": 3,
+     "rate": 79,
+     "refrate": 21,
+     "days": 99,
+     "ndays": 103,
+     "in8": 16
+    },
+    "single": {
+     "n": 38,
+     "ok": 30,
+     "ref": 5,
+     "wd": 3,
+     "und": 0,
+     "rate": 86,
+     "refrate": 14,
+     "days": 86,
+     "ndays": 38,
+     "in8": 18
+    },
+    "two": {
+     "n": 15,
+     "ok": 7,
+     "ref": 5,
+     "wd": 2,
+     "und": 1,
+     "rate": 58,
+     "refrate": 42,
+     "days": null,
+     "ndays": 14,
+     "in8": null
+    },
+    "loft": {
+     "n": 17,
+     "ok": 15,
+     "ref": 1,
+     "wd": 1,
+     "und": 0,
+     "rate": 94,
+     "refrate": 6,
+     "days": null,
+     "ndays": 17,
+     "in8": null
+    },
+    "porch": {
+     "n": 20,
+     "ok": 13,
+     "ref": 4,
+     "wd": 2,
+     "und": 1,
+     "rate": 76,
+     "refrate": 24,
+     "days": null,
+     "ndays": 19,
+     "in8": null
+    },
+    "conservatory": {
+     "n": 6,
+     "ok": 5,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 83,
+     "refrate": 17,
+     "days": null,
+     "ndays": 6,
+     "in8": null
+    },
+    "garage": {
+     "n": 34,
+     "ok": 22,
+     "ref": 9,
+     "wd": 2,
+     "und": 1,
+     "rate": 71,
+     "refrate": 29,
+     "days": 83,
+     "ndays": 33,
+     "in8": 33
+    },
+    "annexe": {
+     "n": 9,
+     "ok": 5,
+     "ref": 2,
+     "wd": 1,
+     "und": 1,
+     "rate": 71,
+     "refrate": 29,
+     "days": null,
+     "ndays": 8,
+     "in8": null
+    },
+    "garden": {
+     "n": 10,
+     "ok": 7,
+     "ref": 2,
+     "wd": 1,
+     "und": 0,
+     "rate": 78,
+     "refrate": 22,
+     "days": null,
+     "ndays": 10,
+     "in8": null
+    },
+    "barn": {
+     "n": 13,
+     "ok": 9,
+     "ref": 1,
+     "wd": 2,
+     "und": 1,
+     "rate": 90,
+     "refrate": 10,
+     "days": null,
+     "ndays": 12,
+     "in8": null
+    },
+    "holiday": {
+     "n": 24,
+     "ok": 13,
+     "ref": 8,
+     "wd": 1,
+     "und": 2,
+     "rate": 62,
+     "refrate": 38,
+     "days": 171,
+     "ndays": 22,
+     "in8": 23
+    },
+    "solar": {
+     "n": 19,
+     "ok": 14,
+     "ref": 5,
+     "wd": 0,
+     "und": 0,
+     "rate": 74,
+     "refrate": 26,
+     "days": null,
+     "ndays": 19,
+     "in8": null
+    },
+    "heatpump": {
+     "n": 7,
+     "ok": 7,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "windows": {
+     "n": 18,
+     "ok": 18,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 18,
+     "in8": null
+    },
+    "hmo": {
+     "n": 0,
+     "ok": 0,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": null,
+     "refrate": null,
+     "days": null,
+     "ndays": 0,
+     "in8": null
+    },
+    "house": {
+     "n": 25,
+     "ok": 16,
+     "ref": 4,
+     "wd": 4,
+     "und": 1,
+     "rate": 80,
+     "refrate": 20,
+     "days": 106,
+     "ndays": 24,
+     "in8": 17
+    },
+    "replacement": {
+     "n": 7,
+     "ok": 3,
+     "ref": 1,
+     "wd": 3,
+     "und": 0,
+     "rate": 75,
+     "refrate": 25,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "retro": {
+     "n": 33,
+     "ok": 21,
+     "ref": 7,
+     "wd": 2,
+     "und": 3,
+     "rate": 75,
+     "refrate": 25,
+     "days": 130,
+     "ndays": 30,
+     "in8": 27
+    },
+    "vary": {
+     "n": 38,
+     "ok": 35,
+     "ref": 1,
+     "wd": 1,
+     "und": 1,
+     "rate": 97,
+     "refrate": 3,
+     "days": 70,
+     "ndays": 37,
+     "in8": 38
+    },
+    "nma": {
+     "n": 28,
+     "ok": 26,
+     "ref": 0,
+     "wd": 2,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": 32,
+     "ndays": 28,
+     "in8": 71
+    },
+    "discharge": {
+     "n": 108,
+     "ok": 100,
+     "ref": 2,
+     "wd": 0,
+     "und": 6,
+     "rate": 98,
+     "refrate": 2,
+     "days": 54,
+     "ndays": 102,
+     "in8": 57
+    },
+    "farm": {
+     "n": 25,
+     "ok": 17,
+     "ref": 4,
+     "wd": 2,
+     "und": 2,
+     "rate": 81,
+     "refrate": 19,
+     "days": 66,
+     "ndays": 23,
+     "in8": 48
+    },
+    "balcony": {
+     "n": 13,
+     "ok": 11,
+     "ref": 2,
+     "wd": 0,
+     "und": 0,
+     "rate": 85,
+     "refrate": 15,
+     "days": null,
+     "ndays": 12,
+     "in8": null
+    },
+    "access": {
+     "n": 7,
+     "ok": 6,
+     "ref": 0,
+     "wd": 1,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 7,
+     "in8": null
+    },
+    "cou": {
+     "n": 28,
+     "ok": 17,
+     "ref": 5,
+     "wd": 5,
+     "und": 1,
+     "rate": 77,
+     "refrate": 23,
+     "days": 135,
+     "ndays": 27,
+     "in8": 11
+    },
+    "shopfront": {
+     "n": 1,
+     "ok": 1,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 1,
+     "in8": null
+    },
+    "fence": {
+     "n": 4,
+     "ok": 4,
+     "ref": 0,
+     "wd": 0,
+     "und": 0,
+     "rate": 100,
+     "refrate": 0,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    },
+    "lawful": {
+     "n": 24,
+     "ok": 14,
+     "ref": 7,
+     "wd": 1,
+     "und": 2,
+     "rate": 67,
+     "refrate": 33,
+     "days": 106,
+     "ndays": 22,
+     "in8": 23
+    },
+    "render": {
+     "n": 13,
+     "ok": 10,
+     "ref": 3,
+     "wd": 0,
+     "und": 0,
+     "rate": 77,
+     "refrate": 23,
+     "days": null,
+     "ndays": 13,
+     "in8": null
+    },
+    "decking": {
+     "n": 4,
+     "ok": 3,
+     "ref": 1,
+     "wd": 0,
+     "und": 0,
+     "rate": 75,
+     "refrate": 25,
+     "days": null,
+     "ndays": 4,
+     "in8": null
+    }
+   }
+  }
+ },
+ "topic": {
+  "ext": {
+   "n": 5485,
+   "ok": 4588,
+   "ref": 471,
+   "wd": 150,
+   "und": 179,
+   "rate": 91,
+   "refrate": 9,
+   "days": 61,
+   "ndays": 4767,
+   "in8": 45,
+   "areas": [
+    [
+     "cardiff",
+     688
+    ],
+    [
+     "swansea",
+     583
+    ],
+    [
+     "vale-of-glamorgan",
+     372
+    ],
+    [
+     "rhondda-cynon-taf",
+     304
+    ],
+    [
+     "carmarthenshire",
+     276
+    ],
+    [
+     "flintshire",
+     256
+    ]
+   ],
+   "year": {
+    "2017": 8298,
+    "2018": 8455,
+    "2019": 8416,
+    "2020": 8809,
+    "2021": 11215,
+    "2022": 8768,
+    "2023": 6729,
+    "2024": 5738,
+    "2025": 5485
+   }
+  },
+  "single": {
+   "n": 2650,
+   "ok": 2287,
+   "ref": 199,
+   "wd": 53,
+   "und": 72,
+   "rate": 92,
+   "refrate": 8,
+   "days": 56,
+   "ndays": 2359,
+   "in8": 51,
+   "areas": [
+    [
+     "cardiff",
+     400
+    ],
+    [
+     "swansea",
+     343
+    ],
+    [
+     "vale-of-glamorgan",
+     204
+    ],
+    [
+     "bridgend",
+     145
+    ],
+    [
+     "flintshire",
+     143
+    ],
+    [
+     "newport",
+     137
+    ]
+   ],
+   "year": {
+    "2017": 3603,
+    "2018": 3888,
+    "2019": 3830,
+    "2020": 4313,
+    "2021": 5592,
+    "2022": 4314,
+    "2023": 3308,
+    "2024": 2782,
+    "2025": 2650
+   }
+  },
+  "two": {
+   "n": 1166,
+   "ok": 907,
+   "ref": 136,
+   "wd": 40,
+   "und": 54,
+   "rate": 87,
+   "refrate": 13,
+   "days": 66,
+   "ndays": 998,
+   "in8": 39,
+   "areas": [
+    [
+     "swansea",
+     154
+    ],
+    [
+     "cardiff",
+     119
+    ],
+    [
+     "vale-of-glamorgan",
+     104
+    ],
+    [
+     "rhondda-cynon-taf",
+     95
+    ],
+    [
+     "flintshire",
+     68
+    ],
+    [
+     "caerphilly",
+     61
+    ]
+   ],
+   "year": {
+    "2017": 2140,
+    "2018": 2003,
+    "2019": 2083,
+    "2020": 2184,
+    "2021": 2737,
+    "2022": 2098,
+    "2023": 1492,
+    "2024": 1284,
+    "2025": 1166
+   }
+  },
+  "loft": {
+   "n": 889,
+   "ok": 733,
+   "ref": 108,
+   "wd": 18,
+   "und": 14,
+   "rate": 87,
+   "refrate": 13,
+   "days": 66,
+   "ndays": 812,
+   "in8": 40,
+   "areas": [
+    [
+     "cardiff",
+     248
+    ],
+    [
+     "swansea",
+     118
+    ],
+    [
+     "vale-of-glamorgan",
+     94
+    ],
+    [
+     "bridgend",
+     49
+    ],
+    [
+     "rhondda-cynon-taf",
+     46
+    ],
+    [
+     "newport",
+     38
+    ]
+   ],
+   "year": {
+    "2017": 1124,
+    "2018": 1194,
+    "2019": 1183,
+    "2020": 1153,
+    "2021": 1636,
+    "2022": 1348,
+    "2023": 1104,
+    "2024": 1006,
+    "2025": 889
+   }
+  },
+  "porch": {
+   "n": 527,
+   "ok": 443,
+   "ref": 54,
+   "wd": 13,
+   "und": 10,
+   "rate": 89,
+   "refrate": 11,
+   "days": 59,
+   "ndays": 468,
+   "in8": 47,
+   "areas": [
+    [
+     "swansea",
+     60
+    ],
+    [
+     "vale-of-glamorgan",
+     55
+    ],
+    [
+     "cardiff",
+     51
+    ],
+    [
+     "monmouthshire",
+     31
+    ],
+    [
+     "newport",
+     30
+    ],
+    [
+     "caerphilly",
+     29
+    ]
+   ],
+   "year": {
+    "2017": 681,
+    "2018": 707,
+    "2019": 747,
+    "2020": 776,
+    "2021": 981,
+    "2022": 805,
+    "2023": 696,
+    "2024": 592,
+    "2025": 527
+   }
+  },
+  "conservatory": {
+   "n": 449,
+   "ok": 400,
+   "ref": 31,
+   "wd": 8,
+   "und": 3,
+   "rate": 93,
+   "refrate": 7,
+   "days": 55,
+   "ndays": 397,
+   "in8": 54,
+   "areas": [
+    [
+     "cardiff",
+     65
+    ],
+    [
+     "swansea",
+     42
+    ],
+    [
+     "vale-of-glamorgan",
+     35
+    ],
+    [
+     "monmouthshire",
+     27
+    ],
+    [
+     "bridgend",
+     25
+    ],
+    [
+     "flintshire",
+     23
+    ]
+   ],
+   "year": {
+    "2017": 650,
+    "2018": 599,
+    "2019": 600,
+    "2020": 635,
+    "2021": 687,
+    "2022": 533,
+    "2023": 441,
+    "2024": 381,
+    "2025": 449
+   }
+  },
+  "garage": {
+   "n": 1731,
+   "ok": 1380,
+   "ref": 181,
+   "wd": 68,
+   "und": 79,
+   "rate": 88,
+   "refrate": 12,
+   "days": 64,
+   "ndays": 1517,
+   "in8": 41,
+   "areas": [
+    [
+     "swansea",
+     191
+    ],
+    [
+     "vale-of-glamorgan",
+     134
+    ],
+    [
+     "cardiff",
+     130
+    ],
+    [
+     "rhondda-cynon-taf",
+     106
+    ],
+    [
+     "monmouthshire",
+     95
+    ],
+    [
+     "flintshire",
+     89
+    ]
+   ],
+   "year": {
+    "2017": 2716,
+    "2018": 2589,
+    "2019": 2684,
+    "2020": 2823,
+    "2021": 3181,
+    "2022": 2493,
+    "2023": 2055,
+    "2024": 1886,
+    "2025": 1731
+   }
+  },
+  "annexe": {
+   "n": 317,
+   "ok": 239,
+   "ref": 46,
+   "wd": 11,
+   "und": 18,
+   "rate": 84,
+   "refrate": 16,
+   "days": 72,
+   "ndays": 274,
+   "in8": 34,
+   "areas": [
+    [
+     "swansea",
+     31
+    ],
+    [
+     "cardiff",
+     24
+    ],
+    [
+     "carmarthenshire",
+     23
+    ],
+    [
+     "vale-of-glamorgan",
+     23
+    ],
+    [
+     "isle-of-anglesey",
+     22
+    ],
+    [
+     "wrexham",
+     17
+    ]
+   ],
+   "year": {
+    "2017": 300,
+    "2018": 332,
+    "2019": 394,
+    "2020": 374,
+    "2021": 483,
+    "2022": 411,
+    "2023": 394,
+    "2024": 344,
+    "2025": 317
+   }
+  },
+  "garden": {
+   "n": 256,
+   "ok": 206,
+   "ref": 31,
+   "wd": 13,
+   "und": 6,
+   "rate": 87,
+   "refrate": 13,
+   "days": 60,
+   "ndays": 228,
+   "in8": 46,
+   "areas": [
+    [
+     "vale-of-glamorgan",
+     29
+    ],
+    [
+     "monmouthshire",
+     26
+    ],
+    [
+     "cardiff",
+     24
+    ],
+    [
+     "swansea",
+     17
+    ],
+    [
+     "newport",
+     16
+    ],
+    [
+     "flintshire",
+     12
+    ]
+   ],
+   "year": {
+    "2017": 176,
+    "2018": 174,
+    "2019": 202,
+    "2020": 295,
+    "2021": 448,
+    "2022": 368,
+    "2023": 296,
+    "2024": 267,
+    "2025": 256
+   }
+  },
+  "barn": {
+   "n": 268,
+   "ok": 165,
+   "ref": 28,
+   "wd": 24,
+   "und": 38,
+   "rate": 85,
+   "refrate": 15,
+   "days": 127,
+   "ndays": 201,
+   "in8": 16,
+   "areas": [
+    [
+     "carmarthenshire",
+     35
+    ],
+    [
+     "powys",
+     33
+    ],
+    [
+     "wrexham",
+     21
+    ],
+    [
+     "monmouthshire",
+     20
+    ],
+    [
+     "pembrokeshire",
+     18
+    ],
+    [
+     "isle-of-anglesey",
+     15
+    ]
+   ],
+   "year": {
+    "2017": 423,
+    "2018": 402,
+    "2019": 384,
+    "2020": 405,
+    "2021": 482,
+    "2022": 370,
+    "2023": 377,
+    "2024": 306,
+    "2025": 268
+   }
+  },
+  "holiday": {
+   "n": 479,
+   "ok": 263,
+   "ref": 97,
+   "wd": 32,
+   "und": 62,
+   "rate": 73,
+   "refrate": 27,
+   "days": 91,
+   "ndays": 335,
+   "in8": 22,
+   "areas": [
+    [
+     "powys",
+     53
+    ],
+    [
+     "isle-of-anglesey",
+     47
+    ],
+    [
+     "carmarthenshire",
+     42
+    ],
+    [
+     "swansea",
+     38
+    ],
+    [
+     "gwynedd",
+     36
+    ],
+    [
+     "eryri",
+     30
+    ]
+   ],
+   "year": {
+    "2017": 556,
+    "2018": 610,
+    "2019": 550,
+    "2020": 699,
+    "2021": 851,
+    "2022": 654,
+    "2023": 643,
+    "2024": 502,
+    "2025": 479
+   }
+  },
+  "solar": {
+   "n": 457,
+   "ok": 364,
+   "ref": 39,
+   "wd": 19,
+   "und": 28,
+   "rate": 90,
+   "refrate": 10,
+   "days": 67,
+   "ndays": 376,
+   "in8": 40,
+   "areas": [
+    [
+     "swansea",
+     62
+    ],
+    [
+     "carmarthenshire",
+     32
+    ],
+    [
+     "gwynedd",
+     28
+    ],
+    [
+     "isle-of-anglesey",
+     28
+    ],
+    [
+     "vale-of-glamorgan",
+     27
+    ],
+    [
+     "eryri",
+     26
+    ]
+   ],
+   "year": {
+    "2017": 61,
+    "2018": 86,
+    "2019": 103,
+    "2020": 143,
+    "2021": 194,
+    "2022": 402,
+    "2023": 483,
+    "2024": 508,
+    "2025": 457
+   }
+  },
+  "heatpump": {
+   "n": 435,
+   "ok": 377,
+   "ref": 15,
+   "wd": 23,
+   "und": 15,
+   "rate": 96,
+   "refrate": 4,
+   "days": 63,
+   "ndays": 357,
+   "in8": 42,
+   "areas": [
+    [
+     "cardiff",
+     62
+    ],
+    [
+     "swansea",
+     45
+    ],
+    [
+     "gwynedd",
+     44
+    ],
+    [
+     "isle-of-anglesey",
+     31
+    ],
+    [
+     "eryri",
+     26
+    ],
+    [
+     "vale-of-glamorgan",
+     26
+    ]
+   ],
+   "year": {
+    "2017": 15,
+    "2018": 18,
+    "2019": 35,
+    "2020": 38,
+    "2021": 80,
+    "2022": 109,
+    "2023": 201,
+    "2024": 388,
+    "2025": 435
+   }
+  },
+  "windows": {
+   "n": 326,
+   "ok": 259,
+   "ref": 30,
+   "wd": 21,
+   "und": 10,
+   "rate": 90,
+   "refrate": 10,
+   "days": 82,
+   "ndays": 285,
+   "in8": 26,
+   "areas": [
+    [
+     "swansea",
+     28
+    ],
+    [
+     "powys",
+     27
+    ],
+    [
+     "cardiff",
+     26
+    ],
+    [
+     "wrexham",
+     23
+    ],
+    [
+     "vale-of-glamorgan",
+     23
+    ],
+    [
+     "pembrokeshire-coast",
+     18
+    ]
+   ],
+   "year": {
+    "2017": 329,
+    "2018": 291,
+    "2019": 317,
+    "2020": 247,
+    "2021": 340,
+    "2022": 348,
+    "2023": 348,
+    "2024": 337,
+    "2025": 326
+   }
+  },
+  "hmo": {
+   "n": 279,
+   "ok": 154,
+   "ref": 89,
+   "wd": 15,
+   "und": 17,
+   "rate": 63,
+   "refrate": 37,
+   "days": 86,
+   "ndays": 246,
+   "in8": 28,
+   "areas": [
+    [
+     "swansea",
+     84
+    ],
+    [
+     "cardiff",
+     54
+    ],
+    [
+     "newport",
+     31
+    ],
+    [
+     "flintshire",
+     16
+    ],
+    [
+     "caerphilly",
+     14
+    ],
+    [
+     "rhondda-cynon-taf",
+     10
+    ]
+   ],
+   "year": {
+    "2017": 262,
+    "2018": 304,
+    "2019": 247,
+    "2020": 167,
+    "2021": 200,
+    "2022": 192,
+    "2023": 226,
+    "2024": 293,
+    "2025": 279
+   }
+  },
+  "house": {
+   "n": 954,
+   "ok": 548,
+   "ref": 174,
+   "wd": 64,
+   "und": 125,
+   "rate": 76,
+   "refrate": 24,
+   "days": 97,
+   "ndays": 647,
+   "in8": 25,
+   "areas": [
+    [
+     "carmarthenshire",
+     105
+    ],
+    [
+     "denbighshire",
+     82
+    ],
+    [
+     "swansea",
+     74
+    ],
+    [
+     "powys",
+     70
+    ],
+    [
+     "isle-of-anglesey",
+     49
+    ],
+    [
+     "ceredigion",
+     45
+    ]
+   ],
+   "year": {
+    "2017": 2025,
+    "2018": 1927,
+    "2019": 1731,
+    "2020": 1652,
+    "2021": 1706,
+    "2022": 1567,
+    "2023": 1280,
+    "2024": 1180,
+    "2025": 954
+   }
+  },
+  "replacement": {
+   "n": 130,
+   "ok": 80,
+   "ref": 22,
+   "wd": 12,
+   "und": 8,
+   "rate": 78,
+   "refrate": 22,
+   "days": 114,
+   "ndays": 102,
+   "in8": 25,
+   "areas": [
+    [
+     "isle-of-anglesey",
+     22
+    ],
+    [
+     "carmarthenshire",
+     18
+    ],
+    [
+     "powys",
+     17
+    ],
+    [
+     "swansea",
+     11
+    ],
+    [
+     "denbighshire",
+     7
+    ],
+    [
+     "ceredigion",
+     7
+    ]
+   ],
+   "year": {
+    "2017": 114,
+    "2018": 138,
+    "2019": 117,
+    "2020": 133,
+    "2021": 157,
+    "2022": 152,
+    "2023": 128,
+    "2024": 132,
+    "2025": 130
+   }
+  },
+  "retro": {
+   "n": 1109,
+   "ok": 770,
+   "ref": 191,
+   "wd": 30,
+   "und": 92,
+   "rate": 80,
+   "refrate": 20,
+   "days": 83,
+   "ndays": 934,
+   "in8": 29,
+   "areas": [
+    [
+     "isle-of-anglesey",
+     89
+    ],
+    [
+     "powys",
+     86
+    ],
+    [
+     "swansea",
+     86
+    ],
+    [
+     "caerphilly",
+     82
+    ],
+    [
+     "newport",
+     76
+    ],
+    [
+     "carmarthenshire",
+     62
+    ]
+   ],
+   "year": {
+    "2017": 1367,
+    "2018": 1248,
+    "2019": 1169,
+    "2020": 1084,
+    "2021": 1303,
+    "2022": 1281,
+    "2023": 1179,
+    "2024": 1182,
+    "2025": 1109
+   }
+  },
+  "vary": {
+   "n": 1120,
+   "ok": 874,
+   "ref": 86,
+   "wd": 55,
+   "und": 77,
+   "rate": 91,
+   "refrate": 9,
+   "days": 65,
+   "ndays": 930,
+   "in8": 41,
+   "areas": [
+    [
+     "newport",
+     106
+    ],
+    [
+     "swansea",
+     95
+    ],
+    [
+     "powys",
+     83
+    ],
+    [
+     "cardiff",
+     74
+    ],
+    [
+     "conwy",
+     72
+    ],
+    [
+     "pembrokeshire",
+     72
+    ]
+   ],
+   "year": {
+    "2017": 1065,
+    "2018": 1168,
+    "2019": 1243,
+    "2020": 1126,
+    "2021": 1152,
+    "2022": 1048,
+    "2023": 1138,
+    "2024": 1173,
+    "2025": 1120
+   }
+  },
+  "nma": {
+   "n": 1086,
+   "ok": 941,
+   "ref": 67,
+   "wd": 40,
+   "und": 28,
+   "rate": 93,
+   "refrate": 7,
+   "days": 28,
+   "ndays": 940,
+   "in8": 78,
+   "areas": [
+    [
+     "cardiff",
+     140
+    ],
+    [
+     "carmarthenshire",
+     100
+    ],
+    [
+     "vale-of-glamorgan",
+     83
+    ],
+    [
+     "powys",
+     74
+    ],
+    [
+     "swansea",
+     69
+    ],
+    [
+     "caerphilly",
+     62
+    ]
+   ],
+   "year": {
+    "2017": 1410,
+    "2018": 1312,
+    "2019": 1354,
+    "2020": 1113,
+    "2021": 1188,
+    "2022": 1251,
+    "2023": 1317,
+    "2024": 1158,
+    "2025": 1086
+   }
+  },
+  "discharge": {
+   "n": 3478,
+   "ok": 3093,
+   "ref": 70,
+   "wd": 51,
+   "und": 191,
+   "rate": 98,
+   "refrate": 2,
+   "days": 53,
+   "ndays": 2851,
+   "in8": 56,
+   "areas": [
+    [
+     "cardiff",
+     334
+    ],
+    [
+     "swansea",
+     319
+    ],
+    [
+     "powys",
+     270
+    ],
+    [
+     "ceredigion",
+     246
+    ],
+    [
+     "newport",
+     230
+    ],
+    [
+     "vale-of-glamorgan",
+     191
+    ]
+   ],
+   "year": {
+    "2017": 3565,
+    "2018": 3466,
+    "2019": 3452,
+    "2020": 3172,
+    "2021": 3316,
+    "2022": 3385,
+    "2023": 3329,
+    "2024": 3608,
+    "2025": 3478
+   }
+  },
+  "farm": {
+   "n": 880,
+   "ok": 677,
+   "ref": 78,
+   "wd": 27,
+   "und": 58,
+   "rate": 90,
+   "refrate": 10,
+   "days": 55,
+   "ndays": 656,
+   "in8": 52,
+   "areas": [
+    [
+     "powys",
+     151
+    ],
+    [
+     "carmarthenshire",
+     119
+    ],
+    [
+     "ceredigion",
+     66
+    ],
+    [
+     "monmouthshire",
+     63
+    ],
+    [
+     "isle-of-anglesey",
+     62
+    ],
+    [
+     "pembrokeshire",
+     59
+    ]
+   ],
+   "year": {
+    "2017": 979,
+    "2018": 1015,
+    "2019": 1014,
+    "2020": 1066,
+    "2021": 1204,
+    "2022": 926,
+    "2023": 852,
+    "2024": 985,
+    "2025": 880
+   }
+  },
+  "balcony": {
+   "n": 384,
+   "ok": 315,
+   "ref": 43,
+   "wd": 9,
+   "und": 8,
+   "rate": 88,
+   "refrate": 12,
+   "days": 69,
+   "ndays": 337,
+   "in8": 35,
+   "areas": [
+    [
+     "swansea",
+     79
+    ],
+    [
+     "vale-of-glamorgan",
+     64
+    ],
+    [
+     "isle-of-anglesey",
+     24
+    ],
+    [
+     "cardiff",
+     22
+    ],
+    [
+     "gwynedd",
+     21
+    ],
+    [
+     "conwy",
+     18
+    ]
+   ],
+   "year": {
+    "2017": 429,
+    "2018": 463,
+    "2019": 528,
+    "2020": 570,
+    "2021": 801,
+    "2022": 568,
+    "2023": 424,
+    "2024": 338,
+    "2025": 384
+   }
+  },
+  "access": {
+   "n": 352,
+   "ok": 224,
+   "ref": 60,
+   "wd": 22,
+   "und": 32,
+   "rate": 79,
+   "refrate": 21,
+   "days": 97,
+   "ndays": 275,
+   "in8": 23,
+   "areas": [
+    [
+     "powys",
+     56
+    ],
+    [
+     "swansea",
+     38
+    ],
+    [
+     "wrexham",
+     28
+    ],
+    [
+     "carmarthenshire",
+     23
+    ],
+    [
+     "isle-of-anglesey",
+     23
+    ],
+    [
+     "gwynedd",
+     21
+    ]
+   ],
+   "year": {
+    "2017": 699,
+    "2018": 574,
+    "2019": 486,
+    "2020": 474,
+    "2021": 590,
+    "2022": 478,
+    "2023": 436,
+    "2024": 366,
+    "2025": 352
+   }
+  },
+  "cou": {
+   "n": 1728,
+   "ok": 1145,
+   "ref": 265,
+   "wd": 126,
+   "und": 134,
+   "rate": 81,
+   "refrate": 19,
+   "days": 90,
+   "ndays": 1390,
+   "in8": 23,
+   "areas": [
+    [
+     "swansea",
+     148
+    ],
+    [
+     "cardiff",
+     140
+    ],
+    [
+     "carmarthenshire",
+     122
+    ],
+    [
+     "rhondda-cynon-taf",
+     105
+    ],
+    [
+     "newport",
+     105
+    ],
+    [
+     "wrexham",
+     93
+    ]
+   ],
+   "year": {
+    "2017": 1964,
+    "2018": 2072,
+    "2019": 1917,
+    "2020": 1858,
+    "2021": 2148,
+    "2022": 1776,
+    "2023": 1790,
+    "2024": 1761,
+    "2025": 1728
+   }
+  },
+  "shopfront": {
+   "n": 168,
+   "ok": 125,
+   "ref": 22,
+   "wd": 4,
+   "und": 10,
+   "rate": 85,
+   "refrate": 15,
+   "days": 72,
+   "ndays": 140,
+   "in8": 39,
+   "areas": [
+    [
+     "swansea",
+     29
+    ],
+    [
+     "cardiff",
+     27
+    ],
+    [
+     "newport",
+     14
+    ],
+    [
+     "rhondda-cynon-taf",
+     13
+    ],
+    [
+     "neath-port-talbot",
+     11
+    ],
+    [
+     "merthyr-tydfil",
+     7
+    ]
+   ],
+   "year": {
+    "2017": 231,
+    "2018": 198,
+    "2019": 198,
+    "2020": 155,
+    "2021": 210,
+    "2022": 200,
+    "2023": 193,
+    "2024": 188,
+    "2025": 168
+   }
+  },
+  "fence": {
+   "n": 446,
+   "ok": 323,
+   "ref": 63,
+   "wd": 17,
+   "und": 26,
+   "rate": 84,
+   "refrate": 16,
+   "days": 72,
+   "ndays": 384,
+   "in8": 37,
+   "areas": [
+    [
+     "cardiff",
+     51
+    ],
+    [
+     "vale-of-glamorgan",
+     40
+    ],
+    [
+     "swansea",
+     39
+    ],
+    [
+     "monmouthshire",
+     36
+    ],
+    [
+     "caerphilly",
+     29
+    ],
+    [
+     "neath-port-talbot",
+     26
+    ]
+   ],
+   "year": {
+    "2017": 544,
+    "2018": 524,
+    "2019": 512,
+    "2020": 491,
+    "2021": 592,
+    "2022": 556,
+    "2023": 564,
+    "2024": 465,
+    "2025": 446
+   }
+  },
+  "lawful": {
+   "n": 805,
+   "ok": 598,
+   "ref": 140,
+   "wd": 29,
+   "und": 25,
+   "rate": 81,
+   "refrate": 19,
+   "days": 53,
+   "ndays": 710,
+   "in8": 58,
+   "areas": [
+    [
+     "swansea",
+     197
+    ],
+    [
+     "newport",
+     84
+    ],
+    [
+     "caerphilly",
+     65
+    ],
+    [
+     "neath-port-talbot",
+     57
+    ],
+    [
+     "isle-of-anglesey",
+     54
+    ],
+    [
+     "carmarthenshire",
+     39
+    ]
+   ],
+   "year": {
+    "2017": 757,
+    "2018": 778,
+    "2019": 722,
+    "2020": 709,
+    "2021": 826,
+    "2022": 681,
+    "2023": 714,
+    "2024": 715,
+    "2025": 805
+   }
+  },
+  "render": {
+   "n": 261,
+   "ok": 220,
+   "ref": 18,
+   "wd": 10,
+   "und": 11,
+   "rate": 92,
+   "refrate": 8,
+   "days": 66,
+   "ndays": 222,
+   "in8": 42,
+   "areas": [
+    [
+     "swansea",
+     36
+    ],
+    [
+     "monmouthshire",
+     29
+    ],
+    [
+     "cardiff",
+     20
+    ],
+    [
+     "vale-of-glamorgan",
+     20
+    ],
+    [
+     "eryri",
+     19
+    ],
+    [
+     "flintshire",
+     13
+    ]
+   ],
+   "year": {
+    "2017": 254,
+    "2018": 230,
+    "2019": 228,
+    "2020": 241,
+    "2021": 269,
+    "2022": 318,
+    "2023": 262,
+    "2024": 229,
+    "2025": 261
+   }
+  },
+  "decking": {
+   "n": 154,
+   "ok": 121,
+   "ref": 18,
+   "wd": 3,
+   "und": 6,
+   "rate": 87,
+   "refrate": 13,
+   "days": 66,
+   "ndays": 133,
+   "in8": 41,
+   "areas": [
+    [
+     "swansea",
+     18
+    ],
+    [
+     "neath-port-talbot",
+     18
+    ],
+    [
+     "newport",
+     18
+    ],
+    [
+     "rhondda-cynon-taf",
+     12
+    ],
+    [
+     "monmouthshire",
+     10
+    ],
+    [
+     "carmarthenshire",
+     7
+    ]
+   ],
+   "year": {
+    "2017": 215,
+    "2018": 261,
+    "2019": 220,
+    "2020": 215,
+    "2021": 328,
+    "2022": 251,
+    "2023": 215,
+    "2024": 188,
+    "2025": 154
+   }
+  }
+ },
+ "town": {
+  "machynlleth": {
+   "n": 29,
+   "ok": 16,
+   "ref": 5,
+   "wd": 5,
+   "und": 3,
+   "rate": 76,
+   "refrate": 24,
+   "days": 88,
+   "ndays": 26,
+   "in8": 27
+  },
+  "aberystwyth": {
+   "n": 111,
+   "ok": 90,
+   "ref": 16,
+   "wd": 1,
+   "und": 0,
+   "rate": 85,
+   "refrate": 15,
+   "days": null,
+   "ndays": 0,
+   "in8": null
+  },
+  "llanidloes": {
+   "n": 37,
+   "ok": 33,
+   "ref": 2,
+   "wd": 2,
+   "und": 0,
+   "rate": 94,
+   "refrate": 6,
+   "days": 133,
+   "ndays": 37,
+   "in8": 11
+  },
+  "dolgellau": {
+   "n": 46,
+   "ok": 43,
+   "ref": 1,
+   "wd": 1,
+   "und": 1,
+   "rate": 98,
+   "refrate": 2,
+   "days": 59,
+   "ndays": 44,
+   "in8": 48
+  },
+  "tywyn": {
+   "n": 16,
+   "ok": 13,
+   "ref": 0,
+   "wd": 2,
+   "und": 0,
+   "rate": 100,
+   "refrate": 0,
+   "days": null,
+   "ndays": 4,
+   "in8": null
+  },
+  "glantwymyn": {
+   "n": 11,
+   "ok": 11,
+   "ref": 0,
+   "wd": 0,
+   "und": 0,
+   "rate": 100,
+   "refrate": 0,
+   "days": null,
+   "ndays": 11,
+   "in8": null
+  },
+  "newtown": {
+   "n": 52,
+   "ok": 38,
+   "ref": 8,
+   "wd": 4,
+   "und": 0,
+   "rate": 83,
+   "refrate": 17,
+   "days": 76,
+   "ndays": 52,
+   "in8": 33
+  },
+  "cadfarch": {
+   "n": 11,
+   "ok": 9,
+   "ref": 0,
+   "wd": 0,
+   "und": 1,
+   "rate": 100,
+   "refrate": 0,
+   "days": null,
+   "ndays": 10,
+   "in8": null
+  },
+  "aberdyfi": {
+   "n": 0,
+   "ok": 0,
+   "ref": 0,
+   "wd": 0,
+   "und": 0,
+   "rate": null,
+   "refrate": null,
+   "days": null,
+   "ndays": 0,
+   "in8": null
+  },
+  "borth": {
+   "n": 12,
+   "ok": 12,
+   "ref": 0,
+   "wd": 0,
+   "und": 0,
+   "rate": 100,
+   "refrate": 0,
+   "days": null,
+   "ndays": 0,
+   "in8": null
+  }
+ }
+}

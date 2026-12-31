@@ -40,6 +40,7 @@ const TX={
   hint:"<b>Tap the map</b> or search a postcode to drop a pin and see the constraints at that spot.",
   here:"This spot",at:"At this spot",near:"Within 50 metres",more:n=>`Show ${n} more`,n1:"constraint",nn:"constraints",
   look:"Checking DataMapWales…",none:"No mapped constraints at this spot. Some things, such as tree preservation orders and Article 4 directions, are not in the open data: check with the council.",
+  out:"This spot isn't on land in Wales. The constraints here only cover Wales, so we can't check it.",
   fail:"DataMapWales did not answer. Try again in a moment.",record:"Cadw record",
   cta:"Planning report for this spot",price:"£9",
   small:"From open data published by Natural Resources Wales, Cadw and the Welsh Government. A guide, not a legal search.",
@@ -51,6 +52,7 @@ const TX={
   hint:"<b>Tapiwch y map</b> neu chwiliwch am god post i ollwng pin a gweld y cyfyngiadau yn y fan honno.",
   here:"Y fan hon",at:"Yn y fan hon",near:"O fewn 50 metr",more:n=>`Dangos ${n} arall`,n1:"cyfyngiad",nn:"cyfyngiad",
   look:"Yn gwirio DataMapWales…",none:"Dim cyfyngiadau ar y map yn y fan hon. Nid yw rhai pethau, fel gorchmynion cadw coed a chyfarwyddiadau Erthygl 4, yn y data agored: holwch y cyngor.",
+  out:"Nid yw'r fan hon ar dir yng Nghymru. Dim ond Cymru y mae'r cyfyngiadau yma'n ei chwmpasu, felly ni allwn ei gwirio.",
   fail:"Ni atebodd DataMapWales. Rhowch gynnig arall arni mewn munud.",record:"Cofnod Cadw",
   cta:"Adroddiad cynllunio ar gyfer y fan hon",price:"£9",
   small:"O ddata agored a gyhoeddwyd gan Cyfoeth Naturiol Cymru, Cadw a Llywodraeth Cymru. Canllaw, nid chwiliad cyfreithiol.",
@@ -81,7 +83,7 @@ $("home").after(modes);
 // ---- Sidebar panel ----
 const panel=document.createElement("div");panel.id="cpanel";$("find").after(panel);
 function drawPanel(){const t=tx();let h=`<p class="chint">${t.hint}</p>`;
- for(const g in G){h+=`<section class="cgroup" style="--g:${G[g][0]}"><h2><i></i>${G[g][lang==="cy"?2:1]}</h2>`;
+ for(const g in G){h+=`<section class="cgroup"><h2>${G[g][lang==="cy"?2:1]}</h2>`;
   for(const k in K){if(K[k][0]!==g)continue;const z=MINZ[k];
    h+=`<button type="button" class="clayer" data-k="${k}" aria-pressed="${on[k]}" style="${chipStyle(k)}"><span class="chip${POINTS.has(k)?" dot":""}"></span><span>${esc(kn(k))}${z?`<small>${t.zoom} (${z}+)</small>`:""}</span><span class="sw" aria-hidden="true"></span></button>`;}
   h+="</section>";}
@@ -144,28 +146,27 @@ function recolour(c){const ls=map.getStyle().layers.filter(l=>!l.id.startsWith("
 
 // ---- Switching views ----
 let cmode=false;
-function sweep(back){if(RM)return;const st=$("stage"),r=st.getBoundingClientRect(),b=$("m_cons").getBoundingClientRect(),d=document.createElement("div");
+function sweep(){if(RM)return;const st=$("stage"),r=st.getBoundingClientRect(),b=$("m_cons").getBoundingClientRect(),d=document.createElement("div");
  const x=Math.min(Math.max(b.left+b.width/2-r.left,0),r.width),y=0,k=Math.hypot(Math.max(x,r.width-x),r.height)/20+2;
- d.className="sweep"+(back?" back":"");d.style.translate=`${x}px ${y}px`;d.style.setProperty("--k",k);st.append(d);setTimeout(()=>d.remove(),1200);}
-function setMode(c,quiet){if(c===cmode)return;cmode=c;window.cmodeOn=c;
+ d.className="sweep";d.style.translate=`${x}px ${y}px`;d.style.setProperty("--k",k);st.append(d);setTimeout(()=>d.remove(),1200);}
+function setMode(c,quiet){if(c===cmode)return;if(c)closeCard({quiet:true});cmode=c;window.cmodeOn=c;
  $("main").classList.toggle("cmode",c);$("stage").classList.toggle("cmode",c);modes.classList.toggle("c",c);
  $("m_apps").setAttribute("aria-pressed",String(!c));$("m_cons").setAttribute("aria-pressed",String(c));
  const u=new URL(location.href);if(c)u.searchParams.set("view","constraints");else u.searchParams.delete("view");history.replaceState(null,"",u);
- texts();
+ render();   // the heading and intro for this view, then texts()
  const go=()=>{addLayers();recolour(c);
   // Groups light up one after another: landscape, water, nature, heritage.
   const wave={land:0,water:180,nature:360,heritage:540};
   for(const k in K)applyVis(k,quiet?0:wave[K[k][0]]);
   if(!c)clearPin();};
  if(map.isStyleLoaded())go();else map.once("idle",go);
- if(!quiet)sweep(!c);}
+ if(!quiet)sweep();}
 $("m_apps").onclick=()=>setMode(false);$("m_cons").onclick=()=>setMode(true);
 
 // ---- Words, in the page's language ----
-let saveH1=null;
 function texts(){const t=tx();$("m_apps").querySelector(".ml").textContent=t.apps;$("m_cons").querySelector(".ml").textContent=t.cons;
  $("m_apps").setAttribute("aria-label",t.apps);$("m_cons").setAttribute("aria-label",t.cons);
- if(cmode){if(!saveH1)saveH1=1;$("h1").textContent=t.h1;$("introtxt").textContent=t.intro;}
+ if(cmode){$("h1").textContent=t.h1;$("introtxt").textContent=t.intro;}
  drawPanel();if(pin)drawCard();}
 const baseRender=window.render;
 window.render=function(){baseRender.apply(this,arguments);texts();};
@@ -188,7 +189,7 @@ let pin=null,pinLL=null,pinName="",found=null,ask=0;
 const card=document.createElement("section");card.id="here";card.hidden=true;card.setAttribute("aria-live","polite");$("stage").append(card);
 function ring(ll,m){const pts=[];for(let i=0;i<=48;i++){const a=i/48*2*Math.PI;pts.push([ll[0]+m/(111320*Math.cos(ll[1]*Math.PI/180))*Math.cos(a),ll[1]+m/110540*Math.sin(a)]);}return pts;}
 function dropPin(ll,name){pinLL=ll;pinName=name||"";if(pin)pin.remove();
- const el=document.createElement("div");el.className="cpin";el.innerHTML='<i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="base"></i><i class="head"></i>';
+ const el=document.createElement("div");el.className="cpin";el.innerHTML='<i class="ring"></i><i class="base"></i><i class="head"></i>';
  pin=new maplibregl.Marker({element:el,anchor:"center"}).setLngLat(ll).addTo(map);
  map.getSource("cpin-r")?.setData({type:"Feature",geometry:{type:"Polygon",coordinates:[ring(ll,50)]}});
  found=null;drawCard();card.hidden=false;lookup(ll);}
@@ -213,7 +214,10 @@ async function lookup(ll){const me=++ask,ac=new AbortController(),tm=setTimeout(
  for(const k in K){if(k==="lb")continue;jobs.push(wfs(k,`INTERSECTS(${K[k][6]},${P})`,ac.signal).then(a=>a.map(x=>({...x,at:1}))));}
  jobs.push(wfs("lb",`DWITHIN(geom,${P},50,meters)`,ac.signal));
  jobs.push(wfs("sam",`DWITHIN(geom,${P},50,meters)`,ac.signal));
- const rs=await Promise.allSettled(jobs);clearTimeout(tm);if(me!==ask)return;
+ // Is the spot inside a Welsh council's area? If that can't be checked, carry on as if it is.
+ const land=fetch(WFS+"?"+new URLSearchParams({service:"WFS",version:"2.0.0",request:"GetFeature",typeNames:"geonode:localauthorities_hwm",propertyName:"name_en",outputFormat:"application/json",count:"1",CQL_FILTER:`INTERSECTS(geom,${P})`}),{signal:ac.signal})
+  .then(r=>r.json()).then(d=>d.features.length>0).catch(()=>true);
+ const [rs,inWales]=await Promise.all([Promise.allSettled(jobs),land]);clearTimeout(tm);if(me!==ask)return;
  const all=rs.filter(r=>r.status==="fulfilled").flatMap(r=>r.value);
  if(!all.length&&rs.every(r=>r.status==="rejected")){found={fail:1};drawCard();return;}
  // One line per thing; a monument that is both here and within 50 m shows once, as here.
@@ -222,19 +226,20 @@ async function lookup(ll){const me=++ask,ac=new AbortController(),tm=setTimeout(
  // Flood zones come back one per patch: keep the highest zone of each kind.
  const fl=at.filter(x=>RASTER.has(x.k)),rest=at.filter(x=>!RASTER.has(x.k));
  const best={};for(const x of fl)if(!best[x.k]||x.n>best[x.k].n)best[x.k]=x;
- found={at:[...rest,...Object.values(best)],near};drawCard();
+ found={at:[...rest,...Object.values(best)],near,out:!inWales};drawCard();
  const by={};for(const x of [...found.at,...near])(by[x.k]??=[]).push(x.n);highlight(by);}
 let ants=0,antT=null;
 function highlight(by){for(const k in K){if(RASTER.has(k))continue;const id=k==="lb"?"c-lb-hi":`c-${k}-hi`;if(map.getLayer(id))map.setFilter(id,["in",["get","n"],["literal",by[k]||[]]]);}
  clearInterval(antT);if(RM||!Object.keys(by).length)return;
  // Marching ants round the shapes the pin is in.
  const steps=[[0,4,3],[.5,4,2.5],[1,4,2],[1.5,4,1.5],[2,4,1],[2.5,4,.5],[3,4,0],[0,.5,3,3.5],[0,1,3,3],[0,1.5,3,2.5],[0,2,3,2],[0,2.5,3,1.5],[0,3,3,1],[0,3.5,3,.5]];
- antT=setInterval(()=>{if(document.hidden||document.documentElement.classList.contains("still"))return;ants=(ants+1)%steps.length;
+ let ticks=0;   // the dashes march for about four seconds, then rest
+ antT=setInterval(()=>{if(document.hidden)return;if(++ticks>steps.length*4){clearInterval(antT);return;}ants=(ants+1)%steps.length;
   for(const k in by){if(k==="lb"||RASTER.has(k))continue;const id=`c-${k}-hi`;if(map.getLayer(id))map.setPaintProperty(id,"line-dasharray",steps[ants]);}},70);}
 function donut(items){const r=40,C=2*Math.PI*r,gs=Object.keys(G),cnt=gs.map(g=>items.filter(x=>K[x.k][0]===g).length),tot=cnt.reduce((a,b)=>a+b,0);
  let off=0,s=`<circle cx="48" cy="48" r="${r}" fill="none" stroke="#ffffff12" stroke-width="10"/>`;
  if(tot)gs.forEach((g,i)=>{if(!cnt[i])return;const len=C*cnt[i]/tot;
-  s+=`<circle cx="48" cy="48" r="${r}" fill="none" stroke="${G[g][0]}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${Math.max(.1,len-6)} ${C}" stroke-dashoffset="${-off}" style="filter:drop-shadow(0 0 4px ${G[g][0]})">${RM?"":`<animate attributeName="stroke-dasharray" from="0 ${C}" to="${Math.max(.1,len-6)} ${C}" dur=".9s" begin="${(i*.12).toFixed(2)}s" fill="freeze" calcMode="spline" keySplines=".22 1 .36 1"/>`}</circle>`;off+=len;});
+  s+=`<circle cx="48" cy="48" r="${r}" fill="none" stroke="${G[g][0]}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${Math.max(.1,len-6)} ${C}" stroke-dashoffset="${-off}">${RM?"":`<animate attributeName="stroke-dasharray" from="0 ${C}" to="${Math.max(.1,len-6)} ${C}" dur=".9s" begin="${(i*.12).toFixed(2)}s" fill="freeze" calcMode="spline" keySplines=".22 1 .36 1"/>`}</circle>`;off+=len;});
  return`<svg viewBox="0 0 96 96" aria-hidden="true">${s}</svg>`;}
 function item(x,i){const t=tx(),name=lang==="cy"?x.c||x.n:x.n,link=x.k==="lb"&&x.r?`<a href="https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?lang=${lang==="cy"?"cy":"en"}&id=${encodeURIComponent(x.r)}" target="_blank" rel="noopener">${t.record}</a>`:"";
  return`<div class="hitem" style="${chipStyle(x.k)};animation-delay:${i*60}ms"><span class="chip"></span><span><small>${esc(kn(x.k))}${x.g?`<span class="g">${esc(t.grade)} ${esc(x.g)}</span>`:""}</small><b>${esc(name)}</b>${link}</span></div>`;}
@@ -248,11 +253,14 @@ function drawCard(){if(!pinLL)return;const t=tx(),ll=pinLL;
   if(at.length)body+=`<div class="hsec"><h4>${t.at}</h4>${at.map(x=>item(x,i++)).join("")}</div>`;
   if(near.length){const top=near.slice(0,5).map(x=>item(x,i++)).join(""),more=near.slice(5);
    body+=`<div class="hsec"><h4>${t.near}</h4>${top}${more.length?`<details class="hmore"><summary>${t.more(more.length)}</summary>${more.map(x=>item(x,i++)).join("")}</details>`:""}</div>`;}
-  if(!n)body=`<p class="hnone">${t.none}</p>`;}
+  if(found.out)body=`<p class="hnone">${t.out}</p>`+body;
+  else if(!n)body=`<p class="hnone">${t.none}</p>`;}
+ // Count what applies, and offer the report, only where the data covers the spot.
+ const covered=found&&!found.fail&&!found.out,count=covered?`${n} ${n===1?t.n1:t.nn} · `:"";
  card.innerHTML=`<button type="button" class="hx" aria-label="${t.close}">×</button>
- <div class="hhead"><div class="hring">${donut([...at,...near])}<b>${found&&!found.fail?n:"·"}</b></div><div><h3>${esc(pinName||t.here)}</h3><p>${found&&!found.fail?`${n} ${n===1?t.n1:t.nn}`:""}${found&&!found.fail?" · ":""}${ll[1].toFixed(5)}, ${ll[0].toFixed(5)}</p></div></div>
+ <div class="hhead${covered?"":" solo"}">${covered?`<div class="hring">${donut([...at,...near])}<b>${n}</b></div>`:""}<div><h3>${esc(pinName||t.here)}</h3><p>${count}${ll[1].toFixed(5)}, ${ll[0].toFixed(5)}</p></div></div>
  <div class="hbody">${body}</div>
- <div class="hcta"><a href="${REPORT_URL}?${q}"><span>${t.cta}</span><span class="price">${t.price}</span></a><p>${t.small}</p></div>`;
+ ${covered?`<div class="hcta"><a href="${REPORT_URL}?${q}"><span>${t.cta}</span><span class="price">${t.price}</span></a><p>${t.small}</p></div>`:""}`;
  card.querySelector(".hx").onclick=clearPin;}
 map.on("click",e=>{if(!cmode)return;dropPin([e.lngLat.lng,e.lngLat.lat]);
  if(isSheet()&&typeof setSheet==="function")setSheet("peek");});

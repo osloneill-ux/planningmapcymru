@@ -1,0 +1,45 @@
+name: Blog posts
+
+# Twice a day: publish the next post from blog/posts/ (build_blog.py), until none are left.
+# To pause, GitHub > Actions > Blog posts > "..." > Disable workflow.
+# After editing a post, a push to main that touches blog/ rebuilds the published ones and publishes nothing new.
+
+on:
+  schedule:
+    # Clear of the nightly PlanIt job, which runs from 19:07 UTC into the night.
+    - cron: "23 8 * * *"
+    - cron: "23 15 * * *"
+  push:
+    branches: [main]
+    paths: ["blog/**", "build_blog.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog
+  cancel-in-progress: false
+
+jobs:
+  blog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build the blog
+        run: python build_blog.py ${{ github.event_name != 'push' && '--publish' || '' }}
+      - name: Save to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A blog/published.json site/blog site/blog.html site/sitemap-blog.xml
+          if git diff --cached --quiet; then echo "Nothing to publish."; exit 0; fi
+          git commit -m "Blog update $(date -u +%F)"
+          git pull --rebase origin main
+          git push

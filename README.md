@@ -71,6 +71,9 @@ Tests:
 - `worker/` is a [Cloudflare Worker](https://developers.cloudflare.com/workers/) that serves application pages, sign-in and the letter writer.
 - `constraints_build/` prepares the map's planning-constraints layer.
 - `.github/workflows/planit.yml` runs the nightly update in GitHub Actions.
+- `blog/` holds the blog posts. `build_blog.py` builds them and `.github/workflows/blog.yml` publishes them.
+
+Hosting, sign-in, payments, email updates and the blog are explained in [SETUP.md](SETUP.md).
 
 ## Credits
 

@@ -61,8 +61,9 @@ function townLabel(town, lang, tpl) {
 }
 
 function nApps(n, lang) {
-  if (lang === "cy") return n === 1 ? `${n} cais` : `${n} o geisiadau`;
-  return n === 1 ? `${n} application` : `${n} applications`;
+  const s = n.toLocaleString("en-GB");
+  if (lang === "cy") return n === 1 ? `${s} cais` : `${s} o geisiadau`;
+  return n === 1 ? `${s} application` : `${s} applications`;
 }
 
 function page(tpl, lang, { key, title, desc, ld, body, noindex = false, status = 200 }) {
@@ -125,7 +126,7 @@ function townLink(council, meta, rec, lang) {
   return rec.sd ? pathFor(`${council}/applications/${rec.sd.slice(0, 4)}/${ts}`, lang) : null;
 }
 
-// "Lodge a planning objection" is shown once the letter is on sale (same test as the map's card).
+// "Write an objection letter" is shown once the letter is on sale (same test as the map's card).
 let OBJ = { at: 0, on: false };
 async function objectionOn(env) {
   if (Date.now() - OBJ.at < 300000) return OBJ.on;
@@ -191,7 +192,7 @@ function appPage(tpl, lang, council, found, objectOn) {
 <p class="tags">${tags}</p>
 <dl class="facts">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>
 <p class="acts">${acts.join(" ")}</p>
-${objectOn && rec.st === "Undecided" ? `<p class="muted">${esc(t.objnote)}</p>\n` : ""}${rec.la == null ? `<p class="callout">${esc(t.noloc)}</p>\n` : ""}${rec.src != null ? `<p class="muted source">${esc(t.source.replace("{date}", day(rec.src, lang, tpl)))}</p>\n` : ""}${meta.stale ? `<p class="callout">${esc((meta.reg_latest ? t.regh.replace("{collected}", day(meta.reg_collected, lang, tpl)).replace("{latest}", day(meta.reg_latest, lang, tpl)) : t.staleh).replace("{council}", lang === "cy" ? a.soft_cy : a.official_en).replace("{date}", day(meta.max_date, lang, tpl)))}</p>\n` : ""}<p class="muted">${esc(t.how)}</p>
+${objectOn && rec.st === "Undecided" ? `<p class="muted">${esc(t.objnote)}${rec.cl && !open ? " " + esc(t.objlate || "") : ""}</p>\n` : ""}${rec.la == null ? `<p class="callout">${esc(t.noloc)}</p>\n` : ""}${rec.src != null ? `<p class="muted source">${esc(t.source.replace("{date}", day(rec.src, lang, tpl)))}</p>\n` : ""}${meta.stale ? `<p class="callout">${esc((meta.reg_latest ? t.regh.replace("{collected}", day(meta.reg_collected, lang, tpl)).replace("{latest}", day(meta.reg_latest, lang, tpl)) : t.staleh).replace("{council}", lang === "cy" ? a.soft_cy : a.official_en).replace("{date}", day(meta.max_date, lang, tpl)))}</p>\n` : ""}<p class="muted">${esc(t.how)}</p>
 </article>
 ${near.length ? `<h2>${esc(rec.t && near.every((r) => r.t === rec.t) ? t.intown.replace("{town}", town) : t.nearby)}</h2>\n<ul class="near">${list}</ul>\n` : ""}<p>${tl ? `<a href="${esc(tl)}">${esc(town)}</a> · ` : ""}<a href="${pathFor(council, lang)}">${esc(lang === "cy" ? "Pob cais cynllunio " + a.in_cy : "All planning applications in " + a.en)}</a></p>
 <script src="/support.js" defer></script>
@@ -232,7 +233,7 @@ async function yearPage(env, tpl, lang, council, year, townSlug, pageNo) {
   const pager = pages > 1 ? `<nav class="pager" aria-label="${esc(t.page_n.replace("{n}", pageNo).replace("{of}", pages))}">${pageNo > 1 ? `<a class="btn alt" rel="prev" href="${link(pageNo - 1)}">${esc(t.prev)}</a>` : ""}<span class="muted">${esc(t.page_n.replace("{n}", pageNo).replace("{of}", pages))}</span>${pageNo < pages ? `<a class="btn alt" rel="next" href="${link(pageNo + 1)}">${esc(t.next)}</a>` : ""}</nav>\n` : "";
   const years = Object.keys(meta.years).filter((y) => y !== "undated").sort().reverse();
   const yl = townSlug ? "" : `<h2>${esc(t.years)}</h2>\n<ul class="years">${years.map((y) => y === String(year) ? `<li><b aria-current="page">${y}</b></li>` : `<li><a href="${pathFor(`${council}/applications/${y}`, lang)}">${y}</a></li>`).join("")}</ul>\n`;
-  const body = `${nav}<p class="kicker-line muted">${esc(t.kicker)} · ${esc(lang === "cy" ? a.official_cy : a.official_en)}</p>\n<h1>${esc(h1)}</h1>\n<p class="lede">${esc(nApps(mine.length, lang))}. ${esc(t.how)}</p>\n${pager}<ul class="apps">\n${items}\n</ul>\n${pager}${yl}`;
+  const body = `${nav}<h1>${esc(h1)}</h1>\n<p class="lede">${esc(nApps(mine.length, lang))}. ${esc(t.how)}</p>\n${pager}<ul class="apps">\n${items}\n</ul>\n${pager}${yl}`;
   return page(tpl, lang, { key, title, desc, ld, body });
 }
 
