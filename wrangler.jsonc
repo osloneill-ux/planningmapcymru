@@ -5,6 +5,8 @@
 // planning.db and the Python scripts are outside site/, so they are never served.
 {
   "name": "planningmapcymru",
+  // Cloudflare's builds of pull requests need this. Left empty, so they get none of the live site's data or settings.
+  "previews": {},
   "main": "./worker/index.js",
   "compatibility_date": "2026-12-09",
   "assets": {
